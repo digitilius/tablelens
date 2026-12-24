@@ -4,6 +4,7 @@ import { createInstanceId } from './instance-id.js'
 import { nextSortState, sortRows } from './sort.js'
 import {
   DEFAULT_TABLE_LENS_OPTIONS,
+  type TableLensAnomaly,
   type TableLensDataset,
   type TableLensEventMap,
   type TableLensFilterState,
@@ -23,6 +24,24 @@ function assertContainer(container: HTMLElement): void {
   if (!(container instanceof HTMLElement)) {
     throw new TableLensError('INVALID_CONTAINER')
   }
+}
+
+function formatAnomaly(anomaly: TableLensAnomaly): string {
+  const parts = [anomaly.code]
+  if (anomaly.detail) parts.push(anomaly.detail)
+  if (anomaly.observed !== undefined && anomaly.threshold !== undefined) {
+    parts.push(`(${anomaly.observed} vs ${anomaly.threshold})`)
+  }
+  return parts.join(' — ')
+}
+
+function groupTickColor(group?: string): string {
+  if (!group) return 'var(--tl-muted)'
+  let hash = 0
+  for (let i = 0; i < group.length; i++) {
+    hash = (hash * 31 + group.charCodeAt(i)) >>> 0
+  }
+  return `hsl(${hash % 360} 58% 42%)`
 }
 
 export class TableLensViewer {
@@ -86,6 +105,7 @@ export class TableLensViewer {
     clearElement(this.container)
     this.container.classList.add('tl-viewer-host')
     this.container.dataset.tablelensInstance = this.instanceId
+    this.container.setAttribute('data-tl-theme', this.theme)
 
     this.root = el('div', {
       className: 'tl-root',
@@ -173,7 +193,7 @@ export class TableLensViewer {
   }
 
   private render(): void {
-    this.root.setAttribute('data-tl-theme', this.theme)
+    this.applyTheme()
     this.root.style.setProperty('--tl-col-count', String(this.data.columns.length))
     this.modeBtn.textContent = this.mode === 'compact' ? 'Expanded' : 'Compact'
 
@@ -200,12 +220,16 @@ export class TableLensViewer {
     }
 
     clearElement(this.headerEl)
-    const labelHead = el('div', { className: 'tl-header-cell tl-header-label', text: 'Row' })
+    const labelHead = el('div', {
+      className: 'tl-header-cell tl-header-label',
+      attrs: { title: 'Row' },
+      text: 'Row',
+    })
     this.headerEl.appendChild(labelHead)
     for (const col of this.data.columns) {
       const cell = el('button', {
         className: 'tl-header-cell tl-header-metric',
-        attrs: { type: 'button', 'data-column-id': col.id },
+        attrs: { type: 'button', 'data-column-id': col.id, title: col.label },
         text: col.label,
       })
       if (this.sort?.columnId === col.id) {
@@ -239,12 +263,21 @@ export class TableLensViewer {
       attrs: { role: 'row', 'data-row-id': row.id, tabindex: '-1' },
     })
 
-    const labelCell = el('div', { className: 'tl-cell tl-cell--label', attrs: { role: 'gridcell' } })
+    const labelCell = el('div', {
+      className: 'tl-cell tl-cell--label',
+      attrs: { role: 'gridcell', title: row.label },
+    })
     if (focal) {
-      labelCell.appendChild(el('span', { className: 'tl-label', text: row.label }))
+      labelCell.appendChild(el('span', { className: 'tl-label', attrs: { title: row.label }, text: row.label }))
       const badges = el('div', { className: 'tl-badges' })
-      if (row.group) badges.appendChild(el('span', { className: 'tl-badge', text: row.group }))
-      if (row.kind) badges.appendChild(el('span', { className: 'tl-badge tl-badge--kind', text: row.kind }))
+      if (row.group) {
+        badges.appendChild(el('span', { className: 'tl-badge', attrs: { title: row.group }, text: row.group }))
+      }
+      if (row.kind) {
+        badges.appendChild(
+          el('span', { className: 'tl-badge tl-badge--kind', attrs: { title: row.kind }, text: row.kind }),
+        )
+      }
       if (badges.childNodes.length) labelCell.appendChild(badges)
       const activate = el('button', {
         className: 'tl-activate-btn',
@@ -257,9 +290,13 @@ export class TableLensViewer {
       })
       labelCell.appendChild(activate)
     } else {
+      const tick = el('span', { className: 'tl-compact-tick', attrs: { 'aria-hidden': 'true' } })
+      tick.style.background = groupTickColor(row.group)
+      labelCell.appendChild(tick)
       labelCell.appendChild(el('span', { className: 'tl-label-compact', text: row.label }))
     }
     rowEl.appendChild(labelCell)
+    rowEl.title = row.label
 
     for (const col of this.data.columns) {
       const cell = el('div', {
@@ -279,13 +316,15 @@ export class TableLensViewer {
         if (focal) {
           const formatted =
             col.format?.(value) ?? (col.unit ? `${value} ${col.unit}` : String(value))
-          cell.appendChild(el('span', { className: 'tl-metric-value', text: formatted }))
+          cell.appendChild(
+            el('span', { className: 'tl-metric-value', attrs: { title: formatted }, text: formatted }),
+          )
         }
       } else {
         const raw = row.values?.[col.id]
         const text = raw == null ? '' : String(raw)
         if (focal) {
-          cell.appendChild(el('span', { className: 'tl-text-value', text }))
+          cell.appendChild(el('span', { className: 'tl-text-value', attrs: { title: text }, text }))
         }
       }
 
@@ -296,25 +335,26 @@ export class TableLensViewer {
           markers.appendChild(
             el('span', {
               className: `tl-anomaly-dot ${severityClass(a.severity)}`,
-              attrs: { title: a.detail ?? a.code },
+              attrs: { title: formatAnomaly(a) },
             }),
           )
         }
         cell.appendChild(markers)
-        if (focal) {
-          const details = el('ul', { className: 'tl-anomaly-list' })
-          for (const a of rowAnomalies) {
-            const parts = [a.code]
-            if (a.detail) parts.push(a.detail)
-            if (a.observed !== undefined && a.threshold !== undefined) {
-              parts.push(`(${a.observed} vs ${a.threshold})`)
-            }
-            details.appendChild(el('li', { className: severityClass(a.severity), text: parts.join(' — ') }))
-          }
-          cell.appendChild(details)
-        }
+        cell.title = rowAnomalies.map((a) => formatAnomaly(a)).join('; ')
       }
       rowEl.appendChild(cell)
+    }
+
+    if (focal && row.anomalies?.length) {
+      const strip = el('div', { className: 'tl-row-anomalies' })
+      for (const a of row.anomalies) {
+        const item = el('div', { className: `tl-row-anomaly ${severityClass(a.severity)}` })
+        item.appendChild(el('span', { className: `tl-anomaly-dot ${severityClass(a.severity)}` }))
+        const text = formatAnomaly(a)
+        item.appendChild(el('span', { className: 'tl-row-anomaly-text', attrs: { title: text }, text }))
+        strip.appendChild(item)
+      }
+      rowEl.appendChild(strip)
     }
 
     rowEl.addEventListener('click', (e) => this.onRowClick(row.id, e))
@@ -520,8 +560,13 @@ export class TableLensViewer {
   setTheme(theme: TableLensThemeName): void {
     this.assertAlive()
     this.theme = theme
-    this.root.setAttribute('data-tl-theme', theme)
+    this.applyTheme()
     this.render()
+  }
+
+  private applyTheme(): void {
+    this.root.setAttribute('data-tl-theme', this.theme)
+    this.container.setAttribute('data-tl-theme', this.theme)
   }
 
   focusRow(rowId: string, opts?: { pin?: boolean }): void {
@@ -554,6 +599,7 @@ export class TableLensViewer {
       this.root.removeEventListener('keydown', this.keyHandler)
     }
     delete this.container.dataset.tablelensInstance
+    this.container.removeAttribute('data-tl-theme')
     this.container.classList.remove('tl-viewer-host')
     clearElement(this.container)
     this.listeners.clear()

@@ -42,8 +42,25 @@ describe('TableLensViewer', () => {
     const container = mount()
     const viewer = new TableLensViewer({ container, data: sampleData, theme: 'dark' })
     expect(container.querySelector('[data-tl-theme="dark"]')).toBeTruthy()
+    expect(container.getAttribute('data-tl-theme')).toBe('dark')
     viewer.setTheme('minimal')
     expect(container.querySelector('[data-tl-theme="minimal"]')).toBeTruthy()
+    expect(container.getAttribute('data-tl-theme')).toBe('minimal')
+    viewer.destroy()
+  })
+
+  it('hides compact labels and renders focal anomaly details in a row strip', () => {
+    const container = mount()
+    const viewer = new TableLensViewer({ container, data: sampleData, showToolbar: false })
+    const compact = container.querySelector('[data-row-id="r2"]') as HTMLElement
+    expect(compact.querySelector('.tl-compact-tick')).toBeTruthy()
+    expect(compact.querySelector('.tl-label-compact')?.textContent).toBe('Beta')
+    const focal = container.querySelector('[data-row-id="r1"]') as HTMLElement
+    focal.click()
+    const expanded = container.querySelector('[data-row-id="r1"]') as HTMLElement
+    expect(expanded.querySelector('.tl-row-anomalies')).toBeTruthy()
+    expect(expanded.querySelector('.tl-anomaly-list')).toBeFalsy()
+    expect(expanded.querySelector('.tl-row-anomaly-text')?.textContent).toContain('HIGH')
     viewer.destroy()
   })
 

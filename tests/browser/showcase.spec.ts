@@ -48,7 +48,23 @@ test.describe('showcase demo', () => {
     await page.keyboard.press('Enter')
     await activate
     await page.locator('#theme').selectOption('dark')
-    await expect(page.locator('[data-tl-theme="dark"]')).toBeVisible()
+    await expect(page.locator('.tl-root[data-tl-theme="dark"]')).toBeVisible()
+    await expect(page.locator('body')).toHaveAttribute('data-theme', 'dark')
+  })
+
+  test('focal anomaly details stay in a full-width strip and text cells ellipsis', async ({ page }) => {
+    await page.locator('#dataset').selectOption('jmix')
+    await expect(page.locator('body')).toHaveAttribute('data-dataset', 'jmix')
+    const parser = page.locator('[data-row-id="jmix-data_data_src_main_java_io_jmix_data_impl_jpql_antlr2_JPA2Parser.java"]')
+    await parser.click()
+    await expect(parser).toHaveClass(/tl-row--focal/)
+    await expect(parser.locator('.tl-row-anomalies')).toBeVisible()
+    await expect(parser.locator('.tl-anomaly-list')).toHaveCount(0)
+    const packageCell = parser.locator('[data-column-id="package"] .tl-text-value')
+    await expect(packageCell).toHaveCSS('text-overflow', 'ellipsis')
+    await expect(packageCell).toHaveCSS('overflow', 'hidden')
+    const compactTick = page.locator('.tl-row--compact .tl-compact-tick').first()
+    await expect(compactTick).toBeVisible()
   })
 
   test('switches datasets live and honors the dataset URL param', async ({ page }) => {

@@ -63,8 +63,15 @@ for (const t of themes) {
   opt.textContent = t
   themeSelect.appendChild(opt)
 }
+function applyShowcaseTheme(theme: TableLensThemeName): void {
+  viewer.setTheme(theme)
+  document.body.dataset.theme = theme
+}
+
+themeSelect.value = 'light'
+document.body.dataset.theme = 'light'
 themeSelect.addEventListener('change', () => {
-  viewer.setTheme(themeSelect.value as TableLensThemeName)
+  applyShowcaseTheme(themeSelect.value as TableLensThemeName)
 })
 
 for (const event of [
