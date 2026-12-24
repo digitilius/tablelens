@@ -30,6 +30,9 @@
     "test:unit": "vitest run tests/unit",
     "test:browser": "playwright test",
     "pack:smoke": "node scripts/pack-consumer-smoke.mjs",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "preview:demo": "vite preview --config vite.demo.config.ts",
+    "datasets:build": "node scripts/build-showcase-datasets.mjs",
     "ci": "npm run typecheck && npm run build && npm run test:unit && npm run test:browser && npm run pack:smoke"
   },
   "devDependencies": {

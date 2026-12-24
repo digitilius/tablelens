@@ -17,7 +17,7 @@ execSync('npm run build', { stdio: 'inherit', cwd: root })
 
 const child = spawn(
   'npx',
-  ['vite', 'demos/showcase', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'],
+  ['vite', '--config', 'vite.demo.config.ts', '--port', String(PORT), '--strictPort', '--host', '127.0.0.1'],
   { stdio: 'inherit', cwd: root },
 )
 

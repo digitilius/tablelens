@@ -12,6 +12,12 @@ await mkdir(outDir, { recursive: true })
 
 const tgzName = execSync('npm pack --pack-destination /tmp', { cwd: root, encoding: 'utf8' }).trim()
 const packed = join('/tmp', tgzName)
+const packedListing = execSync(`tar -tzf ${packed}`, { encoding: 'utf8' })
+for (const banned of ['demos/', 'f1-drivers.json', 'jmix-metrics.json', 'scripts/build-f1-dataset.mjs']) {
+  if (packedListing.includes(banned)) {
+    throw new Error(`npm pack unexpectedly included ${banned}`)
+  }
+}
 
 await writeFile(
   join(outDir, 'package.json'),

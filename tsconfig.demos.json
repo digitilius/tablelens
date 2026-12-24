@@ -13,6 +13,6 @@
       "@digitilius/tablelens/style.css": ["./src/tablelens.css"]
     }
   },
-  "include": ["demos/**/*.ts"],
+  "include": ["demos/**/*.ts", "demos/**/*.json"],
   "exclude": ["demos/**/dist"]
 }
