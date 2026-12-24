@@ -7,7 +7,7 @@
   "author": "Digitilius",
   "repository": {
     "type": "git",
-    "url": "https://github.com/digitilius/table-lense.git"
+    "url": "https://github.com/digitilius/tablelens.git"
   },
   "files": [
     "dist",
