@@ -1,0 +1,90 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro'
+
+const toc = [
+  { id: 'overview', label: 'Overview' },
+  { id: 'permissions', label: 'Permissions' },
+  { id: 'embedding', label: 'Embedding' },
+  { id: 'copyright', label: 'Copyright' },
+  { id: 'datasets', label: 'Gallery datasets' },
+]
+
+const licenseUrl = 'https://github.com/digitilius/tablelens/blob/main/LICENSE'
+---
+
+<DocsLayout
+  title="Licensing"
+  description="Digitilius TableLens is open source under Apache-2.0. Dataset notices for the public gallery."
+  path="/licensing"
+  toc={toc}
+>
+  <h1>Licensing</h1>
+  <p class="lede" data-licensing-summary>
+    Digitilius TableLens is <strong>open source</strong> under the
+    <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, an OSI-approved license.
+  </p>
+
+  <section class="api-section" id="overview">
+    <h2>Apache License 2.0</h2>
+    <p>
+      The software in the <a href="https://github.com/digitilius/tablelens">digitilius/tablelens</a> repository is
+      offered under Apache-2.0. Full text:
+      <a href={licenseUrl}>LICENSE on GitHub</a>.
+    </p>
+    <p>
+      The published library has <strong>zero runtime dependencies</strong>. The npm tarball contains
+      <code>dist</code>, <code>README.md</code>, and <code>LICENSE</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="permissions">
+    <h2>What Apache-2.0 allows</h2>
+    <ul>
+      <li>Use, copy, modify, and distribute the software, including commercially.</li>
+      <li>Embed the library in proprietary or open-source applications.</li>
+      <li>A patent grant from contributors, subject to the license terms.</li>
+    </ul>
+    <p>
+      Redistribution must retain copyright, patent, trademark, and attribution notices, and include a copy of the
+      license. Modified files must carry prominent notices that you changed them. This page is a summary; the
+      repository <code>LICENSE</code> file controls.
+    </p>
+  </section>
+
+  <section class="api-section" id="embedding">
+    <h2>Commercial and open-source embedding</h2>
+    <p>
+      Apache-2.0 is a permissive license. You may ship TableLens inside commercial products, internal tools, and
+      open-source projects without a separate commercial license. No pricing or sales contact is published on this
+      site.
+    </p>
+  </section>
+
+  <section class="api-section" id="copyright">
+    <h2>Copyright</h2>
+    <p>Copyright Digitilius (<a href="https://github.com/digitilius/tablelens">digitilius/tablelens</a>).</p>
+  </section>
+
+  <section class="api-section" id="datasets">
+    <h2>Gallery datasets</h2>
+    <p>Interactive gallery tables on this site are separate works with their own licenses:</p>
+    <ul>
+      <li>
+        <strong>Formula 1 All-Time Drivers</strong> — structured data from
+        <a href="https://github.com/f1db/f1db">F1DB</a> v2026.23.0, used under
+        <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>.
+        The committed snapshot is a curated top-250 slice by career starts.
+      </li>
+      <li>
+        <strong>Jmix Framework</strong> — metrics derived from
+        <a href="https://github.com/jmix-framework/jmix">jmix-framework/jmix</a> at commit
+        <code>433c7d65e5e8</code>, used under the
+        <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
+      </li>
+    </ul>
+    <p>
+      Dataset files live under <code>website/public/data/</code>. Viewing gallery pages downloads those JSON
+      snapshots; documentation pages do not load them.
+    </p>
+  </section>
+</DocsLayout>

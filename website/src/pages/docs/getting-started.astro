@@ -1,0 +1,81 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+import CodeBlock from '../../components/CodeBlock.astro'
+import { QUICK_START_INSTALL, QUICK_START_SNIPPET } from '../../lib/quick-start-snippet'
+
+const toc = [
+  { id: 'install', label: 'Install' },
+  { id: 'css', label: 'Stylesheet' },
+  { id: 'data', label: 'Dataset' },
+  { id: 'viewer', label: 'Viewer' },
+  { id: 'events', label: 'Events' },
+  { id: 'cleanup', label: 'Cleanup' },
+]
+
+const CSS_SNIPPET = `import '@digitilius/tablelens/style.css'`
+
+const EVENTS_SNIPPET = `viewer.on('selectionChange', ({ rowId, row }) => {
+  console.log('selected', rowId, row?.label)
+})
+viewer.on('sortChange', ({ sort }) => {
+  console.log('sort', sort)
+})
+viewer.on('filterChange', ({ visibleCount, totalCount }) => {
+  console.log(visibleCount, 'of', totalCount)
+})`
+
+const CLEANUP_SNIPPET = `viewer.destroy()`
+---
+
+<DocsLayout
+  title="Getting Started"
+  description="Install @digitilius/tablelens, validate a dataset, mount TableLensViewer, subscribe to events, and destroy the instance."
+  path="/docs/getting-started"
+  toc={toc}
+>
+  <h1>Getting Started</h1>
+  <p class="lede">
+    Requires Node <code>&gt;=20.19</code> for tooling. The published package is ESM only.
+  </p>
+
+  <ol class="docs-steps">
+    <li id="install">
+      <h2>Install</h2>
+      <CodeBlock code={QUICK_START_INSTALL} lang="shell" />
+    </li>
+    <li id="css">
+      <h2>Import the stylesheet</h2>
+      <p>The viewer expects the bundled CSS so compact strips, bars, and themes render correctly.</p>
+      <CodeBlock code={CSS_SNIPPET} />
+    </li>
+    <li id="data">
+      <h2>Validate a dataset</h2>
+      <p>
+        A <code>TableLensDataset</code> has <code>columns</code> and <code>rows</code>. Call
+        <code>validateTableLensData</code> to catch duplicate ids, unknown columns, and non-finite metrics before
+        mount. The viewer constructor validates again.
+      </p>
+    </li>
+    <li id="viewer">
+      <h2>Mount <code>TableLensViewer</code></h2>
+      <p>
+        Pass a live <code>HTMLElement</code> container and the dataset. Optional fields include
+        <code>theme</code>, <code>mode</code>, <code>showToolbar</code>, <code>multiFocus</code>,
+        <code>sort</code>, and <code>filter</code>.
+      </p>
+      <CodeBlock code={QUICK_START_SNIPPET} />
+    </li>
+    <li id="events">
+      <h2>Listen for events</h2>
+      <p>
+        Subscribe with <code>viewer.on(event, handler)</code>. The method returns an unsubscribe function.
+      </p>
+      <CodeBlock code={EVENTS_SNIPPET} />
+    </li>
+    <li id="cleanup">
+      <h2>Destroy</h2>
+      <p>Call <code>destroy()</code> before removing the container. Later method calls throw <code>DESTROYED</code>.</p>
+      <CodeBlock code={CLEANUP_SNIPPET} />
+    </li>
+  </ol>
+</DocsLayout>

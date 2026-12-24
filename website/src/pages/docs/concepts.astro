@@ -1,0 +1,84 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+
+const toc = [
+  { id: 'dataset', label: 'Dataset model' },
+  { id: 'focus', label: 'Focus + context' },
+  { id: 'sort-filter', label: 'Sort and filter' },
+  { id: 'anomalies', label: 'Anomalies' },
+  { id: 'themes', label: 'Themes' },
+]
+---
+
+<DocsLayout
+  title="Concepts"
+  description="How Digitilius TableLens models datasets, expands focal rows, sorts and filters, and applies themes."
+  path="/docs/concepts"
+  toc={toc}
+>
+  <h1>Concepts</h1>
+  <p class="lede">
+    These notes follow <code>src/types.ts</code>, <code>src/viewer.ts</code>, <code>src/sort.ts</code>, and
+    <code>src/filter.ts</code>.
+  </p>
+
+  <section class="api-section" id="dataset">
+    <h2>Dataset model</h2>
+    <p>
+      A table is a list of columns and a list of rows. Column <code>type</code> is <code>metric</code>,
+      <code>text</code>, or <code>category</code>. Metric values live on <code>row.metrics[columnId]</code> as finite
+      numbers. Text and category values live on <code>row.values[columnId]</code>. Optional
+      <code>row.group</code> and <code>row.kind</code> feed the toolbar filters. Optional
+      <code>row.anomalies</code> attach coded findings to a row or a specific column.
+    </p>
+    <p>
+      <code>validateTableLensData</code> requires at least one column, unique column and row ids, labels, a metrics
+      object, and metric keys that refer to metric columns. Unknown keys in <code>metrics</code>,
+      <code>values</code>, or anomaly <code>columnId</code> throw <code>UNKNOWN_COLUMN</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="focus">
+    <h2>Focus + context</h2>
+    <p>
+      Default mode is <code>compact</code>. Context rows render as thin strips with micro-bars. Clicking a row
+      selects it and, in compact mode, makes it the focal row. Focal rows show the label, badges, formatted values,
+      and anomaly text. Mode <code>expanded</code> treats every visible row as focal.
+    </p>
+    <p>
+      With <code>multiFocus: true</code>, Ctrl/Cmd-click toggles extra focal rows. Arrow keys move selection;
+      Enter emits <code>rowActivate</code>. The Open button on a focal row also emits <code>rowActivate</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="sort-filter">
+    <h2>Sort and filter</h2>
+    <p>
+      Header clicks cycle sort. Metric columns start descending, then ascending, then unsorted. Text and category
+      columns start ascending, then descending, then unsorted. Set <code>sortable: false</code> to disable a column.
+    </p>
+    <p>
+      Filter state may include <code>query</code> (label, group, kind, and stringified values),
+      <code>groups</code>, <code>kinds</code>, and <code>anomaliesOnly</code>. The default toolbar exposes search,
+      group and kind selects, the anomalies checkbox, and a compact/expanded toggle.
+    </p>
+  </section>
+
+  <section class="api-section" id="anomalies">
+    <h2>Anomalies</h2>
+    <p>
+      An anomaly is a structured finding, not a computed statistic. Hosts decide the codes and thresholds. The
+      viewer renders severity dots on the matching column and, on focal rows, a sub-strip with the detail text.
+    </p>
+  </section>
+
+  <section class="api-section" id="themes">
+    <h2>Themes</h2>
+    <p>
+      Built-in themes are <code>light</code>, <code>dark</code>, and <code>minimal</code>. The viewer sets
+      <code>data-tl-theme</code> on the root. Override appearance with CSS custom properties named
+      <code>--tl-*</code> on <code>.tl-root</code> or an ancestor. This site maps the page light/dark toggle onto
+      the viewer through the <code>tablelens-site-theme</code> event.
+    </p>
+  </section>
+</DocsLayout>

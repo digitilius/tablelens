@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import CodeBlock from '../components/CodeBlock.astro'
+import TableLensEmbed from '../components/TableLensEmbed.astro'
+import { GALLERY_DATASETS } from '../lib/datasets'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_SLOGAN } from '../lib/site'
+import { QUICK_START_INSTALL, QUICK_START_SNIPPET } from '../lib/quick-start-snippet'
+
+const capabilities = [
+  {
+    title: 'Focus + context',
+    body: 'Compact strip rows keep hundreds of entries scannable. Click or keyboard-focus a row to expand labels, badges, formatted values, and anomaly detail.',
+  },
+  {
+    title: 'Sort and filter',
+    body: 'Column headers cycle sort order. The toolbar searches labels and values, filters by group or kind, and can show anomalies only.',
+  },
+  {
+    title: 'Zero runtime dependencies',
+    body: 'The library is framework-free TypeScript and DOM. The published package has no runtime dependencies and ships ESM plus a stylesheet.',
+  },
+  {
+    title: 'Strict CSP',
+    body: 'The viewer builds DOM with createElement and textContent. Dynamic bar widths are applied through CSSOM, so a strict VS Code webview CSP can allow the widget.',
+  },
+  {
+    title: 'About 6 kB gzip',
+    body: 'The production JavaScript bundle is about 5.9 kB gzip. Styles add roughly 1.8 kB gzip. There is no charting runtime to download.',
+  },
+  {
+    title: 'TypeScript API',
+    body: 'validateTableLensData, typed events, diagnostics, and --tl-* theme tokens make the viewer straightforward to embed in apps and webviews.',
+  },
+]
+---
+
+<BaseLayout title={SITE_NAME} description={`${SITE_DESCRIPTION} ${SITE_SLOGAN}`} path="/">
+  <section class="hero">
+    <div class="hero__intro">
+      <div>
+        <h1 class="hero__title">{SITE_NAME}</h1>
+        <p class="hero__slogan">{SITE_SLOGAN}</p>
+        <p class="lede">{SITE_DESCRIPTION}</p>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/gallery">Open gallery</a>
+        <a class="btn" href="/docs/getting-started">Get started</a>
+      </div>
+    </div>
+    <TableLensEmbed datasetUrl="/data/f1-drivers.json" title="Formula 1 all-time drivers" />
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>Why a Table Lens</h2>
+    <p class="lede">
+      Paginated tables hide the distribution. Heavy data grids add virtualization, plugins, and bundle weight. A
+      focus+context Table Lens keeps the whole metric field visible as micro-bars, then expands the row you inspect.
+    </p>
+    <table class="compare-table" style="margin-top: var(--space-4)">
+      <thead>
+        <tr>
+          <th>Need</th>
+          <th>Paginated HTML table</th>
+          <th>Heavy data grid</th>
+          <th>TableLens</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>See 250 rows at once</td>
+          <td>Page 1 of N; ranking context is lost</td>
+          <td>Possible with virtualization</td>
+          <td>Compact strips keep the full set on screen</td>
+        </tr>
+        <tr>
+          <td>Compare magnitudes</td>
+          <td>Read numbers cell by cell</td>
+          <td>Usually still numeric cells</td>
+          <td>Per-column micro-bars scaled to the column max</td>
+        </tr>
+        <tr>
+          <td>Inspect one record</td>
+          <td>Open a detail pane or next page</td>
+          <td>Row expanders and custom renderers</td>
+          <td>Focal expansion in place, with the rest of the table still visible</td>
+        </tr>
+        <tr>
+          <td>Embed in a strict webview</td>
+          <td>Easy, but limited scanning</td>
+          <td>Often needs inline styles or eval-like helpers</td>
+          <td>createElement / textContent / CSSOM only</td>
+        </tr>
+        <tr>
+          <td>Runtime cost</td>
+          <td>Low</td>
+          <td>Large dependency graph</td>
+          <td>Zero runtime dependencies, ~6 kB gzip JS</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>Core capabilities</h2>
+    <div class="card-grid" style="margin-top: var(--space-4)">
+      {capabilities.map((c) => (
+        <article class="card">
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>Gallery</h2>
+    <p class="lede">Two real open datasets ship with the site. Each gallery page mounts the live viewer.</p>
+    <div class="card-grid" style="margin-top: var(--space-4)">
+      {GALLERY_DATASETS.map((d) => (
+        <article class="card">
+          <h3>
+            <a href={`/gallery/${d.slug}`}>{d.shortTitle}</a>
+            <span class="license-badge">{d.license}</span>
+          </h3>
+          <p>{d.description}</p>
+          <p class="demo-card__stats" style="margin-top: var(--space-2)">
+            <strong>{d.rowCount}</strong> rows
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>Quick start</h2>
+    <p class="lede">
+      Install <code>@digitilius/tablelens</code>, validate a dataset, and mount <code>TableLensViewer</code> on a
+      container element.
+    </p>
+    <CodeBlock code={QUICK_START_INSTALL} lang="shell" />
+    <CodeBlock code={QUICK_START_SNIPPET} />
+  </section>
+</BaseLayout>

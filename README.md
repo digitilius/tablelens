@@ -77,6 +77,19 @@ npm run build:demo  # self-contained static showcase for GitHub Pages
 npx vite --config vite.demo.config.ts
 ```
 
+## Website
+
+The official project site lives in [`website/`](website/) and is published at [https://tablelens.digitilius.online/](https://tablelens.digitilius.online/). It is a static Astro build and is not included in the npm tarball.
+
+```bash
+npm ci && npm run build
+cd website
+npm ci
+npm run dev
+```
+
+Deployment notes: [`website/DEPLOY.md`](website/DEPLOY.md).
+
 ## License
 
 Apache-2.0 — see [LICENSE](LICENSE).

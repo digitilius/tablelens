@@ -1,0 +1,34 @@
+{
+  "name": "@digitilius/tablelens-website",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Public site for Digitilius TableLens (static Astro)",
+  "scripts": {
+    "ensure-lib": "node scripts/ensure-lib-built.mjs",
+    "predev": "npm run ensure-lib",
+    "dev": "astro dev",
+    "prebuild": "npm run ensure-lib",
+    "build": "astro build",
+    "preview": "astro preview --host 127.0.0.1 --port 4321",
+    "typecheck": "astro check && tsc -p tsconfig.json --noEmit",
+    "test:unit": "vitest run",
+    "test:browser": "playwright test --project=chromium",
+    "ci": "npm run ensure-lib && npm run typecheck && npm run test:unit && npm run build && npm run test:browser"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.1",
+    "@digitilius/tablelens": "file:..",
+    "astro": "^5.7.10"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

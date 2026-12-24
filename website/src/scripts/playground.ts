@@ -1,0 +1,172 @@
+import {
+  TableLensViewer,
+  type TableLensDataset,
+  type TableLensMode,
+  type TableLensThemeName,
+} from '@digitilius/tablelens'
+
+import '@digitilius/tablelens/style.css'
+import { GALLERY_DATASETS } from '../lib/datasets'
+import { THEME_EVENT } from '../lib/site'
+import { parseDatasetText, validateUploadedDataset } from '../lib/validate-upload'
+import { getSiteTheme, mapSiteThemeToViewer } from './theme-init'
+
+export type PlaygroundHandle = { destroy: () => void }
+
+const EVENT_NAMES = [
+  'selectionChange',
+  'rowActivate',
+  'focusChange',
+  'sortChange',
+  'filterChange',
+  'modeChange',
+] as const
+
+function isTheme(value: string): value is TableLensThemeName {
+  return value === 'light' || value === 'dark' || value === 'minimal'
+}
+
+function isMode(value: string): value is TableLensMode {
+  return value === 'compact' || value === 'expanded'
+}
+
+export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHandle> {
+  const presetSelect = root.querySelector<HTMLSelectElement>('[data-preset-select]')!
+  const fileInput = root.querySelector<HTMLInputElement>('[data-file-input]')!
+  const textarea = root.querySelector<HTMLTextAreaElement>('[data-dataset-textarea]')!
+  const applyBtn = root.querySelector<HTMLButtonElement>('[data-apply-dataset]')!
+  const errorEl = root.querySelector<HTMLElement>('[data-dataset-error]')!
+  const themeSelect = root.querySelector<HTMLSelectElement>('[data-theme-select]')!
+  const modeSelect = root.querySelector<HTMLSelectElement>('[data-mode-select]')!
+  const stage = root.querySelector<HTMLElement>('[data-stage]')!
+  const status = root.querySelector<HTMLElement>('[data-status]')!
+  const eventLog = root.querySelector<HTMLElement>('[data-event-log]')!
+  const diagnostics = root.querySelector<HTMLElement>('[data-diagnostics]')!
+
+  let viewer: TableLensViewer | null = null
+
+  const setError = (message: string | null) => {
+    if (!message) {
+      errorEl.hidden = true
+      errorEl.textContent = ''
+      return
+    }
+    errorEl.hidden = false
+    errorEl.textContent = message
+  }
+
+  const logEvent = (name: string, payload: unknown) => {
+    const line = document.createElement('div')
+    line.className = 'event-log__line'
+    line.textContent = `${name}: ${JSON.stringify(payload)}`
+    eventLog.appendChild(line)
+    eventLog.scrollTop = eventLog.scrollHeight
+  }
+
+  const refreshDiagnostics = () => {
+    if (!viewer) {
+      diagnostics.textContent = '—'
+      return
+    }
+    diagnostics.textContent = JSON.stringify(viewer.getDiagnostics(), null, 2)
+  }
+
+  const bindViewer = (data: TableLensDataset) => {
+    viewer?.destroy()
+    const theme = isTheme(themeSelect.value) ? themeSelect.value : mapSiteThemeToViewer(getSiteTheme())
+    const mode = isMode(modeSelect.value) ? modeSelect.value : 'compact'
+    viewer = new TableLensViewer({
+      container: stage,
+      data,
+      theme,
+      mode,
+      multiFocus: true,
+    })
+    for (const event of EVENT_NAMES) {
+      viewer.on(event, (payload) => {
+        logEvent(event, payload)
+        refreshDiagnostics()
+      })
+    }
+    root.setAttribute('data-playground-ready', 'true')
+    status.textContent = `${data.rows.length} rows · ${data.columns.length} columns`
+    refreshDiagnostics()
+  }
+
+  const loadPreset = async (slug: string) => {
+    const preset = GALLERY_DATASETS.find((d) => d.slug === slug) ?? GALLERY_DATASETS[0]
+    status.textContent = `Loading ${preset.shortTitle}…`
+    const res = await fetch(preset.dataPath)
+    if (!res.ok) throw new Error(`Failed to load ${preset.dataPath}`)
+    const raw = await res.json()
+    const result = validateUploadedDataset(raw)
+    if (!result.ok) {
+      setError(result.error)
+      return
+    }
+    setError(null)
+    textarea.value = JSON.stringify({ columns: result.data.columns, rows: result.data.rows }, null, 2)
+    bindViewer(result.data)
+  }
+
+  presetSelect.addEventListener('change', () => {
+    void loadPreset(presetSelect.value)
+  })
+
+  applyBtn.addEventListener('click', () => {
+    const result = parseDatasetText(textarea.value)
+    if (!result.ok) {
+      setError(result.error)
+      return
+    }
+    setError(null)
+    bindViewer(result.data)
+  })
+
+  fileInput.addEventListener('change', async () => {
+    const file = fileInput.files?.[0]
+    if (!file) return
+    const text = await file.text()
+    textarea.value = text
+    const result = parseDatasetText(text)
+    if (!result.ok) {
+      setError(result.error)
+      return
+    }
+    setError(null)
+    bindViewer(result.data)
+  })
+
+  themeSelect.addEventListener('change', () => {
+    if (viewer && isTheme(themeSelect.value)) viewer.setTheme(themeSelect.value)
+    refreshDiagnostics()
+  })
+
+  modeSelect.addEventListener('change', () => {
+    if (viewer && isMode(modeSelect.value)) viewer.setMode(modeSelect.value)
+    refreshDiagnostics()
+  })
+
+  const onSiteTheme = () => {
+    const mapped = mapSiteThemeToViewer(getSiteTheme())
+    if (themeSelect.value !== 'minimal') {
+      themeSelect.value = mapped
+      viewer?.setTheme(mapped)
+      refreshDiagnostics()
+    }
+  }
+  window.addEventListener(THEME_EVENT, onSiteTheme)
+
+  const destroy = () => {
+    window.removeEventListener(THEME_EVENT, onSiteTheme)
+    viewer?.destroy()
+    viewer = null
+    root.removeAttribute('data-playground-ready')
+  }
+  window.addEventListener('pagehide', destroy)
+
+  themeSelect.value = mapSiteThemeToViewer(getSiteTheme())
+  await loadPreset(presetSelect.value || GALLERY_DATASETS[0].slug)
+
+  return { destroy }
+}

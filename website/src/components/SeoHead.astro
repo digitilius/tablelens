@@ -1,0 +1,29 @@
+---
+import { SITE_NAME, canonicalUrl } from '../lib/site'
+
+export interface Props {
+  title: string
+  description: string
+  path?: string
+}
+
+const { title, description, path = Astro.url.pathname } = Astro.props
+const canonical = canonicalUrl(path)
+const fullTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta name="theme-color" content="#222629" />

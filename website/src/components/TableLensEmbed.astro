@@ -1,0 +1,36 @@
+---
+export interface Props {
+  datasetUrl: string
+  title?: string
+  tall?: boolean
+}
+
+const { datasetUrl, title = 'TableLens viewer', tall = false } = Astro.props
+---
+
+<section
+  class:list={['tablelens-panel', tall && 'tablelens-panel--tall']}
+  data-tablelens-embed
+  data-dataset-url={datasetUrl}
+  aria-label={title}
+>
+  <div class="tablelens-panel__stage" data-stage></div>
+  <p class="tablelens-panel__status" data-status role="status">Preparing viewer…</p>
+</section>
+
+<script>
+  import { mountTableLensEmbed } from '../scripts/tablelens-host'
+
+  const hosts = document.querySelectorAll('[data-tablelens-embed]')
+  const handles: Array<{ destroy: () => void }> = []
+
+  for (const host of hosts) {
+    if (host instanceof HTMLElement) {
+      void mountTableLensEmbed(host).then((h) => handles.push(h))
+    }
+  }
+
+  const cleanup = () => handles.forEach((h) => h.destroy())
+  document.addEventListener('astro:before-swap', cleanup)
+  window.addEventListener('pagehide', cleanup)
+</script>
