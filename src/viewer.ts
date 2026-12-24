@@ -1,0 +1,562 @@
+import { TableLensError } from './errors.js'
+import { filterRows, normalizeFilter, collectCategories, EMPTY_FILTER } from './filter.js'
+import { createInstanceId } from './instance-id.js'
+import { nextSortState, sortRows } from './sort.js'
+import {
+  DEFAULT_TABLE_LENS_OPTIONS,
+  type TableLensDataset,
+  type TableLensEventMap,
+  type TableLensFilterState,
+  type TableLensMode,
+  type TableLensRow,
+  type TableLensSortState,
+  type TableLensThemeName,
+  type TableLensViewerOptions,
+  type TableLensDiagnostics,
+} from './types.js'
+import { validateTableLensData, computeMetricMax } from './validate.js'
+import { clearElement, el, severityClass } from './dom.js'
+
+type EventHandler<K extends keyof TableLensEventMap> = (payload: TableLensEventMap[K]) => void
+
+function assertContainer(container: HTMLElement): void {
+  if (!(container instanceof HTMLElement)) {
+    throw new TableLensError('INVALID_CONTAINER')
+  }
+}
+
+export class TableLensViewer {
+  readonly instanceId: string
+
+  private destroyed = false
+  private container: HTMLElement
+  private root!: HTMLElement
+  private toolbarEl!: HTMLElement
+  private bodyEl!: HTMLElement
+  private headerEl!: HTMLElement
+  private emptyEl!: HTMLElement
+  private searchInput!: HTMLInputElement
+  private anomaliesToggle!: HTMLInputElement
+  private modeBtn!: HTMLButtonElement
+  private eventLogEl: HTMLElement | null = null
+
+  private data: TableLensDataset
+  private theme: TableLensThemeName
+  private mode: TableLensMode
+  private showToolbar: boolean
+  private multiFocus: boolean
+  private sort: TableLensSortState | null
+  private filter: TableLensFilterState
+  private selectedRowId: string | null
+  private focalRowIds: Set<string>
+
+  private listeners = new Map<keyof TableLensEventMap, Set<EventHandler<keyof TableLensEventMap>>>()
+  private keyHandler = (e: KeyboardEvent) => this.onKeyDown(e)
+  private boundContainer = false
+
+  constructor(options: TableLensViewerOptions) {
+    assertContainer(options.container)
+    this.container = options.container
+    this.instanceId = createInstanceId()
+    this.data = validateTableLensData(options.data)
+    this.theme = options.theme ?? DEFAULT_TABLE_LENS_OPTIONS.theme
+    this.mode = options.mode ?? DEFAULT_TABLE_LENS_OPTIONS.mode
+    this.showToolbar = options.showToolbar ?? DEFAULT_TABLE_LENS_OPTIONS.showToolbar
+    this.multiFocus = options.multiFocus ?? DEFAULT_TABLE_LENS_OPTIONS.multiFocus
+    this.sort = options.sort ?? null
+    this.filter = normalizeFilter(options.filter ?? EMPTY_FILTER)
+    this.selectedRowId = options.selectedRowId ?? null
+    this.focalRowIds = new Set(options.focalRowIds ?? [])
+
+    if (this.selectedRowId && !this.rowById(this.selectedRowId)) {
+      this.selectedRowId = null
+    }
+    for (const id of [...this.focalRowIds]) {
+      if (!this.rowById(id)) this.focalRowIds.delete(id)
+    }
+
+    this.mount()
+    this.render()
+    this.emitFilterChange()
+    if (this.selectedRowId) this.emitSelectionChange()
+    if (this.focalRowIds.size) this.emitFocusChange()
+  }
+
+  private mount(): void {
+    clearElement(this.container)
+    this.container.classList.add('tl-viewer-host')
+    this.container.dataset.tablelensInstance = this.instanceId
+
+    this.root = el('div', {
+      className: 'tl-root',
+      attrs: { 'data-tl-theme': this.theme, tabindex: '0', role: 'grid' },
+    })
+
+    this.toolbarEl = el('div', { className: 'tl-toolbar' })
+  this.toolbarEl.hidden = !this.showToolbar
+
+    this.searchInput = el('input', {
+      className: 'tl-search',
+      attrs: { type: 'search', placeholder: 'Search rows…', 'aria-label': 'Search' },
+    }) as HTMLInputElement
+    this.searchInput.value = this.filter.query ?? ''
+    this.searchInput.addEventListener('input', () => {
+      this.setFilter({ ...this.filter, query: this.searchInput.value })
+    })
+
+    this.anomaliesToggle = el('input', {
+      attrs: { type: 'checkbox', id: `${this.instanceId}-anomalies` },
+    }) as HTMLInputElement
+    this.anomaliesToggle.checked = !!this.filter.anomaliesOnly
+    this.anomaliesToggle.addEventListener('change', () => {
+      this.setFilter({ ...this.filter, anomaliesOnly: this.anomaliesToggle.checked || undefined })
+    })
+    const anomaliesLabel = el('label', {
+      attrs: { for: `${this.instanceId}-anomalies` },
+      text: 'Anomalies only',
+    })
+
+    this.modeBtn = el('button', {
+      className: 'tl-mode-btn',
+      attrs: { type: 'button' },
+      text: this.mode === 'compact' ? 'Expanded' : 'Compact',
+    })
+    this.modeBtn.addEventListener('click', () => {
+      this.setMode(this.mode === 'compact' ? 'expanded' : 'compact')
+    })
+
+    const groupFilter = el('select', { className: 'tl-group-filter', attrs: { 'aria-label': 'Filter by group' } })
+    const kindFilter = el('select', { className: 'tl-kind-filter', attrs: { 'aria-label': 'Filter by kind' } })
+    groupFilter.addEventListener('change', () => {
+      const v = groupFilter.value
+      this.setFilter({ ...this.filter, groups: v ? [v] : undefined })
+    })
+    kindFilter.addEventListener('change', () => {
+      const v = kindFilter.value
+      this.setFilter({ ...this.filter, kinds: v ? [v] : undefined })
+    })
+    this.toolbarEl.append(this.searchInput, groupFilter, kindFilter, anomaliesLabel, this.anomaliesToggle, this.modeBtn)
+    this.toolbarEl.dataset.tlGroupFilter = ''
+    this.toolbarEl.dataset.tlKindFilter = ''
+
+    const scroll = el('div', { className: 'tl-scroll' })
+    this.headerEl = el('div', { className: 'tl-header-row', attrs: { role: 'row' } })
+    this.bodyEl = el('div', { className: 'tl-body', attrs: { role: 'rowgroup' } })
+    scroll.append(this.headerEl, this.bodyEl)
+
+    this.emptyEl = el('div', { className: 'tl-empty', text: 'No rows match the current filters.' })
+    this.emptyEl.hidden = true
+
+    this.root.append(this.toolbarEl, scroll, this.emptyEl)
+    this.container.appendChild(this.root)
+
+    this.root.addEventListener('keydown', this.keyHandler)
+    this.boundContainer = true
+  }
+
+  attachDemoEventLog(target: HTMLElement): void {
+    this.eventLogEl = target
+  }
+
+  private rowById(id: string): TableLensRow | undefined {
+    return this.data.rows.find((r) => r.id === id)
+  }
+
+  private visibleRows(): TableLensRow[] {
+    const filtered = filterRows(this.data.rows, this.filter)
+    return sortRows(filtered, this.data.columns, this.sort)
+  }
+
+  private isFocal(rowId: string): boolean {
+    if (this.mode === 'expanded') return true
+    return this.focalRowIds.has(rowId)
+  }
+
+  private render(): void {
+    this.root.setAttribute('data-tl-theme', this.theme)
+    this.root.style.setProperty('--tl-col-count', String(this.data.columns.length))
+    this.modeBtn.textContent = this.mode === 'compact' ? 'Expanded' : 'Compact'
+
+    const { groups, kinds } = collectCategories(this.data.rows)
+    const groupSelect = this.toolbarEl.querySelector('.tl-group-filter') as HTMLSelectElement
+    const kindSelect = this.toolbarEl.querySelector('.tl-kind-filter') as HTMLSelectElement
+    if (groupSelect) {
+      clearElement(groupSelect)
+      groupSelect.appendChild(el('option', { attrs: { value: '' }, text: 'All groups' }))
+      for (const g of groups) {
+        const opt = el('option', { attrs: { value: g }, text: g })
+        if (this.filter.groups?.includes(g)) opt.selected = true
+        groupSelect.appendChild(opt)
+      }
+    }
+    if (kindSelect) {
+      clearElement(kindSelect)
+      kindSelect.appendChild(el('option', { attrs: { value: '' }, text: 'All kinds' }))
+      for (const k of kinds) {
+        const opt = el('option', { attrs: { value: k }, text: k })
+        if (this.filter.kinds?.includes(k)) opt.selected = true
+        kindSelect.appendChild(opt)
+      }
+    }
+
+    clearElement(this.headerEl)
+    const labelHead = el('div', { className: 'tl-header-cell tl-header-label', text: 'Row' })
+    this.headerEl.appendChild(labelHead)
+    for (const col of this.data.columns) {
+      const cell = el('button', {
+        className: 'tl-header-cell tl-header-metric',
+        attrs: { type: 'button', 'data-column-id': col.id },
+        text: col.label,
+      })
+      if (this.sort?.columnId === col.id) {
+        cell.classList.add('tl-sorted')
+        cell.setAttribute('aria-sort', this.sort.direction === 'asc' ? 'ascending' : 'descending')
+        cell.appendChild(el('span', { className: 'tl-sort-indicator', text: this.sort.direction === 'asc' ? '↑' : '↓' }))
+      }
+      if (col.sortable === false) {
+        cell.disabled = true
+        cell.classList.add('tl-unsortable')
+      } else {
+        cell.addEventListener('click', () => this.onHeaderClick(col.id))
+      }
+      this.headerEl.appendChild(cell)
+    }
+
+    clearElement(this.bodyEl)
+    const rows = this.visibleRows()
+    this.emptyEl.hidden = rows.length > 0
+
+    for (const row of rows) {
+      this.bodyEl.appendChild(this.renderRow(row))
+    }
+  }
+
+  private renderRow(row: TableLensRow): HTMLElement {
+    const focal = this.isFocal(row.id)
+    const selected = this.selectedRowId === row.id
+    const rowEl = el('div', {
+      className: `tl-row${focal ? ' tl-row--focal' : ' tl-row--compact'}${selected ? ' tl-row--selected' : ''}`,
+      attrs: { role: 'row', 'data-row-id': row.id, tabindex: '-1' },
+    })
+
+    const labelCell = el('div', { className: 'tl-cell tl-cell--label', attrs: { role: 'gridcell' } })
+    if (focal) {
+      labelCell.appendChild(el('span', { className: 'tl-label', text: row.label }))
+      const badges = el('div', { className: 'tl-badges' })
+      if (row.group) badges.appendChild(el('span', { className: 'tl-badge', text: row.group }))
+      if (row.kind) badges.appendChild(el('span', { className: 'tl-badge tl-badge--kind', text: row.kind }))
+      if (badges.childNodes.length) labelCell.appendChild(badges)
+      const activate = el('button', {
+        className: 'tl-activate-btn',
+        attrs: { type: 'button', 'aria-label': `Activate ${row.label}` },
+        text: 'Open',
+      })
+      activate.addEventListener('click', (e) => {
+        e.stopPropagation()
+        this.emitRowActivate(row.id, 'button')
+      })
+      labelCell.appendChild(activate)
+    } else {
+      labelCell.appendChild(el('span', { className: 'tl-label-compact', text: row.label }))
+    }
+    rowEl.appendChild(labelCell)
+
+    for (const col of this.data.columns) {
+      const cell = el('div', {
+        className: 'tl-cell tl-cell--data',
+        attrs: { role: 'gridcell', 'data-column-id': col.id },
+      })
+      if (col.type === 'metric') {
+        const max = computeMetricMax(this.data, col.id, col.max)
+        const value = row.metrics[col.id] ?? 0
+        const pct = Math.min(100, Math.max(0, (value / max) * 100))
+        const track = el('div', { className: 'tl-bar-track' })
+        const bar = el('div', { className: 'tl-bar-fill' })
+        if (col.accent) bar.style.setProperty('--tl-bar-accent', col.accent)
+        bar.style.width = `${pct}%`
+        track.appendChild(bar)
+        cell.appendChild(track)
+        if (focal) {
+          const formatted =
+            col.format?.(value) ?? (col.unit ? `${value} ${col.unit}` : String(value))
+          cell.appendChild(el('span', { className: 'tl-metric-value', text: formatted }))
+        }
+      } else {
+        const raw = row.values?.[col.id]
+        const text = raw == null ? '' : String(raw)
+        if (focal) {
+          cell.appendChild(el('span', { className: 'tl-text-value', text }))
+        }
+      }
+
+      const rowAnomalies = row.anomalies?.filter((a) => !a.columnId || a.columnId === col.id) ?? []
+      if (rowAnomalies.length) {
+        const markers = el('div', { className: 'tl-anomaly-markers' })
+        for (const a of rowAnomalies) {
+          markers.appendChild(
+            el('span', {
+              className: `tl-anomaly-dot ${severityClass(a.severity)}`,
+              attrs: { title: a.detail ?? a.code },
+            }),
+          )
+        }
+        cell.appendChild(markers)
+        if (focal) {
+          const details = el('ul', { className: 'tl-anomaly-list' })
+          for (const a of rowAnomalies) {
+            const parts = [a.code]
+            if (a.detail) parts.push(a.detail)
+            if (a.observed !== undefined && a.threshold !== undefined) {
+              parts.push(`(${a.observed} vs ${a.threshold})`)
+            }
+            details.appendChild(el('li', { className: severityClass(a.severity), text: parts.join(' — ') }))
+          }
+          cell.appendChild(details)
+        }
+      }
+      rowEl.appendChild(cell)
+    }
+
+    rowEl.addEventListener('click', (e) => this.onRowClick(row.id, e))
+    rowEl.addEventListener('dblclick', () => this.emitRowActivate(row.id, 'double-click'))
+    return rowEl
+  }
+
+  private onHeaderClick(columnId: string): void {
+    const col = this.data.columns.find((c) => c.id === columnId)
+    if (!col) return
+    const next = nextSortState(col, this.sort)
+    this.setSort(next)
+  }
+
+  private onRowClick(rowId: string, e: MouseEvent): void {
+    const multi = this.multiFocus && (e.metaKey || e.ctrlKey)
+    if (multi) {
+      if (this.focalRowIds.has(rowId)) this.focalRowIds.delete(rowId)
+      else this.focalRowIds.add(rowId)
+      this.selectedRowId = rowId
+      this.emitFocusChange()
+      this.emitSelectionChange()
+      this.render()
+      return
+    }
+    this.selectedRowId = rowId
+  if (this.mode === 'compact') {
+      this.focalRowIds.clear()
+      this.focalRowIds.add(rowId)
+      this.emitFocusChange()
+    }
+    this.emitSelectionChange()
+    this.render()
+    this.focusRowEl(rowId)
+  }
+
+  private onKeyDown(e: KeyboardEvent): void {
+    if (this.destroyed) return
+    const rows = this.visibleRows()
+    if (!rows.length) return
+    const idx = rows.findIndex((r) => r.id === this.selectedRowId)
+    if (e.key === 'ArrowDown') {
+      e.preventDefault()
+      const next = rows[Math.min(rows.length - 1, idx < 0 ? 0 : idx + 1)]
+      this.selectAndFocus(next.id)
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault()
+      const next = rows[Math.max(0, idx <= 0 ? 0 : idx - 1)]
+      this.selectAndFocus(next.id)
+    } else if (e.key === 'Enter' && this.selectedRowId) {
+      e.preventDefault()
+      this.emitRowActivate(this.selectedRowId, 'enter')
+    }
+  }
+
+  private selectAndFocus(rowId: string): void {
+    this.selectedRowId = rowId
+    if (this.mode === 'compact') {
+      this.focalRowIds.clear()
+      this.focalRowIds.add(rowId)
+      this.emitFocusChange()
+    }
+    this.emitSelectionChange()
+    this.render()
+    this.focusRowEl(rowId)
+  }
+
+  private focusRowEl(rowId: string): void {
+    const row = this.bodyEl.querySelector(`[data-row-id="${CSS.escape(rowId)}"]`) as HTMLElement | null
+    row?.scrollIntoView({ block: 'nearest' })
+  }
+
+  private emit<K extends keyof TableLensEventMap>(type: K, payload: TableLensEventMap[K]): void {
+    const set = this.listeners.get(type)
+    if (set) {
+      for (const fn of set) (fn as EventHandler<K>)(payload)
+    }
+    if (this.eventLogEl) {
+      const line = el('div', { className: 'tl-log-line', text: `${type}: ${JSON.stringify(payload)}` })
+      this.eventLogEl.appendChild(line)
+    }
+  }
+
+  on<K extends keyof TableLensEventMap>(type: K, fn: EventHandler<K>): () => void {
+    if (!this.listeners.has(type)) this.listeners.set(type, new Set())
+    this.listeners.get(type)!.add(fn as EventHandler<keyof TableLensEventMap>)
+    return () => this.off(type, fn)
+  }
+
+  off<K extends keyof TableLensEventMap>(type: K, fn: EventHandler<K>): void {
+    this.listeners.get(type)?.delete(fn as EventHandler<keyof TableLensEventMap>)
+  }
+
+  private assertAlive(): void {
+    if (this.destroyed) throw new TableLensError('DESTROYED')
+  }
+
+  private emitSelectionChange(): void {
+    const row = this.selectedRowId ? this.rowById(this.selectedRowId) ?? null : null
+    this.emit('selectionChange', { rowId: this.selectedRowId, row })
+  }
+
+  private emitFocusChange(): void {
+    this.emit('focusChange', { focalRowIds: this.getFocalRowIds() })
+  }
+
+  private emitFilterChange(): void {
+    const visible = this.visibleRows()
+    this.emit('filterChange', {
+      filter: { ...this.filter },
+      visibleCount: visible.length,
+      totalCount: this.data.rows.length,
+    })
+  }
+
+  private emitRowActivate(rowId: string, trigger: 'double-click' | 'enter' | 'button'): void {
+    const row = this.rowById(rowId)
+    if (!row) return
+    this.emit('rowActivate', { rowId, row, trigger })
+  }
+
+  getFocalRowIds(): string[] {
+    return [...this.focalRowIds].sort()
+  }
+
+  getSelection(): string | null {
+    return this.selectedRowId
+  }
+
+  getSort(): TableLensSortState | null {
+    return this.sort ? { ...this.sort } : null
+  }
+
+  getFilter(): TableLensFilterState {
+    return { ...this.filter }
+  }
+
+  getMode(): TableLensMode {
+    return this.mode
+  }
+
+  getTheme(): TableLensThemeName {
+    return this.theme
+  }
+
+  getDiagnostics(): TableLensDiagnostics {
+    const visible = this.visibleRows()
+    return {
+      instanceId: this.instanceId,
+      theme: this.theme,
+      mode: this.mode,
+      sort: this.getSort(),
+      filter: this.getFilter(),
+      selectedRowId: this.selectedRowId,
+      focalRowIds: this.getFocalRowIds(),
+      visibleCount: visible.length,
+      totalCount: this.data.rows.length,
+    }
+  }
+
+  setData(data: TableLensDataset): void {
+    this.assertAlive()
+    this.data = validateTableLensData(data)
+    if (this.selectedRowId && !this.rowById(this.selectedRowId)) this.selectedRowId = null
+    for (const id of [...this.focalRowIds]) {
+      if (!this.rowById(id)) this.focalRowIds.delete(id)
+    }
+    this.render()
+    this.emitFilterChange()
+    this.emitSelectionChange()
+    this.emitFocusChange()
+  }
+
+  setSort(sort: TableLensSortState | null): void {
+    this.assertAlive()
+    this.sort = sort ? { ...sort } : null
+    this.render()
+    this.emit('sortChange', { sort: this.getSort() })
+    this.emitFilterChange()
+  }
+
+  setFilter(filter: TableLensFilterState): void {
+    this.assertAlive()
+    this.filter = normalizeFilter(filter)
+    this.searchInput.value = this.filter.query ?? ''
+    this.anomaliesToggle.checked = !!this.filter.anomaliesOnly
+    this.render()
+    this.emitFilterChange()
+  }
+
+  setMode(mode: TableLensMode): void {
+    this.assertAlive()
+    if (this.mode === mode) return
+    this.mode = mode
+    this.modeBtn.textContent = mode === 'compact' ? 'Expanded' : 'Compact'
+    if (mode === 'expanded') {
+      /* focal set ignored visually */
+    }
+    this.render()
+    this.emit('modeChange', { mode })
+  }
+
+  setTheme(theme: TableLensThemeName): void {
+    this.assertAlive()
+    this.theme = theme
+    this.root.setAttribute('data-tl-theme', theme)
+    this.render()
+  }
+
+  focusRow(rowId: string, opts?: { pin?: boolean }): void {
+    this.assertAlive()
+    if (!this.rowById(rowId)) return
+    this.selectedRowId = rowId
+    if (opts?.pin || this.multiFocus) {
+      this.focalRowIds.add(rowId)
+    } else {
+      this.focalRowIds.clear()
+      this.focalRowIds.add(rowId)
+    }
+    this.emitFocusChange()
+    this.emitSelectionChange()
+    this.render()
+    this.focusRowEl(rowId)
+  }
+
+  clearFocalRows(): void {
+    this.assertAlive()
+    this.focalRowIds.clear()
+    this.emitFocusChange()
+    this.render()
+  }
+
+  destroy(): void {
+    if (this.destroyed) return
+    this.destroyed = true
+    if (this.boundContainer) {
+      this.root.removeEventListener('keydown', this.keyHandler)
+    }
+    delete this.container.dataset.tablelensInstance
+    this.container.classList.remove('tl-viewer-host')
+    clearElement(this.container)
+    this.listeners.clear()
+    this.emit('destroyed', undefined)
+  }
+}
