@@ -1,0 +1,44 @@
+{
+  "name": "@digitilius/tablelens",
+  "version": "0.1.0",
+  "description": "Digitilius TableLens — focus+context table visualization for scannable metrics at scale",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "Digitilius",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/digitilius/table-lense.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/tablelens.d.ts",
+      "import": "./dist/tablelens.mjs"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.demos.json --noEmit",
+    "build": "vite build && node scripts/build-types.mjs",
+    "test:unit": "vitest run tests/unit",
+    "test:browser": "playwright test",
+    "pack:smoke": "node scripts/pack-consumer-smoke.mjs",
+    "ci": "npm run typecheck && npm run build && npm run test:unit && npm run test:browser && npm run pack:smoke"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2",
+    "esbuild": "^0.24.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6",
+    "vitest": "^2.1.8"
+  }
+}
