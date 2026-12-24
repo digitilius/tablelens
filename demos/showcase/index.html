@@ -5,54 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" href="data:," />
     <title>TableLens Showcase</title>
-    <style>
-      body {
-        margin: 0;
-        font-family: system-ui, sans-serif;
-        background: #0b1120;
-        color: #e2e8f0;
-      }
-      .layout {
-        display: grid;
-        grid-template-columns: 1fr 320px;
-        gap: 16px;
-        padding: 16px;
-        min-height: 100vh;
-        box-sizing: border-box;
-      }
-      #viewer {
-        min-height: 70vh;
-        border-radius: 8px;
-        overflow: hidden;
-      }
-      aside {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-      }
-      #event-log {
-        flex: 1;
-        overflow: auto;
-        font-size: 11px;
-        font-family: ui-monospace, monospace;
-        background: #1e293b;
-        border-radius: 8px;
-        padding: 8px;
-        max-height: 70vh;
-      }
-      label {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-      }
-    </style>
   </head>
   <body>
     <div class="layout">
       <div id="viewer"></div>
       <aside>
         <h1>TableLens showcase</h1>
-        <p>150-row generic software metrics dataset with anomalies.</p>
+        <label>
+          Dataset
+          <select id="dataset" aria-label="Dataset"></select>
+        </label>
+        <p id="dataset-subtitle" class="subtitle"></p>
+        <p id="dataset-attribution" class="attribution"></p>
         <label>
           Theme
           <select id="theme"></select>

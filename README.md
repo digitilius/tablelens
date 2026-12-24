@@ -40,13 +40,41 @@ const viewer = new TableLensViewer({
 - **Themes:** `light`, `dark`, `minimal` via `data-tl-theme` and `--tl-*` CSS variables (VS Code webview friendly).
 - **Strict CSP:** DOM built with `createElement`/`textContent`; dynamic bar widths via CSSOM only.
 
+## Showcase datasets
+
+The static showcase in `demos/showcase/` ships two real snapshots plus the original synthetic services table:
+
+- **Formula 1 (Drivers)** — top 250 all-time drivers by career starts, built from the public [F1DB](https://github.com/f1db/f1db) CSV dump (`v2026.23.0`). Columns include starts, wins, podiums, poles, fastest laps, points, DNFs, win rate, and points per start.
+- **Jmix Framework (`jmix-framework/jmix`)** — top 250 main-source Java classes by non-blank LOC, with imports, methods, file size, git commits, recent churn, and distinct authors. Metrics are extracted from a `/tmp` clone of [jmix-framework/jmix](https://github.com/jmix-framework/jmix); the clone is never committed here.
+
+The published npm tarball contains only the library (`dist`, README, LICENSE). Demo datasets stay in the repository for the showcase and GitHub Pages.
+
+Local preview:
+
+```bash
+npm run build
+npx vite --config vite.demo.config.ts
+# or, after a static build:
+npm run build:demo
+npm run preview:demo
+```
+
+Open `?dataset=f1` or `?dataset=jmix` to link a dataset directly. GitHub Pages deploys `demos/showcase` from `main` via `.github/workflows/pages.yml`.
+
+Regenerate the snapshots (network required; Jmix is cloned into `/tmp`):
+
+```bash
+npm run datasets:build
+```
+
 ## Development
 
 ```bash
 npm ci
 npm run ci          # typecheck, build, unit + browser tests, pack smoke
 npm run build
-npx vite demos/showcase
+npm run build:demo  # self-contained static showcase for GitHub Pages
+npx vite --config vite.demo.config.ts
 ```
 
 ## License
