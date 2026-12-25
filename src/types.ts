@@ -69,6 +69,8 @@ export interface TableLensOptions {
   mode?: TableLensMode
   showToolbar?: boolean
   multiFocus?: boolean
+  /** Show compact-row labels and text/category values. Default true. Set false for 8px bar-only strips. */
+  compactLabels?: boolean
 }
 
 export interface TableLensDiagnostics {
@@ -134,10 +136,11 @@ export interface TableLensEventMap {
 export type TableLensEventName = keyof TableLensEventMap
 
 export const DEFAULT_TABLE_LENS_OPTIONS: Required<
-  Pick<TableLensOptions, 'theme' | 'mode' | 'showToolbar' | 'multiFocus'>
+  Pick<TableLensOptions, 'theme' | 'mode' | 'showToolbar' | 'multiFocus' | 'compactLabels'>
 > = {
   theme: 'light',
   mode: 'compact',
   showToolbar: true,
   multiFocus: false,
+  compactLabels: true,
 }

@@ -24,8 +24,67 @@ test.describe('showcase demo', () => {
     const focal = page.locator('[data-row-id="lewis-hamilton"]')
     await expect(focal).toHaveClass(/tl-row--focal/)
     const focalBox = await focal.boundingBox()
-    expect(compactBox!.height).toBeLessThan(20)
+    expect(compactBox!.height).toBeGreaterThanOrEqual(16)
+    expect(compactBox!.height).toBeLessThanOrEqual(19)
     expect(focalBox!.height).toBeGreaterThan(40)
+    expect(focalBox!.height).toBeGreaterThan(compactBox!.height * 2)
+  })
+
+  test('compact rows show readable labels and category values without clipping', async ({ page }) => {
+    const compact = page.locator('.tl-row--compact').first()
+    const label = compact.locator('.tl-label-compact')
+    await expect(label).toBeVisible()
+    await expect(label).not.toHaveText('')
+    await expect(label).toHaveCSS('font-size', '11px')
+    await expect(label).toHaveCSS('text-overflow', 'ellipsis')
+    await expect(label).toHaveCSS('white-space', 'nowrap')
+    await expect(label).toHaveCSS('overflow', 'hidden')
+
+    const geometry = await compact.evaluate((row) => {
+      const labelEl = row.querySelector('.tl-label-compact') as HTMLElement
+      const rowBox = row.getBoundingClientRect()
+      const labelBox = labelEl.getBoundingClientRect()
+      return {
+        rowTop: rowBox.top,
+        rowBottom: rowBox.bottom,
+        labelTop: labelBox.top,
+        labelBottom: labelBox.bottom,
+        labelHeight: labelBox.height,
+        scrollHeight: labelEl.scrollHeight,
+        clientHeight: labelEl.clientHeight,
+      }
+    })
+    expect(geometry.labelTop).toBeGreaterThanOrEqual(geometry.rowTop - 0.5)
+    expect(geometry.labelBottom).toBeLessThanOrEqual(geometry.rowBottom + 0.5)
+    expect(geometry.labelHeight).toBeGreaterThanOrEqual(12)
+    expect(geometry.scrollHeight).toBeLessThanOrEqual(geometry.clientHeight + 1)
+
+    await page.locator('#theme').selectOption('dark')
+    await expect(page.locator('.tl-root[data-tl-theme="dark"]')).toBeVisible()
+    const darkGeometry = await page.locator('.tl-row--compact').first().evaluate((row) => {
+      const labelEl = row.querySelector('.tl-label-compact') as HTMLElement
+      const rowBox = row.getBoundingClientRect()
+      const labelBox = labelEl.getBoundingClientRect()
+      return {
+        rowTop: rowBox.top,
+        rowBottom: rowBox.bottom,
+        labelTop: labelBox.top,
+        labelBottom: labelBox.bottom,
+        scrollHeight: labelEl.scrollHeight,
+        clientHeight: labelEl.clientHeight,
+      }
+    })
+    expect(darkGeometry.labelTop).toBeGreaterThanOrEqual(darkGeometry.rowTop - 0.5)
+    expect(darkGeometry.labelBottom).toBeLessThanOrEqual(darkGeometry.rowBottom + 0.5)
+    expect(darkGeometry.scrollHeight).toBeLessThanOrEqual(darkGeometry.clientHeight + 1)
+
+    await page.locator('#dataset').selectOption('jmix')
+    await expect(page.locator('body')).toHaveAttribute('data-dataset', 'jmix')
+    const jmixCompact = page.locator('.tl-row--compact').first()
+    await expect(jmixCompact.locator('.tl-label-compact')).toBeVisible()
+    await expect(jmixCompact.locator('[data-column-id="package"] .tl-text-value')).toBeVisible()
+    await expect(jmixCompact.locator('[data-column-id="path"] .tl-text-value')).toBeVisible()
+    await expect(jmixCompact.locator('[data-column-id="package"] .tl-text-value')).not.toHaveText('')
   })
 
   test('click expands row and expanded mode shows all focal', async ({ page }) => {
@@ -65,6 +124,7 @@ test.describe('showcase demo', () => {
     await expect(packageCell).toHaveCSS('overflow', 'hidden')
     const compactTick = page.locator('.tl-row--compact .tl-compact-tick').first()
     await expect(compactTick).toBeVisible()
+    await expect(page.locator('.tl-row--compact .tl-label-compact').first()).toBeVisible()
   })
 
   test('switches datasets live and honors the dataset URL param', async ({ page }) => {

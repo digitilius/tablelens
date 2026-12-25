@@ -41,9 +41,10 @@ const toc = [
   <section class="api-section" id="focus">
     <h2>Focus + context</h2>
     <p>
-      Default mode is <code>compact</code>. Context rows render as thin strips with micro-bars. Clicking a row
-      selects it and, in compact mode, makes it the focal row. Focal rows show the label, badges, formatted values,
-      and anomaly text. Mode <code>expanded</code> treats every visible row as focal.
+      Default mode is <code>compact</code>. Context rows render as 18px strips with an 11px label, muted
+      text/category values, and micro-bars. Clicking a row selects it and, in compact mode, makes it the focal row.
+      Focal rows show a larger bold label, badges, formatted values, and anomaly text. Mode <code>expanded</code>
+      treats every visible row as focal. Set <code>compactLabels: false</code> to restore 8px bar-only strips.
     </p>
     <p>
       With <code>multiFocus: true</code>, Ctrl/Cmd-click toggles extra focal rows. Arrow keys move selection;
