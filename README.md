@@ -1,6 +1,6 @@
 # @digitilius/tablelens
 
-**TableLens** is a standalone, framework-free TypeScript/DOM library for focus+context table visualization of metrics at scale. Compact strip rows keep hundreds of entries scannable; focal expansion reveals labels, badges, formatted values, and anomaly detail.
+**TableLens** is a standalone, framework-free TypeScript/DOM library for focus+context table visualization of metrics at scale. Compact strip rows keep hundreds of entries scannable with readable labels and category values; focal expansion reveals badges, formatted values, and anomaly detail.
 
 ## Install
 
@@ -34,7 +34,7 @@ const viewer = new TableLensViewer({
 
 ## Features
 
-- **Focus + context:** compact horizontal bar rows; click or keyboard navigation expands focal rows.
+- **Focus + context:** compact rows show 11px labels, muted text/category values, and micro-bars; click or keyboard navigation expands focal rows. Pass `compactLabels: false` for 8px bar-only strips.
 - **Sort & filter:** column header sort cycles, toolbar search, group/kind filters, anomalies-only.
 - **Events:** `selectionChange`, `rowActivate`, `focusChange`, `sortChange`, `filterChange`, `modeChange`.
 - **Themes:** `light`, `dark`, `minimal` via `data-tl-theme` and `--tl-*` CSS variables (VS Code webview friendly).

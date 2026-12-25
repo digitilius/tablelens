@@ -19,7 +19,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
 --tl-row-selected, --tl-selected-fg, --tl-bar-track, --tl-bar-fill,
 --tl-bar-accent, --tl-accent, --tl-button-bg, --tl-button-fg,
 --tl-badge-bg, --tl-badge-fg, --tl-input-bg, --tl-compact-height,
---tl-focal-min-height, --tl-font-family, --tl-font-size, --tl-col-count`
+--tl-compact-row-height, --tl-focal-min-height, --tl-font-family, --tl-font-size, --tl-col-count`
 ---
 
 <DocsLayout
@@ -57,7 +57,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p class="api-kind">Class</p>
     <p>
       Construct with <code>TableLensViewerOptions</code>: required <code>container</code> and <code>data</code>,
-      plus optional theme, mode, toolbar, multi-focus, selection, sort, and filter.
+      plus optional theme, mode, toolbar, multi-focus, compact labels, selection, sort, and filter.
     </p>
     <ul class="api-member-list">
       <li><code>on(event, handler)</code> / <code>off(event, handler)</code> — subscribe to viewer events.</li>
@@ -96,7 +96,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <h2><span class="api-symbol">DEFAULT_TABLE_LENS_OPTIONS</span></h2>
     <p class="api-kind">Constant</p>
     <p>
-      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, multiFocus: false }`}</code>
+      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, multiFocus: false, compactLabels: true }`}</code>
     </p>
   </section>
 

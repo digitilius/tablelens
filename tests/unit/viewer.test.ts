@@ -49,18 +49,39 @@ describe('TableLensViewer', () => {
     viewer.destroy()
   })
 
-  it('hides compact labels and renders focal anomaly details in a row strip', () => {
+  it('shows compact labels, text values, and focal anomaly details in a row strip', () => {
     const container = mount()
     const viewer = new TableLensViewer({ container, data: sampleData, showToolbar: false })
+    expect(container.getAttribute('data-tl-compact-labels')).toBe('true')
     const compact = container.querySelector('[data-row-id="r2"]') as HTMLElement
     expect(compact.querySelector('.tl-compact-tick')).toBeTruthy()
     expect(compact.querySelector('.tl-label-compact')?.textContent).toBe('Beta')
+    expect(compact.querySelector('[data-column-id="name"] .tl-text-value')?.textContent).toBe('Beta svc')
+    expect(compact.querySelector('[data-column-id="tier"] .tl-text-value')?.textContent).toBe('silver')
     const focal = container.querySelector('[data-row-id="r1"]') as HTMLElement
     focal.click()
     const expanded = container.querySelector('[data-row-id="r1"]') as HTMLElement
+    expect(expanded.querySelector('.tl-label')?.textContent).toBe('Alpha')
+    expect(expanded.querySelector('.tl-activate-btn')).toBeTruthy()
     expect(expanded.querySelector('.tl-row-anomalies')).toBeTruthy()
     expect(expanded.querySelector('.tl-anomaly-list')).toBeFalsy()
     expect(expanded.querySelector('.tl-row-anomaly-text')?.textContent).toContain('HIGH')
+    viewer.destroy()
+  })
+
+  it('can opt out of compact labels for bar-only strips', () => {
+    const container = mount()
+    const viewer = new TableLensViewer({
+      container,
+      data: sampleData,
+      showToolbar: false,
+      compactLabels: false,
+    })
+    expect(container.getAttribute('data-tl-compact-labels')).toBe('false')
+    const compact = container.querySelector('[data-row-id="r2"]') as HTMLElement
+    expect(compact.querySelector('.tl-compact-tick')).toBeTruthy()
+    expect(compact.querySelector('.tl-label-compact')?.textContent).toBe('Beta')
+    expect(compact.querySelector('.tl-text-value')).toBeFalsy()
     viewer.destroy()
   })
 

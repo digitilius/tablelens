@@ -40,9 +40,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
     <h2>Visual encoding</h2>
     <p>
       Each dataset is a cases-by-variables table. Rows are cases (drivers, classes, services). Columns are metric,
-      text, or category variables. In compact mode a row is an 8px strip: a group tick, a truncated label, and one
-      micro-bar per metric column. Text and category values stay hidden until the row is focal, which keeps the
-      compressed field graphical rather than a wall of clipped strings.
+      text, or category variables. In compact mode a row is an 18px strip: a group tick, an 11px truncated label,
+      one micro-bar per metric column, and muted single-line text or category values. Focal rows stay taller and
+      carry badges, formatted numbers, and anomaly detail.
     </p>
     <p>
       Focal rows grow to at least 56px. The label, group and kind badges, formatted metric values, text cells, and an

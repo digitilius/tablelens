@@ -64,6 +64,7 @@ export class TableLensViewer {
   private mode: TableLensMode
   private showToolbar: boolean
   private multiFocus: boolean
+  private compactLabels: boolean
   private sort: TableLensSortState | null
   private filter: TableLensFilterState
   private selectedRowId: string | null
@@ -82,6 +83,7 @@ export class TableLensViewer {
     this.mode = options.mode ?? DEFAULT_TABLE_LENS_OPTIONS.mode
     this.showToolbar = options.showToolbar ?? DEFAULT_TABLE_LENS_OPTIONS.showToolbar
     this.multiFocus = options.multiFocus ?? DEFAULT_TABLE_LENS_OPTIONS.multiFocus
+    this.compactLabels = options.compactLabels ?? DEFAULT_TABLE_LENS_OPTIONS.compactLabels
     this.sort = options.sort ?? null
     this.filter = normalizeFilter(options.filter ?? EMPTY_FILTER)
     this.selectedRowId = options.selectedRowId ?? null
@@ -106,10 +108,16 @@ export class TableLensViewer {
     this.container.classList.add('tl-viewer-host')
     this.container.dataset.tablelensInstance = this.instanceId
     this.container.setAttribute('data-tl-theme', this.theme)
+    this.container.setAttribute('data-tl-compact-labels', this.compactLabels ? 'true' : 'false')
 
     this.root = el('div', {
       className: 'tl-root',
-      attrs: { 'data-tl-theme': this.theme, tabindex: '0', role: 'grid' },
+      attrs: {
+        'data-tl-theme': this.theme,
+        'data-tl-compact-labels': this.compactLabels ? 'true' : 'false',
+        tabindex: '0',
+        role: 'grid',
+      },
     })
 
     this.toolbarEl = el('div', { className: 'tl-toolbar' })
@@ -293,7 +301,9 @@ export class TableLensViewer {
       const tick = el('span', { className: 'tl-compact-tick', attrs: { 'aria-hidden': 'true' } })
       tick.style.background = groupTickColor(row.group)
       labelCell.appendChild(tick)
-      labelCell.appendChild(el('span', { className: 'tl-label-compact', text: row.label }))
+      labelCell.appendChild(
+        el('span', { className: 'tl-label-compact', attrs: { title: row.label }, text: row.label }),
+      )
     }
     rowEl.appendChild(labelCell)
     rowEl.title = row.label
@@ -323,7 +333,7 @@ export class TableLensViewer {
       } else {
         const raw = row.values?.[col.id]
         const text = raw == null ? '' : String(raw)
-        if (focal) {
+        if (focal || this.compactLabels) {
           cell.appendChild(el('span', { className: 'tl-text-value', attrs: { title: text }, text }))
         }
       }
@@ -566,7 +576,9 @@ export class TableLensViewer {
 
   private applyTheme(): void {
     this.root.setAttribute('data-tl-theme', this.theme)
+    this.root.setAttribute('data-tl-compact-labels', this.compactLabels ? 'true' : 'false')
     this.container.setAttribute('data-tl-theme', this.theme)
+    this.container.setAttribute('data-tl-compact-labels', this.compactLabels ? 'true' : 'false')
   }
 
   focusRow(rowId: string, opts?: { pin?: boolean }): void {
