@@ -1,0 +1,91 @@
+import {
+  TableLensViewer,
+  validateTableLensData,
+  type TableLensDataset,
+  type TableLensThemeName,
+} from '@digitilius/tablelens'
+import '@digitilius/tablelens/style.css'
+import { THEME_EVENT } from '../lib/site'
+import { getSiteTheme, mapSiteThemeToViewer } from './theme-init'
+
+export type TableLensHostHandle = { destroy: () => void; viewer: TableLensViewer | null }
+
+function asDataset(raw: unknown): TableLensDataset {
+  if (!raw || typeof raw !== 'object') {
+    throw new Error('Dataset JSON must be an object')
+  }
+  const file = raw as { columns?: TableLensDataset['columns']; rows?: TableLensDataset['rows'] }
+  return validateTableLensData({
+    columns: file.columns as TableLensDataset['columns'],
+    rows: file.rows as TableLensDataset['rows'],
+  })
+}
+
+export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensHostHandle> {
+  const stage = root.querySelector<HTMLElement>('[data-stage]')
+  const status = root.querySelector<HTMLElement>('[data-status]')
+  if (!stage) {
+    throw new Error('TableLens embed markup is incomplete')
+  }
+
+  const datasetUrl = root.dataset.datasetUrl
+  if (!datasetUrl) {
+    throw new Error('Missing data-dataset-url')
+  }
+
+  let viewer: TableLensViewer | null = null
+  let themeListener: ((e: Event) => void) | null = null
+  let pageHideListener: (() => void) | null = null
+
+  const setStatus = (text: string) => {
+    if (status) status.textContent = text
+  }
+
+  const applySiteTheme = (themeName?: TableLensThemeName) => {
+    if (!viewer) return
+    viewer.setTheme(themeName ?? mapSiteThemeToViewer(getSiteTheme()))
+  }
+
+  const teardown = () => {
+    if (themeListener) window.removeEventListener(THEME_EVENT, themeListener)
+    if (pageHideListener) window.removeEventListener('pagehide', pageHideListener)
+    if (viewer) {
+      viewer.destroy()
+      viewer = null
+    }
+    stage.replaceChildren()
+    root.removeAttribute('data-tablelens-ready')
+  }
+
+  try {
+    setStatus('Loading dataset…')
+    const res = await fetch(datasetUrl)
+    if (!res.ok) throw new Error(`Failed to load ${datasetUrl}: ${res.status}`)
+    const data = asDataset(await res.json())
+    viewer = new TableLensViewer({
+      container: stage,
+      data,
+      theme: mapSiteThemeToViewer(getSiteTheme()),
+      mode: 'compact',
+      multiFocus: true,
+    })
+    root.setAttribute('data-tablelens-ready', 'true')
+    setStatus(`${data.rows.length} rows · click a strip to expand · click a column header to sort`)
+
+    themeListener = () => applySiteTheme()
+    window.addEventListener(THEME_EVENT, themeListener)
+    pageHideListener = teardown
+    window.addEventListener('pagehide', pageHideListener)
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Failed to mount TableLens'
+    setStatus(message)
+    root.setAttribute('data-tablelens-error', 'true')
+  }
+
+  return {
+    destroy: teardown,
+    get viewer() {
+      return viewer
+    },
+  }
+}

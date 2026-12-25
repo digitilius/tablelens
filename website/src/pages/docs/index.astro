@@ -1,0 +1,46 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+---
+
+<DocsLayout
+  title="Documentation"
+  description="Digitilius TableLens v0.1.0 documentation — installation, concepts, API reference, examples, and licensing."
+  path="/docs"
+>
+  <h1>Documentation</h1>
+  <p class="lede">
+    <strong>@digitilius/tablelens</strong> is a framework-free TypeScript/DOM library for focus+context tables.
+    Install it from npm, import the stylesheet, validate a dataset, and mount <code>TableLensViewer</code>.
+  </p>
+  <p>
+    These docs describe the public v0.1.0 API exported from <code>src/index.ts</code>. The library is Apache-2.0
+    open source with zero runtime dependencies.
+  </p>
+
+  <div class="docs-card-grid">
+    <a class="docs-card" href="/docs/getting-started">
+      <h2>Getting Started</h2>
+      <p>Install the package, mount a viewer, handle events, and tear down cleanly.</p>
+    </a>
+    <a class="docs-card" href="/docs/concepts">
+      <h2>Concepts</h2>
+      <p>Dataset model, focus+context rows, sort and filter, themes, and anomalies.</p>
+    </a>
+    <a class="docs-card" href="/docs/api">
+      <h2>API Reference</h2>
+      <p><code>TableLensViewer</code>, validators, types, events, and <code>--tl-*</code> tokens.</p>
+    </a>
+    <a class="docs-card" href="/docs/examples">
+      <h2>Examples</h2>
+      <p>Themes, events, VS Code webview CSP, and gallery dataset loading.</p>
+    </a>
+    <a class="docs-card" href="/licensing">
+      <h2>Licensing</h2>
+      <p>Apache-2.0 terms and gallery dataset attribution.</p>
+    </a>
+    <a class="docs-card" href="/playground">
+      <h2>Playground</h2>
+      <p>Experiment with presets, JSON upload, themes, modes, and the event log.</p>
+    </a>
+  </div>
+</DocsLayout>

@@ -1,0 +1,7759 @@
+{
+  "id": "f1",
+  "title": "Formula 1 (Drivers)",
+  "subtitle": "250 all-time drivers by career starts",
+  "attribution": "Source: F1DB v2026.23.0 (https://github.com/f1db/f1db/releases/tag/v2026.23.0), snapshot 2026-12-24. CC BY 4.0.",
+  "source": {
+    "name": "F1DB",
+    "url": "https://github.com/f1db/f1db/releases/download/v2026.23.0/f1db-csv.zip",
+    "releasePage": "https://github.com/f1db/f1db/releases/tag/v2026.23.0",
+    "release": "v2026.23.0",
+    "sha256": "4507ecb6ccdaba59a65432bcf2645bee9473a5d7ee04e70295c420a57a353780",
+    "snapshotDate": "2026-12-24",
+    "license": "CC-BY-4.0",
+    "selection": "Top 250 drivers by F1DB totalRaceStarts",
+    "dnfDefinition": "Race results with positionText=DNF (started but did not finish)"
+  },
+  "columns": [
+    {
+      "id": "starts",
+      "label": "Starts",
+      "type": "metric",
+      "accent": "#38bdf8"
+    },
+    {
+      "id": "wins",
+      "label": "Wins",
+      "type": "metric",
+      "accent": "#f59e0b"
+    },
+    {
+      "id": "podiums",
+      "label": "Podiums",
+      "type": "metric",
+      "accent": "#a78bfa"
+    },
+    {
+      "id": "poles",
+      "label": "Poles",
+      "type": "metric",
+      "accent": "#22c55e"
+    },
+    {
+      "id": "fastestLaps",
+      "label": "Fastest laps",
+      "type": "metric",
+      "accent": "#14b8a6"
+    },
+    {
+      "id": "points",
+      "label": "Points",
+      "type": "metric",
+      "accent": "#60a5fa"
+    },
+    {
+      "id": "dnfs",
+      "label": "DNFs",
+      "type": "metric",
+      "accent": "#f87171"
+    },
+    {
+      "id": "winRate",
+      "label": "Win rate",
+      "type": "metric",
+      "unit": "%",
+      "accent": "#fbbf24"
+    },
+    {
+      "id": "pointsPerStart",
+      "label": "Pts/start",
+      "type": "metric",
+      "accent": "#818cf8"
+    },
+    {
+      "id": "dnfRate",
+      "label": "DNF rate",
+      "type": "metric",
+      "unit": "%",
+      "accent": "#fb7185"
+    },
+    {
+      "id": "nationality",
+      "label": "Nationality",
+      "type": "category",
+      "width": "110px"
+    },
+    {
+      "id": "constructor",
+      "label": "Constructor",
+      "type": "category",
+      "width": "120px"
+    },
+    {
+      "id": "championships",
+      "label": "Titles",
+      "type": "text",
+      "width": "64px"
+    }
+  ],
+  "rows": [
+    {
+      "id": "fernando-alonso",
+      "label": "Fernando Alonso",
+      "group": "2000s",
+      "kind": "Spanish",
+      "metrics": {
+        "starts": 449,
+        "wins": 32,
+        "podiums": 106,
+        "poles": 22,
+        "fastestLaps": 26,
+        "points": 2400,
+        "dnfs": 81,
+        "winRate": 7.13,
+        "pointsPerStart": 5.35,
+        "dnfRate": 18.04
+      },
+      "values": {
+        "nationality": "Spanish",
+        "constructor": "Renault",
+        "championships": 2
+      },
+      "metadata": {
+        "fullName": "Fernando Alonso Díaz",
+        "firstYear": 2001,
+        "lastYear": 2026,
+        "sourceDriverId": "fernando-alonso"
+      }
+    },
+    {
+      "id": "lewis-hamilton",
+      "label": "Lewis Hamilton",
+      "group": "2000s",
+      "kind": "British",
+      "metrics": {
+        "starts": 403,
+        "wins": 106,
+        "podiums": 209,
+        "poles": 105,
+        "fastestLaps": 70,
+        "points": 5301.5,
+        "dnfs": 31,
+        "winRate": 26.3,
+        "pointsPerStart": 13.16,
+        "dnfRate": 7.69
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Mercedes",
+        "championships": 7
+      },
+      "metadata": {
+        "fullName": "Lewis Carl Davidson Hamilton",
+        "firstYear": 2007,
+        "lastYear": 2026,
+        "sourceDriverId": "lewis-hamilton"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 26.3,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "kimi-raikkonen",
+      "label": "Kimi Räikkönen",
+      "group": "2000s",
+      "kind": "Finnish",
+      "metrics": {
+        "starts": 350,
+        "wins": 21,
+        "podiums": 103,
+        "poles": 18,
+        "fastestLaps": 46,
+        "points": 1873,
+        "dnfs": 65,
+        "winRate": 6,
+        "pointsPerStart": 5.35,
+        "dnfRate": 18.57
+      },
+      "values": {
+        "nationality": "Finnish",
+        "constructor": "Ferrari",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Kimi-Matias Räikkönen",
+        "firstYear": 2001,
+        "lastYear": 2021,
+        "sourceDriverId": "kimi-raikkonen"
+      }
+    },
+    {
+      "id": "rubens-barrichello",
+      "label": "Rubens Barrichello",
+      "group": "1990s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 322,
+        "wins": 11,
+        "podiums": 68,
+        "poles": 14,
+        "fastestLaps": 17,
+        "points": 658,
+        "dnfs": 91,
+        "winRate": 3.42,
+        "pointsPerStart": 2.04,
+        "dnfRate": 28.26
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Rubens Gonçalves Barrichello",
+        "firstYear": 1993,
+        "lastYear": 2011,
+        "sourceDriverId": "rubens-barrichello"
+      }
+    },
+    {
+      "id": "jenson-button",
+      "label": "Jenson Button",
+      "group": "2000s",
+      "kind": "British",
+      "metrics": {
+        "starts": 306,
+        "wins": 15,
+        "podiums": 50,
+        "poles": 8,
+        "fastestLaps": 8,
+        "points": 1235,
+        "dnfs": 61,
+        "winRate": 4.9,
+        "pointsPerStart": 4.04,
+        "dnfRate": 19.93
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "McLaren",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Jenson Alexander Lyons Button",
+        "firstYear": 2000,
+        "lastYear": 2017,
+        "sourceDriverId": "jenson-button"
+      }
+    },
+    {
+      "id": "michael-schumacher",
+      "label": "Michael Schumacher",
+      "group": "1990s",
+      "kind": "German",
+      "metrics": {
+        "starts": 306,
+        "wins": 91,
+        "podiums": 155,
+        "poles": 68,
+        "fastestLaps": 77,
+        "points": 1566,
+        "dnfs": 63,
+        "winRate": 29.74,
+        "pointsPerStart": 5.12,
+        "dnfRate": 20.59
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Ferrari",
+        "championships": 7
+      },
+      "metadata": {
+        "fullName": "Michael Schumacher",
+        "firstYear": 1991,
+        "lastYear": 2012,
+        "sourceDriverId": "michael-schumacher"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 29.74,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "sergio-perez",
+      "label": "Sergio Pérez",
+      "group": "2010s",
+      "kind": "Mexican",
+      "metrics": {
+        "starts": 304,
+        "wins": 6,
+        "podiums": 39,
+        "poles": 3,
+        "fastestLaps": 12,
+        "points": 1638,
+        "dnfs": 35,
+        "winRate": 1.97,
+        "pointsPerStart": 5.39,
+        "dnfRate": 11.51
+      },
+      "values": {
+        "nationality": "Mexican",
+        "constructor": "Force India",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Sergio Michel Pérez Mendoza",
+        "firstYear": 2011,
+        "lastYear": 2026,
+        "sourceDriverId": "sergio-perez"
+      }
+    },
+    {
+      "id": "sebastian-vettel",
+      "label": "Sebastian Vettel",
+      "group": "2000s",
+      "kind": "German",
+      "metrics": {
+        "starts": 299,
+        "wins": 53,
+        "podiums": 122,
+        "poles": 57,
+        "fastestLaps": 38,
+        "points": 3098,
+        "dnfs": 36,
+        "winRate": 17.73,
+        "pointsPerStart": 10.36,
+        "dnfRate": 12.04
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Ferrari",
+        "championships": 4
+      },
+      "metadata": {
+        "fullName": "Sebastian Vettel",
+        "firstYear": 2006,
+        "lastYear": 2022,
+        "sourceDriverId": "sebastian-vettel"
+      }
+    },
+    {
+      "id": "nico-hulkenberg",
+      "label": "Nico Hülkenberg",
+      "group": "2010s",
+      "kind": "German",
+      "metrics": {
+        "starts": 272,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 1,
+        "fastestLaps": 2,
+        "points": 636,
+        "dnfs": 41,
+        "winRate": 0,
+        "pointsPerStart": 2.34,
+        "dnfRate": 15.07
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Force India",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Nicolas Hülkenberg",
+        "firstYear": 2010,
+        "lastYear": 2026,
+        "sourceDriverId": "nico-hulkenberg"
+      }
+    },
+    {
+      "id": "felipe-massa",
+      "label": "Felipe Massa",
+      "group": "2000s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 269,
+        "wins": 11,
+        "podiums": 41,
+        "poles": 16,
+        "fastestLaps": 15,
+        "points": 1167,
+        "dnfs": 38,
+        "winRate": 4.09,
+        "pointsPerStart": 4.34,
+        "dnfRate": 14.13
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Felipe Massa",
+        "firstYear": 2002,
+        "lastYear": 2017,
+        "sourceDriverId": "felipe-massa"
+      }
+    },
+    {
+      "id": "valtteri-bottas",
+      "label": "Valtteri Bottas",
+      "group": "2010s",
+      "kind": "Finnish",
+      "metrics": {
+        "starts": 268,
+        "wins": 10,
+        "podiums": 67,
+        "poles": 20,
+        "fastestLaps": 19,
+        "points": 1797,
+        "dnfs": 35,
+        "winRate": 3.73,
+        "pointsPerStart": 6.71,
+        "dnfRate": 13.06
+      },
+      "values": {
+        "nationality": "Finnish",
+        "constructor": "Mercedes",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Valtteri Viktor Bottas",
+        "firstYear": 2012,
+        "lastYear": 2026,
+        "sourceDriverId": "valtteri-bottas"
+      }
+    },
+    {
+      "id": "daniel-ricciardo",
+      "label": "Daniel Ricciardo",
+      "group": "2010s",
+      "kind": "Australian",
+      "metrics": {
+        "starts": 257,
+        "wins": 8,
+        "podiums": 32,
+        "poles": 3,
+        "fastestLaps": 17,
+        "points": 1329,
+        "dnfs": 35,
+        "winRate": 3.11,
+        "pointsPerStart": 5.17,
+        "dnfRate": 13.62
+      },
+      "values": {
+        "nationality": "Australian",
+        "constructor": "Red Bull",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Daniel Joseph Ricciardo",
+        "firstYear": 2011,
+        "lastYear": 2024,
+        "sourceDriverId": "daniel-ricciardo"
+      }
+    },
+    {
+      "id": "max-verstappen",
+      "label": "Max Verstappen",
+      "group": "2010s",
+      "kind": "Dutch",
+      "metrics": {
+        "starts": 256,
+        "wins": 76,
+        "podiums": 141,
+        "poles": 51,
+        "fastestLaps": 39,
+        "points": 3785.5,
+        "dnfs": 32,
+        "winRate": 29.69,
+        "pointsPerStart": 14.79,
+        "dnfRate": 12.5
+      },
+      "values": {
+        "nationality": "Dutch",
+        "constructor": "Red Bull",
+        "championships": 4
+      },
+      "metadata": {
+        "fullName": "Max Emilian Verstappen",
+        "firstYear": 2014,
+        "lastYear": 2026,
+        "sourceDriverId": "max-verstappen"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 29.69,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "riccardo-patrese",
+      "label": "Riccardo Patrese",
+      "group": "1970s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 256,
+        "wins": 6,
+        "podiums": 37,
+        "poles": 8,
+        "fastestLaps": 13,
+        "points": 281,
+        "dnfs": 131,
+        "winRate": 2.34,
+        "pointsPerStart": 1.1,
+        "dnfRate": 51.17
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Riccardo Gabriele Patrese",
+        "firstYear": 1977,
+        "lastYear": 1993,
+        "sourceDriverId": "riccardo-patrese"
+      }
+    },
+    {
+      "id": "carlos-sainz-jr",
+      "label": "Carlos Sainz Jr.",
+      "group": "2010s",
+      "kind": "Spanish",
+      "metrics": {
+        "starts": 252,
+        "wins": 4,
+        "podiums": 29,
+        "poles": 6,
+        "fastestLaps": 4,
+        "points": 1347.5,
+        "dnfs": 40,
+        "winRate": 1.59,
+        "pointsPerStart": 5.35,
+        "dnfRate": 15.87
+      },
+      "values": {
+        "nationality": "Spanish",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Carlos Sainz Vázquez de Castro",
+        "firstYear": 2015,
+        "lastYear": 2026,
+        "sourceDriverId": "carlos-sainz-jr"
+      }
+    },
+    {
+      "id": "jarno-trulli",
+      "label": "Jarno Trulli",
+      "group": "1990s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 252,
+        "wins": 1,
+        "podiums": 11,
+        "poles": 4,
+        "fastestLaps": 1,
+        "points": 246.5,
+        "dnfs": 81,
+        "winRate": 0.4,
+        "pointsPerStart": 0.98,
+        "dnfRate": 32.14
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Toyota",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jarno Trulli",
+        "firstYear": 1997,
+        "lastYear": 2011,
+        "sourceDriverId": "jarno-trulli"
+      }
+    },
+    {
+      "id": "david-coulthard",
+      "label": "David Coulthard",
+      "group": "1990s",
+      "kind": "British",
+      "metrics": {
+        "starts": 246,
+        "wins": 13,
+        "podiums": 62,
+        "poles": 12,
+        "fastestLaps": 18,
+        "points": 535,
+        "dnfs": 76,
+        "winRate": 5.28,
+        "pointsPerStart": 2.17,
+        "dnfRate": 30.89
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "McLaren",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "David Marshall Coulthard",
+        "firstYear": 1994,
+        "lastYear": 2008,
+        "sourceDriverId": "david-coulthard"
+      }
+    },
+    {
+      "id": "giancarlo-fisichella",
+      "label": "Giancarlo Fisichella",
+      "group": "1990s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 229,
+        "wins": 3,
+        "podiums": 19,
+        "poles": 4,
+        "fastestLaps": 2,
+        "points": 275,
+        "dnfs": 65,
+        "winRate": 1.31,
+        "pointsPerStart": 1.2,
+        "dnfRate": 28.38
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Benetton",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Giancarlo Fisichella",
+        "firstYear": 1996,
+        "lastYear": 2009,
+        "sourceDriverId": "giancarlo-fisichella"
+      }
+    },
+    {
+      "id": "mark-webber",
+      "label": "Mark Webber",
+      "group": "2000s",
+      "kind": "Australian",
+      "metrics": {
+        "starts": 215,
+        "wins": 9,
+        "podiums": 42,
+        "poles": 13,
+        "fastestLaps": 19,
+        "points": 1047.5,
+        "dnfs": 52,
+        "winRate": 4.19,
+        "pointsPerStart": 4.87,
+        "dnfRate": 24.19
+      },
+      "values": {
+        "nationality": "Australian",
+        "constructor": "Red Bull",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Mark Alan Webber",
+        "firstYear": 2002,
+        "lastYear": 2013,
+        "sourceDriverId": "mark-webber"
+      }
+    },
+    {
+      "id": "lance-stroll",
+      "label": "Lance Stroll",
+      "group": "2010s",
+      "kind": "Canadian",
+      "metrics": {
+        "starts": 212,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 325,
+        "dnfs": 38,
+        "winRate": 0,
+        "pointsPerStart": 1.53,
+        "dnfRate": 17.92
+      },
+      "values": {
+        "nationality": "Canadian",
+        "constructor": "Aston Martin",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Lance Strulovitch",
+        "firstYear": 2017,
+        "lastYear": 2026,
+        "sourceDriverId": "lance-stroll"
+      }
+    },
+    {
+      "id": "gerhard-berger",
+      "label": "Gerhard Berger",
+      "group": "1980s",
+      "kind": "Austrian",
+      "metrics": {
+        "starts": 210,
+        "wins": 10,
+        "podiums": 48,
+        "poles": 12,
+        "fastestLaps": 21,
+        "points": 385,
+        "dnfs": 87,
+        "winRate": 4.76,
+        "pointsPerStart": 1.83,
+        "dnfRate": 41.43
+      },
+      "values": {
+        "nationality": "Austrian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Gerhard Berger",
+        "firstYear": 1984,
+        "lastYear": 1997,
+        "sourceDriverId": "gerhard-berger"
+      }
+    },
+    {
+      "id": "andrea-de-cesaris",
+      "label": "Andrea de Cesaris",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 207,
+        "wins": 0,
+        "podiums": 5,
+        "poles": 1,
+        "fastestLaps": 1,
+        "points": 59,
+        "dnfs": 132,
+        "winRate": 0,
+        "pointsPerStart": 0.29,
+        "dnfRate": 63.77
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Alfa Romeo",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Andrea de Cesaris",
+        "firstYear": 1980,
+        "lastYear": 1994,
+        "sourceDriverId": "andrea-de-cesaris"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 63.77,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "nico-rosberg",
+      "label": "Nico Rosberg",
+      "group": "2000s",
+      "kind": "German",
+      "metrics": {
+        "starts": 206,
+        "wins": 23,
+        "podiums": 57,
+        "poles": 30,
+        "fastestLaps": 20,
+        "points": 1594.5,
+        "dnfs": 28,
+        "winRate": 11.17,
+        "pointsPerStart": 7.74,
+        "dnfRate": 13.59
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Mercedes",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Nico Erik Rosberg",
+        "firstYear": 2006,
+        "lastYear": 2016,
+        "sourceDriverId": "nico-rosberg"
+      }
+    },
+    {
+      "id": "nelson-piquet",
+      "label": "Nelson Piquet",
+      "group": "1970s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 203,
+        "wins": 23,
+        "podiums": 60,
+        "poles": 24,
+        "fastestLaps": 23,
+        "points": 485.5,
+        "dnfs": 77,
+        "winRate": 11.33,
+        "pointsPerStart": 2.39,
+        "dnfRate": 37.93
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Brabham",
+        "championships": 3
+      },
+      "metadata": {
+        "fullName": "Nelson Piquet Souto Maior",
+        "firstYear": 1978,
+        "lastYear": 1991,
+        "sourceDriverId": "nelson-piquet"
+      }
+    },
+    {
+      "id": "jean-alesi",
+      "label": "Jean Alesi",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 201,
+        "wins": 1,
+        "podiums": 32,
+        "poles": 2,
+        "fastestLaps": 4,
+        "points": 241,
+        "dnfs": 82,
+        "winRate": 0.5,
+        "pointsPerStart": 1.2,
+        "dnfRate": 40.8
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jean Robert Alesi",
+        "firstYear": 1989,
+        "lastYear": 2001,
+        "sourceDriverId": "jean-alesi"
+      }
+    },
+    {
+      "id": "pierre-gasly",
+      "label": "Pierre Gasly",
+      "group": "2010s",
+      "kind": "French",
+      "metrics": {
+        "starts": 200,
+        "wins": 1,
+        "podiums": 5,
+        "poles": 1,
+        "fastestLaps": 3,
+        "points": 512,
+        "dnfs": 23,
+        "winRate": 0.5,
+        "pointsPerStart": 2.56,
+        "dnfRate": 11.5
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Alpine",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Pierre Jean-Jacques Gasly",
+        "firstYear": 2017,
+        "lastYear": 2026,
+        "sourceDriverId": "pierre-gasly"
+      }
+    },
+    {
+      "id": "alain-prost",
+      "label": "Alain Prost",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 199,
+        "wins": 51,
+        "podiums": 106,
+        "poles": 33,
+        "fastestLaps": 41,
+        "points": 798.5,
+        "dnfs": 54,
+        "winRate": 25.63,
+        "pointsPerStart": 4.01,
+        "dnfRate": 27.14
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "McLaren",
+        "championships": 4
+      },
+      "metadata": {
+        "fullName": "Alain Marie Pascal Prost",
+        "firstYear": 1980,
+        "lastYear": 1993,
+        "sourceDriverId": "alain-prost"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 25.63,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "esteban-ocon",
+      "label": "Esteban Ocon",
+      "group": "2010s",
+      "kind": "French",
+      "metrics": {
+        "starts": 198,
+        "wins": 1,
+        "podiums": 4,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 490,
+        "dnfs": 25,
+        "winRate": 0.51,
+        "pointsPerStart": 2.47,
+        "dnfRate": 12.63
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Alpine",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Esteban José Jean-Pierre Ocon-Khelfane",
+        "firstYear": 2014,
+        "lastYear": 2026,
+        "sourceDriverId": "esteban-ocon"
+      }
+    },
+    {
+      "id": "charles-leclerc",
+      "label": "Charles Leclerc",
+      "group": "2010s",
+      "kind": "Monégasque",
+      "metrics": {
+        "starts": 194,
+        "wins": 9,
+        "podiums": 56,
+        "poles": 27,
+        "fastestLaps": 15,
+        "points": 1934,
+        "dnfs": 23,
+        "winRate": 4.64,
+        "pointsPerStart": 9.97,
+        "dnfRate": 11.86
+      },
+      "values": {
+        "nationality": "Monégasque",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Charles Marc Hervé Perceval Leclerc",
+        "firstYear": 2016,
+        "lastYear": 2026,
+        "sourceDriverId": "charles-leclerc"
+      }
+    },
+    {
+      "id": "michele-alboreto",
+      "label": "Michele Alboreto",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 194,
+        "wins": 5,
+        "podiums": 23,
+        "poles": 2,
+        "fastestLaps": 4,
+        "points": 186.5,
+        "dnfs": 93,
+        "winRate": 2.58,
+        "pointsPerStart": 0.96,
+        "dnfRate": 47.94
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Michele Alboreto",
+        "firstYear": 1981,
+        "lastYear": 1994,
+        "sourceDriverId": "michele-alboreto"
+      }
+    },
+    {
+      "id": "nigel-mansell",
+      "label": "Nigel Mansell",
+      "group": "1980s",
+      "kind": "British",
+      "metrics": {
+        "starts": 187,
+        "wins": 31,
+        "podiums": 59,
+        "poles": 32,
+        "fastestLaps": 30,
+        "points": 482,
+        "dnfs": 85,
+        "winRate": 16.58,
+        "pointsPerStart": 2.58,
+        "dnfRate": 45.45
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Williams",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Nigel Ernest James Mansell",
+        "firstYear": 1980,
+        "lastYear": 1995,
+        "sourceDriverId": "nigel-mansell"
+      }
+    },
+    {
+      "id": "kevin-magnussen",
+      "label": "Kevin Magnussen",
+      "group": "2010s",
+      "kind": "Danish",
+      "metrics": {
+        "starts": 185,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 1,
+        "fastestLaps": 3,
+        "points": 202,
+        "dnfs": 28,
+        "winRate": 0,
+        "pointsPerStart": 1.09,
+        "dnfRate": 15.14
+      },
+      "values": {
+        "nationality": "Danish",
+        "constructor": "Haas",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Kevin Jan Magnussen",
+        "firstYear": 2014,
+        "lastYear": 2024,
+        "sourceDriverId": "kevin-magnussen"
+      }
+    },
+    {
+      "id": "nick-heidfeld",
+      "label": "Nick Heidfeld",
+      "group": "2000s",
+      "kind": "German",
+      "metrics": {
+        "starts": 183,
+        "wins": 0,
+        "podiums": 13,
+        "poles": 1,
+        "fastestLaps": 2,
+        "points": 259,
+        "dnfs": 45,
+        "winRate": 0,
+        "pointsPerStart": 1.42,
+        "dnfRate": 24.59
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "BMW Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Nick Lars Heidfeld",
+        "firstYear": 2000,
+        "lastYear": 2011,
+        "sourceDriverId": "nick-heidfeld"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 13,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "ralf-schumacher",
+      "label": "Ralf Schumacher",
+      "group": "1990s",
+      "kind": "German",
+      "metrics": {
+        "starts": 180,
+        "wins": 6,
+        "podiums": 27,
+        "poles": 6,
+        "fastestLaps": 8,
+        "points": 329,
+        "dnfs": 57,
+        "winRate": 3.33,
+        "pointsPerStart": 1.83,
+        "dnfRate": 31.67
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Ralf Schumacher",
+        "firstYear": 1997,
+        "lastYear": 2007,
+        "sourceDriverId": "ralf-schumacher"
+      }
+    },
+    {
+      "id": "romain-grosjean",
+      "label": "Romain Grosjean",
+      "group": "2000s",
+      "kind": "French",
+      "metrics": {
+        "starts": 179,
+        "wins": 0,
+        "podiums": 10,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 391,
+        "dnfs": 46,
+        "winRate": 0,
+        "pointsPerStart": 2.18,
+        "dnfRate": 25.7
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Haas",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Romain David Jeremie Grosjean",
+        "firstYear": 2009,
+        "lastYear": 2020,
+        "sourceDriverId": "romain-grosjean"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 10,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "graham-hill",
+      "label": "Graham Hill",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 176,
+        "wins": 14,
+        "podiums": 36,
+        "poles": 13,
+        "fastestLaps": 10,
+        "points": 289,
+        "dnfs": 71,
+        "winRate": 7.95,
+        "pointsPerStart": 1.64,
+        "dnfRate": 40.34
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "BRM",
+        "championships": 2
+      },
+      "metadata": {
+        "fullName": "Norman Graham Hill",
+        "firstYear": 1958,
+        "lastYear": 1975,
+        "sourceDriverId": "graham-hill"
+      }
+    },
+    {
+      "id": "jacques-laffite",
+      "label": "Jacques Laffite",
+      "group": "1970s",
+      "kind": "French",
+      "metrics": {
+        "starts": 176,
+        "wins": 6,
+        "podiums": 32,
+        "poles": 7,
+        "fastestLaps": 7,
+        "points": 228,
+        "dnfs": 78,
+        "winRate": 3.41,
+        "pointsPerStart": 1.3,
+        "dnfRate": 44.32
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Ligier",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jacques-Henri Marie Sabin Laffite",
+        "firstYear": 1974,
+        "lastYear": 1986,
+        "sourceDriverId": "jacques-laffite"
+      }
+    },
+    {
+      "id": "george-russell",
+      "label": "George Russell",
+      "group": "2010s",
+      "kind": "British",
+      "metrics": {
+        "starts": 175,
+        "wins": 8,
+        "podiums": 33,
+        "poles": 13,
+        "fastestLaps": 13,
+        "points": 1327,
+        "dnfs": 17,
+        "winRate": 4.57,
+        "pointsPerStart": 7.58,
+        "dnfRate": 9.71
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Mercedes",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "George William Russell",
+        "firstYear": 2017,
+        "lastYear": 2026,
+        "sourceDriverId": "george-russell"
+      }
+    },
+    {
+      "id": "lando-norris",
+      "label": "Lando Norris",
+      "group": "2010s",
+      "kind": "British",
+      "metrics": {
+        "starts": 174,
+        "wins": 14,
+        "podiums": 51,
+        "poles": 20,
+        "fastestLaps": 20,
+        "points": 1714,
+        "dnfs": 12,
+        "winRate": 8.05,
+        "pointsPerStart": 9.85,
+        "dnfRate": 6.9
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "McLaren",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Lando Norris",
+        "firstYear": 2018,
+        "lastYear": 2026,
+        "sourceDriverId": "lando-norris"
+      }
+    },
+    {
+      "id": "niki-lauda",
+      "label": "Niki Lauda",
+      "group": "1970s",
+      "kind": "Austrian",
+      "metrics": {
+        "starts": 171,
+        "wins": 25,
+        "podiums": 54,
+        "poles": 24,
+        "fastestLaps": 24,
+        "points": 420.5,
+        "dnfs": 78,
+        "winRate": 14.62,
+        "pointsPerStart": 2.46,
+        "dnfRate": 45.61
+      },
+      "values": {
+        "nationality": "Austrian",
+        "constructor": "McLaren",
+        "championships": 3
+      },
+      "metadata": {
+        "fullName": "Andreas Nikolaus Lauda",
+        "firstYear": 1971,
+        "lastYear": 1985,
+        "sourceDriverId": "niki-lauda"
+      }
+    },
+    {
+      "id": "jacques-villeneuve",
+      "label": "Jacques Villeneuve",
+      "group": "1990s",
+      "kind": "Canadian",
+      "metrics": {
+        "starts": 163,
+        "wins": 11,
+        "podiums": 23,
+        "poles": 13,
+        "fastestLaps": 9,
+        "points": 235,
+        "dnfs": 54,
+        "winRate": 6.75,
+        "pointsPerStart": 1.44,
+        "dnfRate": 33.13
+      },
+      "values": {
+        "nationality": "Canadian",
+        "constructor": "BAR",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Jacques Joseph Charles Villeneuve",
+        "firstYear": 1996,
+        "lastYear": 2006,
+        "sourceDriverId": "jacques-villeneuve"
+      }
+    },
+    {
+      "id": "thierry-boutsen",
+      "label": "Thierry Boutsen",
+      "group": "1980s",
+      "kind": "Belgian",
+      "metrics": {
+        "starts": 163,
+        "wins": 3,
+        "podiums": 15,
+        "poles": 1,
+        "fastestLaps": 1,
+        "points": 132,
+        "dnfs": 63,
+        "winRate": 1.84,
+        "pointsPerStart": 0.81,
+        "dnfRate": 38.65
+      },
+      "values": {
+        "nationality": "Belgian",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Thierry Marc Alain Boutsen",
+        "firstYear": 1983,
+        "lastYear": 1993,
+        "sourceDriverId": "thierry-boutsen"
+      }
+    },
+    {
+      "id": "ayrton-senna",
+      "label": "Ayrton Senna",
+      "group": "1980s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 161,
+        "wins": 41,
+        "podiums": 80,
+        "poles": 65,
+        "fastestLaps": 19,
+        "points": 614,
+        "dnfs": 50,
+        "winRate": 25.47,
+        "pointsPerStart": 3.81,
+        "dnfRate": 31.06
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "McLaren",
+        "championships": 3
+      },
+      "metadata": {
+        "fullName": "Ayrton Senna da Silva",
+        "firstYear": 1984,
+        "lastYear": 1994,
+        "sourceDriverId": "ayrton-senna"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 25.47,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "mika-hakkinen",
+      "label": "Mika Häkkinen",
+      "group": "1990s",
+      "kind": "Finnish",
+      "metrics": {
+        "starts": 161,
+        "wins": 20,
+        "podiums": 51,
+        "poles": 26,
+        "fastestLaps": 25,
+        "points": 420,
+        "dnfs": 58,
+        "winRate": 12.42,
+        "pointsPerStart": 2.61,
+        "dnfRate": 36.02
+      },
+      "values": {
+        "nationality": "Finnish",
+        "constructor": "McLaren",
+        "championships": 2
+      },
+      "metadata": {
+        "fullName": "Mika Pauli Häkkinen",
+        "firstYear": 1991,
+        "lastYear": 2001,
+        "sourceDriverId": "mika-hakkinen"
+      }
+    },
+    {
+      "id": "johnny-herbert",
+      "label": "Johnny Herbert",
+      "group": "1980s",
+      "kind": "British",
+      "metrics": {
+        "starts": 160,
+        "wins": 3,
+        "podiums": 7,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 98,
+        "dnfs": 69,
+        "winRate": 1.88,
+        "pointsPerStart": 0.61,
+        "dnfRate": 43.13
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "John Paul Herbert",
+        "firstYear": 1989,
+        "lastYear": 2000,
+        "sourceDriverId": "johnny-herbert"
+      }
+    },
+    {
+      "id": "martin-brundle",
+      "label": "Martin Brundle",
+      "group": "1980s",
+      "kind": "British",
+      "metrics": {
+        "starts": 160,
+        "wins": 0,
+        "podiums": 9,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 98,
+        "dnfs": 65,
+        "winRate": 0,
+        "pointsPerStart": 0.61,
+        "dnfRate": 40.63
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Martin John Brundle",
+        "firstYear": 1984,
+        "lastYear": 1996,
+        "sourceDriverId": "martin-brundle"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 9,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "olivier-panis",
+      "label": "Olivier Panis",
+      "group": "1990s",
+      "kind": "French",
+      "metrics": {
+        "starts": 157,
+        "wins": 1,
+        "podiums": 5,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 76,
+        "dnfs": 56,
+        "winRate": 0.64,
+        "pointsPerStart": 0.48,
+        "dnfRate": 35.67
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Ligier",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Olivier Jean Denis Marie Panis",
+        "firstYear": 1994,
+        "lastYear": 2005,
+        "sourceDriverId": "olivier-panis"
+      }
+    },
+    {
+      "id": "heinz-harald-frentzen",
+      "label": "Heinz-Harald Frentzen",
+      "group": "1990s",
+      "kind": "German",
+      "metrics": {
+        "starts": 156,
+        "wins": 3,
+        "podiums": 18,
+        "poles": 2,
+        "fastestLaps": 6,
+        "points": 174,
+        "dnfs": 59,
+        "winRate": 1.92,
+        "pointsPerStart": 1.12,
+        "dnfRate": 37.82
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Heinz-Harald Frentzen",
+        "firstYear": 1994,
+        "lastYear": 2003,
+        "sourceDriverId": "heinz-harald-frentzen"
+      }
+    },
+    {
+      "id": "john-watson",
+      "label": "John Watson",
+      "group": "1970s",
+      "kind": "British",
+      "metrics": {
+        "starts": 152,
+        "wins": 5,
+        "podiums": 20,
+        "poles": 2,
+        "fastestLaps": 5,
+        "points": 169,
+        "dnfs": 57,
+        "winRate": 3.29,
+        "pointsPerStart": 1.11,
+        "dnfRate": 37.5
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "McLaren",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "John Marshall Watson",
+        "firstYear": 1973,
+        "lastYear": 1985,
+        "sourceDriverId": "john-watson"
+      }
+    },
+    {
+      "id": "alexander-albon",
+      "label": "Alexander Albon",
+      "group": "2010s",
+      "kind": "Thai",
+      "metrics": {
+        "starts": 149,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 318,
+        "dnfs": 24,
+        "winRate": 0,
+        "pointsPerStart": 2.13,
+        "dnfRate": 16.11
+      },
+      "values": {
+        "nationality": "Thai",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Alexander Philippe Albon Ansusinha",
+        "firstYear": 2019,
+        "lastYear": 2026,
+        "sourceDriverId": "alexander-albon"
+      }
+    },
+    {
+      "id": "rene-arnoux",
+      "label": "René Arnoux",
+      "group": "1970s",
+      "kind": "French",
+      "metrics": {
+        "starts": 149,
+        "wins": 7,
+        "podiums": 22,
+        "poles": 18,
+        "fastestLaps": 12,
+        "points": 181,
+        "dnfs": 65,
+        "winRate": 4.7,
+        "pointsPerStart": 1.21,
+        "dnfRate": 43.62
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Ligier",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "René Alexandre Arnoux",
+        "firstYear": 1978,
+        "lastYear": 1989,
+        "sourceDriverId": "rene-arnoux"
+      }
+    },
+    {
+      "id": "derek-warwick",
+      "label": "Derek Warwick",
+      "group": "1980s",
+      "kind": "British",
+      "metrics": {
+        "starts": 147,
+        "wins": 0,
+        "podiums": 4,
+        "poles": 0,
+        "fastestLaps": 2,
+        "points": 71,
+        "dnfs": 80,
+        "winRate": 0,
+        "pointsPerStart": 0.48,
+        "dnfRate": 54.42
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Derek Stanley Arthur Warwick",
+        "firstYear": 1981,
+        "lastYear": 1993,
+        "sourceDriverId": "derek-warwick"
+      }
+    },
+    {
+      "id": "eddie-irvine",
+      "label": "Eddie Irvine",
+      "group": "1990s",
+      "kind": "British",
+      "metrics": {
+        "starts": 147,
+        "wins": 4,
+        "podiums": 26,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 191,
+        "dnfs": 61,
+        "winRate": 2.72,
+        "pointsPerStart": 1.3,
+        "dnfRate": 41.5
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Edmund Irvine Jr.",
+        "firstYear": 1993,
+        "lastYear": 2002,
+        "sourceDriverId": "eddie-irvine"
+      }
+    },
+    {
+      "id": "carlos-reutemann",
+      "label": "Carlos Reutemann",
+      "group": "1970s",
+      "kind": "Argentine",
+      "metrics": {
+        "starts": 146,
+        "wins": 12,
+        "podiums": 45,
+        "poles": 6,
+        "fastestLaps": 6,
+        "points": 310,
+        "dnfs": 48,
+        "winRate": 8.22,
+        "pointsPerStart": 2.12,
+        "dnfRate": 32.88
+      },
+      "values": {
+        "nationality": "Argentine",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Carlos Alberto Reutemann",
+        "firstYear": 1972,
+        "lastYear": 1982,
+        "sourceDriverId": "carlos-reutemann"
+      }
+    },
+    {
+      "id": "emerson-fittipaldi",
+      "label": "Emerson Fittipaldi",
+      "group": "1970s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 144,
+        "wins": 14,
+        "podiums": 35,
+        "poles": 6,
+        "fastestLaps": 6,
+        "points": 281,
+        "dnfs": 45,
+        "winRate": 9.72,
+        "pointsPerStart": 1.95,
+        "dnfRate": 31.25
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Fittipaldi",
+        "championships": 2
+      },
+      "metadata": {
+        "fullName": "Emerson Fittipaldi",
+        "firstYear": 1970,
+        "lastYear": 1980,
+        "sourceDriverId": "emerson-fittipaldi"
+      }
+    },
+    {
+      "id": "jean-pierre-jarier",
+      "label": "Jean-Pierre Jarier",
+      "group": "1970s",
+      "kind": "French",
+      "metrics": {
+        "starts": 135,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 3,
+        "fastestLaps": 3,
+        "points": 31.5,
+        "dnfs": 66,
+        "winRate": 0,
+        "pointsPerStart": 0.23,
+        "dnfRate": 48.89
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Shadow",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jean-Pierre Jacques Jarier",
+        "firstYear": 1971,
+        "lastYear": 1983,
+        "sourceDriverId": "jean-pierre-jarier"
+      }
+    },
+    {
+      "id": "clay-regazzoni",
+      "label": "Clay Regazzoni",
+      "group": "1970s",
+      "kind": "Swiss",
+      "metrics": {
+        "starts": 132,
+        "wins": 5,
+        "podiums": 28,
+        "poles": 5,
+        "fastestLaps": 15,
+        "points": 212,
+        "dnfs": 44,
+        "winRate": 3.79,
+        "pointsPerStart": 1.61,
+        "dnfRate": 33.33
+      },
+      "values": {
+        "nationality": "Swiss",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Gianclaudio Giuseppe Regazzoni",
+        "firstYear": 1970,
+        "lastYear": 1980,
+        "sourceDriverId": "clay-regazzoni"
+      }
+    },
+    {
+      "id": "eddie-cheever",
+      "label": "Eddie Cheever",
+      "group": "1970s",
+      "kind": "American",
+      "metrics": {
+        "starts": 132,
+        "wins": 0,
+        "podiums": 9,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 70,
+        "dnfs": 76,
+        "winRate": 0,
+        "pointsPerStart": 0.53,
+        "dnfRate": 57.58
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Edward McKay Cheever Jr.",
+        "firstYear": 1978,
+        "lastYear": 1989,
+        "sourceDriverId": "eddie-cheever"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 9,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "adrian-sutil",
+      "label": "Adrian Sutil",
+      "group": "2000s",
+      "kind": "German",
+      "metrics": {
+        "starts": 128,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 124,
+        "dnfs": 39,
+        "winRate": 0,
+        "pointsPerStart": 0.97,
+        "dnfRate": 30.47
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Force India",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Adrian Sutil",
+        "firstYear": 2006,
+        "lastYear": 2014,
+        "sourceDriverId": "adrian-sutil"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 128,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "mario-andretti",
+      "label": "Mario Andretti",
+      "group": "1960s",
+      "kind": "American",
+      "metrics": {
+        "starts": 128,
+        "wins": 12,
+        "podiums": 19,
+        "poles": 18,
+        "fastestLaps": 10,
+        "points": 180,
+        "dnfs": 65,
+        "winRate": 9.38,
+        "pointsPerStart": 1.41,
+        "dnfRate": 50.78
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Lotus",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Mario Gabriele Andretti",
+        "firstYear": 1968,
+        "lastYear": 1982,
+        "sourceDriverId": "mario-andretti"
+      }
+    },
+    {
+      "id": "jack-brabham",
+      "label": "Jack Brabham",
+      "group": "1950s",
+      "kind": "Australian",
+      "metrics": {
+        "starts": 126,
+        "wins": 14,
+        "podiums": 31,
+        "poles": 13,
+        "fastestLaps": 12,
+        "points": 261,
+        "dnfs": 53,
+        "winRate": 11.11,
+        "pointsPerStart": 2.07,
+        "dnfRate": 42.06
+      },
+      "values": {
+        "nationality": "Australian",
+        "constructor": "Brabham",
+        "championships": 3
+      },
+      "metadata": {
+        "fullName": "Sir John Arthur Brabham",
+        "firstYear": 1955,
+        "lastYear": 1970,
+        "sourceDriverId": "jack-brabham"
+      }
+    },
+    {
+      "id": "ronnie-peterson",
+      "label": "Ronnie Peterson",
+      "group": "1970s",
+      "kind": "Swedish",
+      "metrics": {
+        "starts": 123,
+        "wins": 10,
+        "podiums": 26,
+        "poles": 14,
+        "fastestLaps": 9,
+        "points": 206,
+        "dnfs": 49,
+        "winRate": 8.13,
+        "pointsPerStart": 1.67,
+        "dnfRate": 39.84
+      },
+      "values": {
+        "nationality": "Swedish",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Bengt Ronnie Peterson",
+        "firstYear": 1970,
+        "lastYear": 1978,
+        "sourceDriverId": "ronnie-peterson"
+      }
+    },
+    {
+      "id": "pierluigi-martini",
+      "label": "Pierluigi Martini",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 117,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 18,
+        "dnfs": 62,
+        "winRate": 0,
+        "pointsPerStart": 0.15,
+        "dnfRate": 52.99
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Pierluigi Martini",
+        "firstYear": 1984,
+        "lastYear": 1995,
+        "sourceDriverId": "pierluigi-martini"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 117,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "alan-jones",
+      "label": "Alan Jones",
+      "group": "1970s",
+      "kind": "Australian",
+      "metrics": {
+        "starts": 116,
+        "wins": 12,
+        "podiums": 24,
+        "poles": 6,
+        "fastestLaps": 13,
+        "points": 206,
+        "dnfs": 47,
+        "winRate": 10.34,
+        "pointsPerStart": 1.78,
+        "dnfRate": 40.52
+      },
+      "values": {
+        "nationality": "Australian",
+        "constructor": "Williams",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Alan Stanley Jones",
+        "firstYear": 1975,
+        "lastYear": 1986,
+        "sourceDriverId": "alan-jones"
+      }
+    },
+    {
+      "id": "jacky-ickx",
+      "label": "Jacky Ickx",
+      "group": "1960s",
+      "kind": "Belgian",
+      "metrics": {
+        "starts": 116,
+        "wins": 8,
+        "podiums": 25,
+        "poles": 13,
+        "fastestLaps": 14,
+        "points": 181,
+        "dnfs": 50,
+        "winRate": 6.9,
+        "pointsPerStart": 1.56,
+        "dnfRate": 43.1
+      },
+      "values": {
+        "nationality": "Belgian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jacques Bernard Edmon Martin Henri Ickx",
+        "firstYear": 1966,
+        "lastYear": 1979,
+        "sourceDriverId": "jacky-ickx"
+      }
+    },
+    {
+      "id": "damon-hill",
+      "label": "Damon Hill",
+      "group": "1990s",
+      "kind": "British",
+      "metrics": {
+        "starts": 115,
+        "wins": 22,
+        "podiums": 42,
+        "poles": 20,
+        "fastestLaps": 19,
+        "points": 360,
+        "dnfs": 37,
+        "winRate": 19.13,
+        "pointsPerStart": 3.13,
+        "dnfRate": 32.17
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Williams",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Damon Graham Devereux Hill",
+        "firstYear": 1992,
+        "lastYear": 1999,
+        "sourceDriverId": "damon-hill"
+      }
+    },
+    {
+      "id": "keke-rosberg",
+      "label": "Keke Rosberg",
+      "group": "1970s",
+      "kind": "Finnish",
+      "metrics": {
+        "starts": 114,
+        "wins": 5,
+        "podiums": 17,
+        "poles": 5,
+        "fastestLaps": 3,
+        "points": 159.5,
+        "dnfs": 51,
+        "winRate": 4.39,
+        "pointsPerStart": 1.4,
+        "dnfRate": 44.74
+      },
+      "values": {
+        "nationality": "Finnish",
+        "constructor": "Williams",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Keijo Erik Rosberg",
+        "firstYear": 1978,
+        "lastYear": 1986,
+        "sourceDriverId": "keke-rosberg"
+      }
+    },
+    {
+      "id": "yuki-tsunoda",
+      "label": "Yuki Tsunoda",
+      "group": "2020s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 114,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 125,
+        "dnfs": 14,
+        "winRate": 0,
+        "pointsPerStart": 1.1,
+        "dnfRate": 12.28
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "AlphaTauri",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Yuki Tsunoda",
+        "firstYear": 2021,
+        "lastYear": 2026,
+        "sourceDriverId": "yuki-tsunoda"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 114,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "patrick-tambay",
+      "label": "Patrick Tambay",
+      "group": "1970s",
+      "kind": "French",
+      "metrics": {
+        "starts": 113,
+        "wins": 2,
+        "podiums": 11,
+        "poles": 5,
+        "fastestLaps": 2,
+        "points": 103,
+        "dnfs": 54,
+        "winRate": 1.77,
+        "pointsPerStart": 0.91,
+        "dnfRate": 47.79
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Renault",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Patrick Daniel Tambay",
+        "firstYear": 1977,
+        "lastYear": 1986,
+        "sourceDriverId": "patrick-tambay"
+      }
+    },
+    {
+      "id": "denny-hulme",
+      "label": "Denny Hulme",
+      "group": "1960s",
+      "kind": "New Zealander",
+      "metrics": {
+        "starts": 112,
+        "wins": 8,
+        "podiums": 33,
+        "poles": 1,
+        "fastestLaps": 9,
+        "points": 248,
+        "dnfs": 33,
+        "winRate": 7.14,
+        "pointsPerStart": 2.21,
+        "dnfRate": 29.46
+      },
+      "values": {
+        "nationality": "New Zealander",
+        "constructor": "McLaren",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Denis Clive Hulme",
+        "firstYear": 1965,
+        "lastYear": 1974,
+        "sourceDriverId": "denny-hulme"
+      }
+    },
+    {
+      "id": "jody-scheckter",
+      "label": "Jody Scheckter",
+      "group": "1970s",
+      "kind": "South African",
+      "metrics": {
+        "starts": 112,
+        "wins": 10,
+        "podiums": 33,
+        "poles": 3,
+        "fastestLaps": 5,
+        "points": 255,
+        "dnfs": 35,
+        "winRate": 8.93,
+        "pointsPerStart": 2.28,
+        "dnfRate": 31.25
+      },
+      "values": {
+        "nationality": "South African",
+        "constructor": "Tyrrell",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Jody David Scheckter",
+        "firstYear": 1972,
+        "lastYear": 1980,
+        "sourceDriverId": "jody-scheckter"
+      }
+    },
+    {
+      "id": "heikki-kovalainen",
+      "label": "Heikki Kovalainen",
+      "group": "2000s",
+      "kind": "Finnish",
+      "metrics": {
+        "starts": 111,
+        "wins": 1,
+        "podiums": 4,
+        "poles": 1,
+        "fastestLaps": 2,
+        "points": 105,
+        "dnfs": 19,
+        "winRate": 0.9,
+        "pointsPerStart": 0.95,
+        "dnfRate": 17.12
+      },
+      "values": {
+        "nationality": "Finnish",
+        "constructor": "Lotus Racing",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Heikki Johannes Kovalainen",
+        "firstYear": 2007,
+        "lastYear": 2013,
+        "sourceDriverId": "heikki-kovalainen"
+      }
+    },
+    {
+      "id": "john-surtees",
+      "label": "John Surtees",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 111,
+        "wins": 6,
+        "podiums": 24,
+        "poles": 8,
+        "fastestLaps": 11,
+        "points": 180,
+        "dnfs": 55,
+        "winRate": 5.41,
+        "pointsPerStart": 1.62,
+        "dnfRate": 49.55
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Ferrari",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "John Norman Surtees",
+        "firstYear": 1960,
+        "lastYear": 1972,
+        "sourceDriverId": "john-surtees"
+      }
+    },
+    {
+      "id": "daniil-kvyat",
+      "label": "Daniil Kvyat",
+      "group": "2010s",
+      "kind": "Russian",
+      "metrics": {
+        "starts": 110,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 202,
+        "dnfs": 20,
+        "winRate": 0,
+        "pointsPerStart": 1.84,
+        "dnfRate": 18.18
+      },
+      "values": {
+        "nationality": "Russian",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Daniil Vyacheslavovich Kvyat",
+        "firstYear": 2013,
+        "lastYear": 2020,
+        "sourceDriverId": "daniil-kvyat"
+      }
+    },
+    {
+      "id": "philippe-alliot",
+      "label": "Philippe Alliot",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 110,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 7,
+        "dnfs": 63,
+        "winRate": 0,
+        "pointsPerStart": 0.06,
+        "dnfRate": 57.27
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Lola",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Philippe René Gabriel Alliot",
+        "firstYear": 1984,
+        "lastYear": 1994,
+        "sourceDriverId": "philippe-alliot"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 110,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "mika-salo",
+      "label": "Mika Salo",
+      "group": "1990s",
+      "kind": "Finnish",
+      "metrics": {
+        "starts": 109,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 33,
+        "dnfs": 42,
+        "winRate": 0,
+        "pointsPerStart": 0.3,
+        "dnfRate": 38.53
+      },
+      "values": {
+        "nationality": "Finnish",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Mika Juhani Salo",
+        "firstYear": 1994,
+        "lastYear": 2002,
+        "sourceDriverId": "mika-salo"
+      }
+    },
+    {
+      "id": "elio-de-angelis",
+      "label": "Elio de Angelis",
+      "group": "1970s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 108,
+        "wins": 2,
+        "podiums": 9,
+        "poles": 3,
+        "fastestLaps": 0,
+        "points": 122,
+        "dnfs": 45,
+        "winRate": 1.85,
+        "pointsPerStart": 1.13,
+        "dnfRate": 41.67
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Elio de Angelis",
+        "firstYear": 1979,
+        "lastYear": 1986,
+        "sourceDriverId": "elio-de-angelis"
+      }
+    },
+    {
+      "id": "jos-verstappen",
+      "label": "Jos Verstappen",
+      "group": "1990s",
+      "kind": "Dutch",
+      "metrics": {
+        "starts": 106,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 17,
+        "dnfs": 57,
+        "winRate": 0,
+        "pointsPerStart": 0.16,
+        "dnfRate": 53.77
+      },
+      "values": {
+        "nationality": "Dutch",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Johannes Franciscus Verstappen",
+        "firstYear": 1994,
+        "lastYear": 2003,
+        "sourceDriverId": "jos-verstappen"
+      }
+    },
+    {
+      "id": "jochen-mass",
+      "label": "Jochen Mass",
+      "group": "1970s",
+      "kind": "German",
+      "metrics": {
+        "starts": 105,
+        "wins": 1,
+        "podiums": 8,
+        "poles": 0,
+        "fastestLaps": 2,
+        "points": 71,
+        "dnfs": 40,
+        "winRate": 0.95,
+        "pointsPerStart": 0.68,
+        "dnfRate": 38.1
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "McLaren",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jochen Richard Mass",
+        "firstYear": 1973,
+        "lastYear": 1982,
+        "sourceDriverId": "jochen-mass"
+      }
+    },
+    {
+      "id": "jo-bonnier",
+      "label": "Jo Bonnier",
+      "group": "1950s",
+      "kind": "Swedish",
+      "metrics": {
+        "starts": 104,
+        "wins": 1,
+        "podiums": 1,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 39,
+        "dnfs": 48,
+        "winRate": 0.96,
+        "pointsPerStart": 0.38,
+        "dnfRate": 46.15
+      },
+      "values": {
+        "nationality": "Swedish",
+        "constructor": "Cooper",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Joakim Bonnier",
+        "firstYear": 1956,
+        "lastYear": 1971,
+        "sourceDriverId": "jo-bonnier"
+      }
+    },
+    {
+      "id": "pedro-de-la-rosa",
+      "label": "Pedro de la Rosa",
+      "group": "1990s",
+      "kind": "Spanish",
+      "metrics": {
+        "starts": 104,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 35,
+        "dnfs": 48,
+        "winRate": 0,
+        "pointsPerStart": 0.34,
+        "dnfRate": 46.15
+      },
+      "values": {
+        "nationality": "Spanish",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Pedro Martínez de la Rosa",
+        "firstYear": 1999,
+        "lastYear": 2012,
+        "sourceDriverId": "pedro-de-la-rosa"
+      }
+    },
+    {
+      "id": "bruce-mclaren",
+      "label": "Bruce McLaren",
+      "group": "1950s",
+      "kind": "New Zealander",
+      "metrics": {
+        "starts": 100,
+        "wins": 4,
+        "podiums": 27,
+        "poles": 0,
+        "fastestLaps": 3,
+        "points": 196.5,
+        "dnfs": 37,
+        "winRate": 4,
+        "pointsPerStart": 1.97,
+        "dnfRate": 37
+      },
+      "values": {
+        "nationality": "New Zealander",
+        "constructor": "Cooper",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Bruce Leslie McLaren",
+        "firstYear": 1958,
+        "lastYear": 1970,
+        "sourceDriverId": "bruce-mclaren"
+      }
+    },
+    {
+      "id": "jackie-stewart",
+      "label": "Jackie Stewart",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 99,
+        "wins": 27,
+        "podiums": 43,
+        "poles": 17,
+        "fastestLaps": 15,
+        "points": 360,
+        "dnfs": 36,
+        "winRate": 27.27,
+        "pointsPerStart": 3.64,
+        "dnfRate": 36.36
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Tyrrell",
+        "championships": 3
+      },
+      "metadata": {
+        "fullName": "Sir John Young Stewart",
+        "firstYear": 1965,
+        "lastYear": 1973,
+        "sourceDriverId": "jackie-stewart"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 27.27,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "robert-kubica",
+      "label": "Robert Kubica",
+      "group": "2000s",
+      "kind": "Polish",
+      "metrics": {
+        "starts": 99,
+        "wins": 1,
+        "podiums": 12,
+        "poles": 1,
+        "fastestLaps": 1,
+        "points": 274,
+        "dnfs": 13,
+        "winRate": 1.01,
+        "pointsPerStart": 2.77,
+        "dnfRate": 13.13
+      },
+      "values": {
+        "nationality": "Polish",
+        "constructor": "BMW Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Robert Józef Kubica",
+        "firstYear": 2006,
+        "lastYear": 2022,
+        "sourceDriverId": "robert-kubica"
+      }
+    },
+    {
+      "id": "pedro-diniz",
+      "label": "Pedro Diniz",
+      "group": "1990s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 98,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 10,
+        "dnfs": 57,
+        "winRate": 0,
+        "pointsPerStart": 0.1,
+        "dnfRate": 58.16
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Pedro Paulo Falleiros dos Santos Diniz",
+        "firstYear": 1995,
+        "lastYear": 2000,
+        "sourceDriverId": "pedro-diniz"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 98,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "marcus-ericsson",
+      "label": "Marcus Ericsson",
+      "group": "2010s",
+      "kind": "Swedish",
+      "metrics": {
+        "starts": 97,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 18,
+        "dnfs": 23,
+        "winRate": 0,
+        "pointsPerStart": 0.19,
+        "dnfRate": 23.71
+      },
+      "values": {
+        "nationality": "Swedish",
+        "constructor": "Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Marcus Thorbjörn Ericsson",
+        "firstYear": 2014,
+        "lastYear": 2018,
+        "sourceDriverId": "marcus-ericsson"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 97,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "chris-amon",
+      "label": "Chris Amon",
+      "group": "1960s",
+      "kind": "New Zealander",
+      "metrics": {
+        "starts": 96,
+        "wins": 0,
+        "podiums": 11,
+        "poles": 5,
+        "fastestLaps": 3,
+        "points": 83,
+        "dnfs": 44,
+        "winRate": 0,
+        "pointsPerStart": 0.86,
+        "dnfRate": 45.83
+      },
+      "values": {
+        "nationality": "New Zealander",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Christopher Arthur Amon",
+        "firstYear": 1963,
+        "lastYear": 1976,
+        "sourceDriverId": "chris-amon"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 11,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "jo-siffert",
+      "label": "Jo Siffert",
+      "group": "1960s",
+      "kind": "Swiss",
+      "metrics": {
+        "starts": 96,
+        "wins": 2,
+        "podiums": 6,
+        "poles": 2,
+        "fastestLaps": 4,
+        "points": 68,
+        "dnfs": 42,
+        "winRate": 2.08,
+        "pointsPerStart": 0.71,
+        "dnfRate": 43.75
+      },
+      "values": {
+        "nationality": "Swiss",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Joseph Siffert",
+        "firstYear": 1962,
+        "lastYear": 1971,
+        "sourceDriverId": "jo-siffert"
+      }
+    },
+    {
+      "id": "pastor-maldonado",
+      "label": "Pastor Maldonado",
+      "group": "2010s",
+      "kind": "Venezuelan",
+      "metrics": {
+        "starts": 95,
+        "wins": 1,
+        "podiums": 1,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 76,
+        "dnfs": 28,
+        "winRate": 1.05,
+        "pointsPerStart": 0.8,
+        "dnfRate": 29.47
+      },
+      "values": {
+        "nationality": "Venezuelan",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Pastor Rafael Maldonado Motta",
+        "firstYear": 2011,
+        "lastYear": 2015,
+        "sourceDriverId": "pastor-maldonado"
+      }
+    },
+    {
+      "id": "patrick-depailler",
+      "label": "Patrick Depailler",
+      "group": "1970s",
+      "kind": "French",
+      "metrics": {
+        "starts": 95,
+        "wins": 2,
+        "podiums": 19,
+        "poles": 1,
+        "fastestLaps": 4,
+        "points": 141,
+        "dnfs": 39,
+        "winRate": 2.11,
+        "pointsPerStart": 1.48,
+        "dnfRate": 41.05
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Patrick André Eugène Joseph Depailler",
+        "firstYear": 1972,
+        "lastYear": 1980,
+        "sourceDriverId": "patrick-depailler"
+      }
+    },
+    {
+      "id": "ukyo-katayama",
+      "label": "Ukyo Katayama",
+      "group": "1990s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 95,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 5,
+        "dnfs": 61,
+        "winRate": 0,
+        "pointsPerStart": 0.05,
+        "dnfRate": 64.21
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Ukyo Katayama",
+        "firstYear": 1992,
+        "lastYear": 1997,
+        "sourceDriverId": "ukyo-katayama"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 95,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        },
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 64.21,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "juan-pablo-montoya",
+      "label": "Juan Pablo Montoya",
+      "group": "2000s",
+      "kind": "Colombian",
+      "metrics": {
+        "starts": 94,
+        "wins": 7,
+        "podiums": 30,
+        "poles": 13,
+        "fastestLaps": 12,
+        "points": 307,
+        "dnfs": 29,
+        "winRate": 7.45,
+        "pointsPerStart": 3.27,
+        "dnfRate": 30.85
+      },
+      "values": {
+        "nationality": "Colombian",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Juan Pablo Montoya Roldán",
+        "firstYear": 2001,
+        "lastYear": 2006,
+        "sourceDriverId": "juan-pablo-montoya"
+      }
+    },
+    {
+      "id": "ivan-capelli",
+      "label": "Ivan Capelli",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 93,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 31,
+        "dnfs": 64,
+        "winRate": 0,
+        "pointsPerStart": 0.33,
+        "dnfRate": 68.82
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "March",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Ivan Franco Capelli",
+        "firstYear": 1985,
+        "lastYear": 1993,
+        "sourceDriverId": "ivan-capelli"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 68.82,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "james-hunt",
+      "label": "James Hunt",
+      "group": "1970s",
+      "kind": "British",
+      "metrics": {
+        "starts": 92,
+        "wins": 10,
+        "podiums": 23,
+        "poles": 14,
+        "fastestLaps": 8,
+        "points": 179,
+        "dnfs": 44,
+        "winRate": 10.87,
+        "pointsPerStart": 1.95,
+        "dnfRate": 47.83
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "McLaren",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "James Simon Wallis Hunt",
+        "firstYear": 1973,
+        "lastYear": 1979,
+        "sourceDriverId": "james-hunt"
+      }
+    },
+    {
+      "id": "oscar-piastri",
+      "label": "Oscar Piastri",
+      "group": "2020s",
+      "kind": "Australian",
+      "metrics": {
+        "starts": 91,
+        "wins": 9,
+        "podiums": 31,
+        "poles": 6,
+        "fastestLaps": 9,
+        "points": 999,
+        "dnfs": 5,
+        "winRate": 9.89,
+        "pointsPerStart": 10.98,
+        "dnfRate": 5.49
+      },
+      "values": {
+        "nationality": "Australian",
+        "constructor": "McLaren",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Oscar Jack Piastri",
+        "firstYear": 2023,
+        "lastYear": 2026,
+        "sourceDriverId": "oscar-piastri"
+      }
+    },
+    {
+      "id": "timo-glock",
+      "label": "Timo Glock",
+      "group": "2000s",
+      "kind": "German",
+      "metrics": {
+        "starts": 91,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 51,
+        "dnfs": 17,
+        "winRate": 0,
+        "pointsPerStart": 0.56,
+        "dnfRate": 18.68
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Virgin",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Timo Glock",
+        "firstYear": 2004,
+        "lastYear": 2012,
+        "sourceDriverId": "timo-glock"
+      }
+    },
+    {
+      "id": "takuma-sato",
+      "label": "Takuma Sato",
+      "group": "2000s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 90,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 44,
+        "dnfs": 25,
+        "winRate": 0,
+        "pointsPerStart": 0.49,
+        "dnfRate": 27.78
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Super Aguri",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Takuma Sato",
+        "firstYear": 2002,
+        "lastYear": 2008,
+        "sourceDriverId": "takuma-sato"
+      }
+    },
+    {
+      "id": "dan-gurney",
+      "label": "Dan Gurney",
+      "group": "1950s",
+      "kind": "American",
+      "metrics": {
+        "starts": 86,
+        "wins": 4,
+        "podiums": 19,
+        "poles": 3,
+        "fastestLaps": 6,
+        "points": 133,
+        "dnfs": 41,
+        "winRate": 4.65,
+        "pointsPerStart": 1.55,
+        "dnfRate": 47.67
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Daniel Sexton Gurney",
+        "firstYear": 1959,
+        "lastYear": 1970,
+        "sourceDriverId": "dan-gurney"
+      }
+    },
+    {
+      "id": "jean-pierre-beltoise",
+      "label": "Jean-Pierre Beltoise",
+      "group": "1960s",
+      "kind": "French",
+      "metrics": {
+        "starts": 86,
+        "wins": 1,
+        "podiums": 8,
+        "poles": 0,
+        "fastestLaps": 4,
+        "points": 77,
+        "dnfs": 35,
+        "winRate": 1.16,
+        "pointsPerStart": 0.9,
+        "dnfRate": 40.7
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Matra",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jean-Pierre Maurice Georges Beltoise",
+        "firstYear": 1966,
+        "lastYear": 1974,
+        "sourceDriverId": "jean-pierre-beltoise"
+      }
+    },
+    {
+      "id": "jonathan-palmer",
+      "label": "Jonathan Palmer",
+      "group": "1980s",
+      "kind": "British",
+      "metrics": {
+        "starts": 83,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 14,
+        "dnfs": 38,
+        "winRate": 0,
+        "pointsPerStart": 0.17,
+        "dnfRate": 45.78
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jonathan Charles Palmer",
+        "firstYear": 1983,
+        "lastYear": 1989,
+        "sourceDriverId": "jonathan-palmer"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 83,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "marc-surer",
+      "label": "Marc Surer",
+      "group": "1970s",
+      "kind": "Swiss",
+      "metrics": {
+        "starts": 82,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 17,
+        "dnfs": 32,
+        "winRate": 0,
+        "pointsPerStart": 0.21,
+        "dnfRate": 39.02
+      },
+      "values": {
+        "nationality": "Swiss",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Marc Surer",
+        "firstYear": 1979,
+        "lastYear": 1986,
+        "sourceDriverId": "marc-surer"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 82,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "maurice-trintignant",
+      "label": "Maurice Trintignant",
+      "group": "1950s",
+      "kind": "French",
+      "metrics": {
+        "starts": 82,
+        "wins": 2,
+        "podiums": 9,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 72.33,
+        "dnfs": 40,
+        "winRate": 2.44,
+        "pointsPerStart": 0.88,
+        "dnfRate": 48.78
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Cooper",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Maurice Bienvenu Jean Paul Trintignant",
+        "firstYear": 1950,
+        "lastYear": 1964,
+        "sourceDriverId": "maurice-trintignant"
+      }
+    },
+    {
+      "id": "stefan-johansson",
+      "label": "Stefan Johansson",
+      "group": "1980s",
+      "kind": "Swedish",
+      "metrics": {
+        "starts": 80,
+        "wins": 0,
+        "podiums": 12,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 88,
+        "dnfs": 31,
+        "winRate": 0,
+        "pointsPerStart": 1.1,
+        "dnfRate": 38.75
+      },
+      "values": {
+        "nationality": "Swedish",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Stefan Nils Edwin Johansson",
+        "firstYear": 1980,
+        "lastYear": 1991,
+        "sourceDriverId": "stefan-johansson"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 12,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "vitantonio-liuzzi",
+      "label": "Vitantonio Liuzzi",
+      "group": "2000s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 80,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 26,
+        "dnfs": 25,
+        "winRate": 0,
+        "pointsPerStart": 0.33,
+        "dnfRate": 31.25
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Vitantonio Liuzzi",
+        "firstYear": 2005,
+        "lastYear": 2011,
+        "sourceDriverId": "vitantonio-liuzzi"
+      },
+      "anomalies": [
+        {
+          "code": "STARTS_WITHOUT_PODIUMS",
+          "detail": "High career starts with zero podiums",
+          "observed": 80,
+          "threshold": 80,
+          "severity": "warning",
+          "columnId": "starts"
+        }
+      ]
+    },
+    {
+      "id": "alessandro-nannini",
+      "label": "Alessandro Nannini",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 76,
+        "wins": 1,
+        "podiums": 9,
+        "poles": 0,
+        "fastestLaps": 2,
+        "points": 65,
+        "dnfs": 43,
+        "winRate": 1.32,
+        "pointsPerStart": 0.86,
+        "dnfRate": 56.58
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Benetton",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Alessandro Nannini",
+        "firstYear": 1986,
+        "lastYear": 1990,
+        "sourceDriverId": "alessandro-nannini"
+      }
+    },
+    {
+      "id": "kamui-kobayashi",
+      "label": "Kamui Kobayashi",
+      "group": "2000s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 75,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 125,
+        "dnfs": 21,
+        "winRate": 0,
+        "pointsPerStart": 1.67,
+        "dnfRate": 28
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Kamui Kobayashi",
+        "firstYear": 2009,
+        "lastYear": 2014,
+        "sourceDriverId": "kamui-kobayashi"
+      }
+    },
+    {
+      "id": "hans-joachim-stuck",
+      "label": "Hans-Joachim Stuck",
+      "group": "1970s",
+      "kind": "German",
+      "metrics": {
+        "starts": 74,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 29,
+        "dnfs": 47,
+        "winRate": 0,
+        "pointsPerStart": 0.39,
+        "dnfRate": 63.51
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "March",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Hans-Joachim Stuck",
+        "firstYear": 1974,
+        "lastYear": 1979,
+        "sourceDriverId": "hans-joachim-stuck"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 63.51,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "mauricio-gugelmin",
+      "label": "Maurício Gugelmin",
+      "group": "1980s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 74,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 10,
+        "dnfs": 41,
+        "winRate": 0,
+        "pointsPerStart": 0.14,
+        "dnfRate": 55.41
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Leyton House",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Maurício Gugelmin",
+        "firstYear": 1988,
+        "lastYear": 1992,
+        "sourceDriverId": "mauricio-gugelmin"
+      }
+    },
+    {
+      "id": "satoru-nakajima",
+      "label": "Satoru Nakajima",
+      "group": "1980s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 74,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 16,
+        "dnfs": 37,
+        "winRate": 0,
+        "pointsPerStart": 0.22,
+        "dnfRate": 50
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Satoru Nakajima",
+        "firstYear": 1987,
+        "lastYear": 1991,
+        "sourceDriverId": "satoru-nakajima"
+      }
+    },
+    {
+      "id": "vittorio-brambilla",
+      "label": "Vittorio Brambilla",
+      "group": "1970s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 74,
+        "wins": 1,
+        "podiums": 1,
+        "poles": 1,
+        "fastestLaps": 1,
+        "points": 15.5,
+        "dnfs": 36,
+        "winRate": 1.35,
+        "pointsPerStart": 0.21,
+        "dnfRate": 48.65
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "March",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Vittorio Brambilla",
+        "firstYear": 1974,
+        "lastYear": 1980,
+        "sourceDriverId": "vittorio-brambilla"
+      }
+    },
+    {
+      "id": "carlos-pace",
+      "label": "Carlos Pace",
+      "group": "1970s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 72,
+        "wins": 1,
+        "podiums": 6,
+        "poles": 1,
+        "fastestLaps": 5,
+        "points": 58,
+        "dnfs": 33,
+        "winRate": 1.39,
+        "pointsPerStart": 0.81,
+        "dnfRate": 45.83
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "José Carlos Pace",
+        "firstYear": 1972,
+        "lastYear": 1977,
+        "sourceDriverId": "carlos-pace"
+      }
+    },
+    {
+      "id": "jim-clark",
+      "label": "Jim Clark",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 72,
+        "wins": 25,
+        "podiums": 32,
+        "poles": 33,
+        "fastestLaps": 28,
+        "points": 274,
+        "dnfs": 24,
+        "winRate": 34.72,
+        "pointsPerStart": 3.81,
+        "dnfRate": 33.33
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Lotus",
+        "championships": 2
+      },
+      "metadata": {
+        "fullName": "James Clark, Jr.",
+        "firstYear": 1960,
+        "lastYear": 1968,
+        "sourceDriverId": "jim-clark"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 34.72,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "piercarlo-ghinzani",
+      "label": "Piercarlo Ghinzani",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 72,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 2,
+        "dnfs": 49,
+        "winRate": 0,
+        "pointsPerStart": 0.03,
+        "dnfRate": 68.06
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Osella",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Piercarlo Ghinzani",
+        "firstYear": 1981,
+        "lastYear": 1989,
+        "sourceDriverId": "piercarlo-ghinzani"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 68.06,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "didier-pironi",
+      "label": "Didier Pironi",
+      "group": "1970s",
+      "kind": "French",
+      "metrics": {
+        "starts": 70,
+        "wins": 3,
+        "podiums": 13,
+        "poles": 4,
+        "fastestLaps": 5,
+        "points": 101,
+        "dnfs": 25,
+        "winRate": 4.29,
+        "pointsPerStart": 1.44,
+        "dnfRate": 35.71
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Didier Joseph Louis Pironi",
+        "firstYear": 1978,
+        "lastYear": 1982,
+        "sourceDriverId": "didier-pironi"
+      }
+    },
+    {
+      "id": "stefano-modena",
+      "label": "Stefano Modena",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 70,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 17,
+        "dnfs": 39,
+        "winRate": 0,
+        "pointsPerStart": 0.24,
+        "dnfRate": 55.71
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Stefano Modena",
+        "firstYear": 1987,
+        "lastYear": 1992,
+        "sourceDriverId": "stefano-modena"
+      }
+    },
+    {
+      "id": "alexander-wurz",
+      "label": "Alexander Wurz",
+      "group": "1990s",
+      "kind": "Austrian",
+      "metrics": {
+        "starts": 69,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 45,
+        "dnfs": 21,
+        "winRate": 0,
+        "pointsPerStart": 0.65,
+        "dnfRate": 30.43
+      },
+      "values": {
+        "nationality": "Austrian",
+        "constructor": "Benetton",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Alexander Georg Wurz",
+        "firstYear": 1997,
+        "lastYear": 2007,
+        "sourceDriverId": "alexander-wurz"
+      }
+    },
+    {
+      "id": "bruno-giacomelli",
+      "label": "Bruno Giacomelli",
+      "group": "1970s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 69,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 14,
+        "dnfs": 40,
+        "winRate": 0,
+        "pointsPerStart": 0.2,
+        "dnfRate": 57.97
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Alfa Romeo",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Bruno Giacomelli",
+        "firstYear": 1977,
+        "lastYear": 1990,
+        "sourceDriverId": "bruno-giacomelli"
+      }
+    },
+    {
+      "id": "guanyu-zhou",
+      "label": "Guanyu Zhou",
+      "group": "2020s",
+      "kind": "Chinese",
+      "metrics": {
+        "starts": 68,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 2,
+        "points": 16,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0.24,
+        "dnfRate": 14.71
+      },
+      "values": {
+        "nationality": "Chinese",
+        "constructor": "Alfa Romeo",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Guanyu Zhou",
+        "firstYear": 2021,
+        "lastYear": 2024,
+        "sourceDriverId": "guanyu-zhou"
+      }
+    },
+    {
+      "id": "gianni-morbidelli",
+      "label": "Gianni Morbidelli",
+      "group": "1990s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 67,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 8.5,
+        "dnfs": 33,
+        "winRate": 0,
+        "pointsPerStart": 0.13,
+        "dnfRate": 49.25
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Gianni Morbidelli",
+        "firstYear": 1990,
+        "lastYear": 1997,
+        "sourceDriverId": "gianni-morbidelli"
+      }
+    },
+    {
+      "id": "gilles-villeneuve",
+      "label": "Gilles Villeneuve",
+      "group": "1970s",
+      "kind": "Canadian",
+      "metrics": {
+        "starts": 67,
+        "wins": 6,
+        "podiums": 13,
+        "poles": 2,
+        "fastestLaps": 8,
+        "points": 107,
+        "dnfs": 25,
+        "winRate": 8.96,
+        "pointsPerStart": 1.6,
+        "dnfRate": 37.31
+      },
+      "values": {
+        "nationality": "Canadian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Joseph Gilles Henri Villeneuve",
+        "firstYear": 1977,
+        "lastYear": 1982,
+        "sourceDriverId": "gilles-villeneuve"
+      }
+    },
+    {
+      "id": "stirling-moss",
+      "label": "Stirling Moss",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 66,
+        "wins": 16,
+        "podiums": 24,
+        "poles": 16,
+        "fastestLaps": 19,
+        "points": 186.64,
+        "dnfs": 32,
+        "winRate": 24.24,
+        "pointsPerStart": 2.83,
+        "dnfRate": 48.48
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Maserati",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Stirling Craufurd Moss",
+        "firstYear": 1951,
+        "lastYear": 1961,
+        "sourceDriverId": "stirling-moss"
+      }
+    },
+    {
+      "id": "aguri-suzuki",
+      "label": "Aguri Suzuki",
+      "group": "1980s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 64,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 8,
+        "dnfs": 39,
+        "winRate": 0,
+        "pointsPerStart": 0.13,
+        "dnfRate": 60.94
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Lola",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Aguri Suzuki",
+        "firstYear": 1988,
+        "lastYear": 1995,
+        "sourceDriverId": "aguri-suzuki"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 60.94,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "teo-fabi",
+      "label": "Teo Fabi",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 64,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 3,
+        "fastestLaps": 2,
+        "points": 23,
+        "dnfs": 45,
+        "winRate": 0,
+        "pointsPerStart": 0.36,
+        "dnfRate": 70.31
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Benetton",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Teodorico Fabi",
+        "firstYear": 1982,
+        "lastYear": 1987,
+        "sourceDriverId": "teo-fabi"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 70.31,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "antonio-giovinazzi",
+      "label": "Antonio Giovinazzi",
+      "group": "2010s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 62,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 21,
+        "dnfs": 6,
+        "winRate": 0,
+        "pointsPerStart": 0.34,
+        "dnfRate": 9.68
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Alfa Romeo",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Antonio Maria Giovinazzi",
+        "firstYear": 2017,
+        "lastYear": 2022,
+        "sourceDriverId": "antonio-giovinazzi"
+      }
+    },
+    {
+      "id": "jj-lehto",
+      "label": "JJ Lehto",
+      "group": "1980s",
+      "kind": "Finnish",
+      "metrics": {
+        "starts": 62,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 10,
+        "dnfs": 33,
+        "winRate": 0,
+        "pointsPerStart": 0.16,
+        "dnfRate": 53.23
+      },
+      "values": {
+        "nationality": "Finnish",
+        "constructor": "Dallara",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jyrki Juhani Järvilehto",
+        "firstYear": 1989,
+        "lastYear": 1994,
+        "sourceDriverId": "jj-lehto"
+      }
+    },
+    {
+      "id": "mark-blundell",
+      "label": "Mark Blundell",
+      "group": "1990s",
+      "kind": "British",
+      "metrics": {
+        "starts": 61,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 32,
+        "dnfs": 30,
+        "winRate": 0,
+        "pointsPerStart": 0.52,
+        "dnfRate": 49.18
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Mark Blundell",
+        "firstYear": 1991,
+        "lastYear": 1995,
+        "sourceDriverId": "mark-blundell"
+      }
+    },
+    {
+      "id": "nicholas-latifi",
+      "label": "Nicholas Latifi",
+      "group": "2010s",
+      "kind": "Canadian",
+      "metrics": {
+        "starts": 61,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 9,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0.15,
+        "dnfRate": 16.39
+      },
+      "values": {
+        "nationality": "Canadian",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Nicholas Daniel Latifi",
+        "firstYear": 2018,
+        "lastYear": 2022,
+        "sourceDriverId": "nicholas-latifi"
+      }
+    },
+    {
+      "id": "jochen-rindt",
+      "label": "Jochen Rindt",
+      "group": "1960s",
+      "kind": "Austrian",
+      "metrics": {
+        "starts": 60,
+        "wins": 6,
+        "podiums": 13,
+        "poles": 10,
+        "fastestLaps": 3,
+        "points": 109,
+        "dnfs": 35,
+        "winRate": 10,
+        "pointsPerStart": 1.82,
+        "dnfRate": 58.33
+      },
+      "values": {
+        "nationality": "Austrian",
+        "constructor": "Cooper",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Karl Jochen Rindt",
+        "firstYear": 1964,
+        "lastYear": 1970,
+        "sourceDriverId": "jochen-rindt"
+      }
+    },
+    {
+      "id": "erik-comas",
+      "label": "Érik Comas",
+      "group": "1990s",
+      "kind": "French",
+      "metrics": {
+        "starts": 59,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 7,
+        "dnfs": 27,
+        "winRate": 0,
+        "pointsPerStart": 0.12,
+        "dnfRate": 45.76
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Ligier",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Érik Gilbert Comas",
+        "firstYear": 1991,
+        "lastYear": 1995,
+        "sourceDriverId": "erik-comas"
+      }
+    },
+    {
+      "id": "esteban-gutierrez",
+      "label": "Esteban Gutiérrez",
+      "group": "2010s",
+      "kind": "Mexican",
+      "metrics": {
+        "starts": 59,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 6,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0.1,
+        "dnfRate": 22.03
+      },
+      "values": {
+        "nationality": "Mexican",
+        "constructor": "Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Esteban Manuel Gutiérrez Gutiérrez",
+        "firstYear": 2012,
+        "lastYear": 2016,
+        "sourceDriverId": "esteban-gutierrez"
+      }
+    },
+    {
+      "id": "paul-di-resta",
+      "label": "Paul di Resta",
+      "group": "2010s",
+      "kind": "British",
+      "metrics": {
+        "starts": 59,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 121,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 2.05,
+        "dnfRate": 11.86
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Force India",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Paul di Resta",
+        "firstYear": 2010,
+        "lastYear": 2017,
+        "sourceDriverId": "paul-di-resta"
+      }
+    },
+    {
+      "id": "jean-eric-vergne",
+      "label": "Jean-Éric Vergne",
+      "group": "2010s",
+      "kind": "French",
+      "metrics": {
+        "starts": 58,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 51,
+        "dnfs": 14,
+        "winRate": 0,
+        "pointsPerStart": 0.88,
+        "dnfRate": 24.14
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jean-Éric Serge Raymond Vergne",
+        "firstYear": 2011,
+        "lastYear": 2014,
+        "sourceDriverId": "jean-eric-vergne"
+      }
+    },
+    {
+      "id": "liam-lawson",
+      "label": "Liam Lawson",
+      "group": "2020s",
+      "kind": "New Zealander",
+      "metrics": {
+        "starts": 58,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 135,
+        "dnfs": 6,
+        "winRate": 0,
+        "pointsPerStart": 2.33,
+        "dnfRate": 10.34
+      },
+      "values": {
+        "nationality": "New Zealander",
+        "constructor": "Racing Bulls",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Liam Jared Lawson",
+        "firstYear": 2022,
+        "lastYear": 2026,
+        "sourceDriverId": "liam-lawson"
+      }
+    },
+    {
+      "id": "arturo-merzario",
+      "label": "Arturo Merzario",
+      "group": "1970s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 57,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 11,
+        "dnfs": 39,
+        "winRate": 0,
+        "pointsPerStart": 0.19,
+        "dnfRate": 68.42
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Merzario",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Arturo Francesco Merzario",
+        "firstYear": 1972,
+        "lastYear": 1979,
+        "sourceDriverId": "arturo-merzario"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 68.42,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "henri-pescarolo",
+      "label": "Henri Pescarolo",
+      "group": "1960s",
+      "kind": "French",
+      "metrics": {
+        "starts": 57,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 12,
+        "dnfs": 22,
+        "winRate": 0,
+        "pointsPerStart": 0.21,
+        "dnfRate": 38.6
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "March",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Henri Jacques William Pescarolo",
+        "firstYear": 1968,
+        "lastYear": 1976,
+        "sourceDriverId": "henri-pescarolo"
+      }
+    },
+    {
+      "id": "vitaly-petrov",
+      "label": "Vitaly Petrov",
+      "group": "2010s",
+      "kind": "Russian",
+      "metrics": {
+        "starts": 57,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 64,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 1.12,
+        "dnfRate": 17.54
+      },
+      "values": {
+        "nationality": "Russian",
+        "constructor": "Renault",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Vitaly Aleksandrovich Petrov",
+        "firstYear": 2010,
+        "lastYear": 2012,
+        "sourceDriverId": "vitaly-petrov"
+      }
+    },
+    {
+      "id": "alex-caffi",
+      "label": "Alex Caffi",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 56,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 6,
+        "dnfs": 29,
+        "winRate": 0,
+        "pointsPerStart": 0.11,
+        "dnfRate": 51.79
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Dallara",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Alessandro Giuseppe Caffi",
+        "firstYear": 1986,
+        "lastYear": 1992,
+        "sourceDriverId": "alex-caffi"
+      }
+    },
+    {
+      "id": "harry-schell",
+      "label": "Harry Schell",
+      "group": "1950s",
+      "kind": "American",
+      "metrics": {
+        "starts": 56,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 32,
+        "dnfs": 32,
+        "winRate": 0,
+        "pointsPerStart": 0.57,
+        "dnfRate": 57.14
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Maserati",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Harry Lawrence O'Reilly Schell",
+        "firstYear": 1950,
+        "lastYear": 1960,
+        "sourceDriverId": "harry-schell"
+      }
+    },
+    {
+      "id": "pedro-rodriguez",
+      "label": "Pedro Rodríguez",
+      "group": "1960s",
+      "kind": "Mexican",
+      "metrics": {
+        "starts": 55,
+        "wins": 2,
+        "podiums": 7,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 71,
+        "dnfs": 25,
+        "winRate": 3.64,
+        "pointsPerStart": 1.29,
+        "dnfRate": 45.45
+      },
+      "values": {
+        "nationality": "Mexican",
+        "constructor": "BRM",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Pedro Rodríguez de la Vega",
+        "firstYear": 1963,
+        "lastYear": 1971,
+        "sourceDriverId": "pedro-rodriguez"
+      }
+    },
+    {
+      "id": "sebastien-buemi",
+      "label": "Sébastien Buemi",
+      "group": "2000s",
+      "kind": "Swiss",
+      "metrics": {
+        "starts": 55,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 29,
+        "dnfs": 15,
+        "winRate": 0,
+        "pointsPerStart": 0.53,
+        "dnfRate": 27.27
+      },
+      "values": {
+        "nationality": "Swiss",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Sébastien Olivier Humbert Buemi",
+        "firstYear": 2009,
+        "lastYear": 2011,
+        "sourceDriverId": "sebastien-buemi"
+      }
+    },
+    {
+      "id": "rolf-stommelen",
+      "label": "Rolf Stommelen",
+      "group": "1960s",
+      "kind": "German",
+      "metrics": {
+        "starts": 54,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 14,
+        "dnfs": 16,
+        "winRate": 0,
+        "pointsPerStart": 0.26,
+        "dnfRate": 29.63
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Rolf Johann Stommelen",
+        "firstYear": 1969,
+        "lastYear": 1978,
+        "sourceDriverId": "rolf-stommelen"
+      }
+    },
+    {
+      "id": "philippe-streiff",
+      "label": "Philippe Streiff",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 53,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 11,
+        "dnfs": 22,
+        "winRate": 0,
+        "pointsPerStart": 0.21,
+        "dnfRate": 41.51
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Philippe Pierre Streiff",
+        "firstYear": 1984,
+        "lastYear": 1988,
+        "sourceDriverId": "philippe-streiff"
+      }
+    },
+    {
+      "id": "jean-behra",
+      "label": "Jean Behra",
+      "group": "1950s",
+      "kind": "French",
+      "metrics": {
+        "starts": 52,
+        "wins": 0,
+        "podiums": 9,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 51.14,
+        "dnfs": 31,
+        "winRate": 0,
+        "pointsPerStart": 0.98,
+        "dnfRate": 59.62
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Maserati",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jean Marie Behra",
+        "firstYear": 1952,
+        "lastYear": 1959,
+        "sourceDriverId": "jean-behra"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 9,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "richie-ginther",
+      "label": "Richie Ginther",
+      "group": "1960s",
+      "kind": "American",
+      "metrics": {
+        "starts": 52,
+        "wins": 1,
+        "podiums": 14,
+        "poles": 0,
+        "fastestLaps": 3,
+        "points": 107,
+        "dnfs": 12,
+        "winRate": 1.92,
+        "pointsPerStart": 2.06,
+        "dnfRate": 23.08
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "BRM",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Paul Richard Ginther",
+        "firstYear": 1960,
+        "lastYear": 1967,
+        "sourceDriverId": "richie-ginther"
+      }
+    },
+    {
+      "id": "juan-manuel-fangio",
+      "label": "Juan Manuel Fangio",
+      "group": "1950s",
+      "kind": "Argentine",
+      "metrics": {
+        "starts": 51,
+        "wins": 24,
+        "podiums": 35,
+        "poles": 29,
+        "fastestLaps": 23,
+        "points": 277.64,
+        "dnfs": 14,
+        "winRate": 47.06,
+        "pointsPerStart": 5.44,
+        "dnfRate": 27.45
+      },
+      "values": {
+        "nationality": "Argentine",
+        "constructor": "Maserati",
+        "championships": 5
+      },
+      "metadata": {
+        "fullName": "Juan Manuel Fangio Déramo",
+        "firstYear": 1950,
+        "lastYear": 1958,
+        "sourceDriverId": "juan-manuel-fangio"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 47.06,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "innes-ireland",
+      "label": "Innes Ireland",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 50,
+        "wins": 1,
+        "podiums": 4,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 47,
+        "dnfs": 24,
+        "winRate": 2,
+        "pointsPerStart": 0.94,
+        "dnfRate": 48
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Robert McGregor Innes Ireland",
+        "firstYear": 1959,
+        "lastYear": 1966,
+        "sourceDriverId": "innes-ireland"
+      }
+    },
+    {
+      "id": "jackie-oliver",
+      "label": "Jackie Oliver",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 50,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 13,
+        "dnfs": 32,
+        "winRate": 0,
+        "pointsPerStart": 0.26,
+        "dnfRate": 64
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "BRM",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Keith Jack Oliver",
+        "firstYear": 1967,
+        "lastYear": 1977,
+        "sourceDriverId": "jackie-oliver"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 64,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "luca-badoer",
+      "label": "Luca Badoer",
+      "group": "1990s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 50,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 25,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 50
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Luca Badoer",
+        "firstYear": 1993,
+        "lastYear": 2009,
+        "sourceDriverId": "luca-badoer"
+      }
+    },
+    {
+      "id": "mike-hailwood",
+      "label": "Mike Hailwood",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 50,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 29,
+        "dnfs": 23,
+        "winRate": 0,
+        "pointsPerStart": 0.58,
+        "dnfRate": 46
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Surtees",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Stanley Michael Bailey Hailwood",
+        "firstYear": 1963,
+        "lastYear": 1974,
+        "sourceDriverId": "mike-hailwood"
+      }
+    },
+    {
+      "id": "oliver-bearman",
+      "label": "Oliver Bearman",
+      "group": "2020s",
+      "kind": "British",
+      "metrics": {
+        "starts": 50,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 72,
+        "dnfs": 8,
+        "winRate": 0,
+        "pointsPerStart": 1.44,
+        "dnfRate": 16
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Haas",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Oliver James Bearman",
+        "firstYear": 2023,
+        "lastYear": 2026,
+        "sourceDriverId": "oliver-bearman"
+      }
+    },
+    {
+      "id": "christian-klien",
+      "label": "Christian Klien",
+      "group": "2000s",
+      "kind": "Austrian",
+      "metrics": {
+        "starts": 49,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 14,
+        "dnfs": 14,
+        "winRate": 0,
+        "pointsPerStart": 0.29,
+        "dnfRate": 28.57
+      },
+      "values": {
+        "nationality": "Austrian",
+        "constructor": "Red Bull",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Christian Klien",
+        "firstYear": 2004,
+        "lastYear": 2010,
+        "sourceDriverId": "christian-klien"
+      }
+    },
+    {
+      "id": "derek-daly",
+      "label": "Derek Daly",
+      "group": "1970s",
+      "kind": "Irish",
+      "metrics": {
+        "starts": 49,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 15,
+        "dnfs": 22,
+        "winRate": 0,
+        "pointsPerStart": 0.31,
+        "dnfRate": 44.9
+      },
+      "values": {
+        "nationality": "Irish",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Derek Patrick Daly",
+        "firstYear": 1978,
+        "lastYear": 1982,
+        "sourceDriverId": "derek-daly"
+      }
+    },
+    {
+      "id": "franco-colapinto",
+      "label": "Franco Colapinto",
+      "group": "2020s",
+      "kind": "Argentine",
+      "metrics": {
+        "starts": 49,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 40,
+        "dnfs": 6,
+        "winRate": 0,
+        "pointsPerStart": 0.82,
+        "dnfRate": 12.24
+      },
+      "values": {
+        "nationality": "Argentine",
+        "constructor": "Alpine",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Franco Alejandro Colapinto",
+        "firstYear": 2024,
+        "lastYear": 2026,
+        "sourceDriverId": "franco-colapinto"
+      }
+    },
+    {
+      "id": "jean-pierre-jabouille",
+      "label": "Jean-Pierre Jabouille",
+      "group": "1970s",
+      "kind": "French",
+      "metrics": {
+        "starts": 49,
+        "wins": 2,
+        "podiums": 2,
+        "poles": 6,
+        "fastestLaps": 0,
+        "points": 21,
+        "dnfs": 36,
+        "winRate": 4.08,
+        "pointsPerStart": 0.43,
+        "dnfRate": 73.47
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Renault",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jean-Pierre Alain Jabouille",
+        "firstYear": 1974,
+        "lastYear": 1981,
+        "sourceDriverId": "jean-pierre-jabouille"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 73.47,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "nicola-larini",
+      "label": "Nicola Larini",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 49,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 7,
+        "dnfs": 22,
+        "winRate": 0,
+        "pointsPerStart": 0.14,
+        "dnfRate": 44.9
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Osella",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Nicola Giuseppe Larini",
+        "firstYear": 1987,
+        "lastYear": 1997,
+        "sourceDriverId": "nicola-larini"
+      }
+    },
+    {
+      "id": "phil-hill",
+      "label": "Phil Hill",
+      "group": "1950s",
+      "kind": "American",
+      "metrics": {
+        "starts": 48,
+        "wins": 3,
+        "podiums": 16,
+        "poles": 6,
+        "fastestLaps": 6,
+        "points": 98,
+        "dnfs": 14,
+        "winRate": 6.25,
+        "pointsPerStart": 2.04,
+        "dnfRate": 29.17
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Ferrari",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Philip Toll Hill, Jr.",
+        "firstYear": 1958,
+        "lastYear": 1966,
+        "sourceDriverId": "phil-hill"
+      }
+    },
+    {
+      "id": "bertrand-gachot",
+      "label": "Bertrand Gachot",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 47,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 5,
+        "dnfs": 31,
+        "winRate": 0,
+        "pointsPerStart": 0.11,
+        "dnfRate": 65.96
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Pacific",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Bertrand Jean Louis Gachot",
+        "firstYear": 1989,
+        "lastYear": 1995,
+        "sourceDriverId": "bertrand-gachot"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 65.96,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "francois-cevert",
+      "label": "François Cevert",
+      "group": "1960s",
+      "kind": "French",
+      "metrics": {
+        "starts": 47,
+        "wins": 1,
+        "podiums": 13,
+        "poles": 0,
+        "fastestLaps": 2,
+        "points": 89,
+        "dnfs": 16,
+        "winRate": 2.13,
+        "pointsPerStart": 1.89,
+        "dnfRate": 34.04
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Tyrrell",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Albert François Cevert Goldenberg",
+        "firstYear": 1969,
+        "lastYear": 1973,
+        "sourceDriverId": "francois-cevert"
+      }
+    },
+    {
+      "id": "kimi-antonelli",
+      "label": "Kimi Antonelli",
+      "group": "2020s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 47,
+        "wins": 10,
+        "podiums": 21,
+        "poles": 7,
+        "fastestLaps": 12,
+        "points": 592,
+        "dnfs": 4,
+        "winRate": 21.28,
+        "pointsPerStart": 12.6,
+        "dnfRate": 8.51
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Mercedes",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Andrea Kimi Antonelli",
+        "firstYear": 2024,
+        "lastYear": 2026,
+        "sourceDriverId": "kimi-antonelli"
+      }
+    },
+    {
+      "id": "manfred-winkelhock",
+      "label": "Manfred Winkelhock",
+      "group": "1980s",
+      "kind": "German",
+      "metrics": {
+        "starts": 47,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 2,
+        "dnfs": 30,
+        "winRate": 0,
+        "pointsPerStart": 0.04,
+        "dnfRate": 63.83
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "ATS",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Manfred Winkelhock",
+        "firstYear": 1980,
+        "lastYear": 1985,
+        "sourceDriverId": "manfred-winkelhock"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 63.83,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "roy-salvadori",
+      "label": "Roy Salvadori",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 47,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 19,
+        "dnfs": 28,
+        "winRate": 0,
+        "pointsPerStart": 0.4,
+        "dnfRate": 59.57
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Cooper",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Roy Francesco Salvadori",
+        "firstYear": 1952,
+        "lastYear": 1962,
+        "sourceDriverId": "roy-salvadori"
+      }
+    },
+    {
+      "id": "bruno-senna",
+      "label": "Bruno Senna",
+      "group": "2010s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 46,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 33,
+        "dnfs": 11,
+        "winRate": 0,
+        "pointsPerStart": 0.72,
+        "dnfRate": 23.91
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Bruno Senna Lalli",
+        "firstYear": 2010,
+        "lastYear": 2012,
+        "sourceDriverId": "bruno-senna"
+      }
+    },
+    {
+      "id": "christijan-albers",
+      "label": "Christijan Albers",
+      "group": "2000s",
+      "kind": "Dutch",
+      "metrics": {
+        "starts": 46,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 4,
+        "dnfs": 16,
+        "winRate": 0,
+        "pointsPerStart": 0.09,
+        "dnfRate": 34.78
+      },
+      "values": {
+        "nationality": "Dutch",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Christijan Albers",
+        "firstYear": 2005,
+        "lastYear": 2007,
+        "sourceDriverId": "christijan-albers"
+      }
+    },
+    {
+      "id": "gabriel-bortoleto",
+      "label": "Gabriel Bortoleto",
+      "group": "2020s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 46,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 34,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0.74,
+        "dnfRate": 15.22
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Kick Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Gabriel Lourenzo Bortoleto Oliveira",
+        "firstYear": 2025,
+        "lastYear": 2026,
+        "sourceDriverId": "gabriel-bortoleto"
+      }
+    },
+    {
+      "id": "jaime-alguersuari",
+      "label": "Jaime Alguersuari",
+      "group": "2000s",
+      "kind": "Spanish",
+      "metrics": {
+        "starts": 46,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 31,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0.67,
+        "dnfRate": 21.74
+      },
+      "values": {
+        "nationality": "Spanish",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jaime Víctor Alguersuari Escudero",
+        "firstYear": 2009,
+        "lastYear": 2011,
+        "sourceDriverId": "jaime-alguersuari"
+      }
+    },
+    {
+      "id": "narain-karthikeyan",
+      "label": "Narain Karthikeyan",
+      "group": "2000s",
+      "kind": "Indian",
+      "metrics": {
+        "starts": 46,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 5,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0.11,
+        "dnfRate": 28.26
+      },
+      "values": {
+        "nationality": "Indian",
+        "constructor": "HRT",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Kumar Ram Narain Karthikeyan",
+        "firstYear": 2005,
+        "lastYear": 2012,
+        "sourceDriverId": "narain-karthikeyan"
+      }
+    },
+    {
+      "id": "eric-bernard",
+      "label": "Éric Bernard",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 45,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 10,
+        "dnfs": 23,
+        "winRate": 0,
+        "pointsPerStart": 0.22,
+        "dnfRate": 51.11
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Lola",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Éric Bernard",
+        "firstYear": 1989,
+        "lastYear": 1994,
+        "sourceDriverId": "eric-bernard"
+      }
+    },
+    {
+      "id": "mike-hawthorn",
+      "label": "Mike Hawthorn",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 45,
+        "wins": 3,
+        "podiums": 18,
+        "poles": 4,
+        "fastestLaps": 6,
+        "points": 127.64,
+        "dnfs": 11,
+        "winRate": 6.67,
+        "pointsPerStart": 2.84,
+        "dnfRate": 24.44
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Ferrari",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "John Michael Hawthorn",
+        "firstYear": 1952,
+        "lastYear": 1958,
+        "sourceDriverId": "mike-hawthorn"
+      }
+    },
+    {
+      "id": "isack-hadjar",
+      "label": "Isack Hadjar",
+      "group": "2020s",
+      "kind": "French",
+      "metrics": {
+        "starts": 44,
+        "wins": 0,
+        "podiums": 4,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 181,
+        "dnfs": 4,
+        "winRate": 0,
+        "pointsPerStart": 4.11,
+        "dnfRate": 9.09
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Racing Bulls",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Isack Alexandre Hadjar",
+        "firstYear": 2023,
+        "lastYear": 2026,
+        "sourceDriverId": "isack-hadjar"
+      }
+    },
+    {
+      "id": "mick-schumacher",
+      "label": "Mick Schumacher",
+      "group": "2020s",
+      "kind": "German",
+      "metrics": {
+        "starts": 43,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 12,
+        "dnfs": 5,
+        "winRate": 0,
+        "pointsPerStart": 0.28,
+        "dnfRate": 11.63
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Haas",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Mick Schumacher",
+        "firstYear": 2020,
+        "lastYear": 2022,
+        "sourceDriverId": "mick-schumacher"
+      }
+    },
+    {
+      "id": "lorenzo-bandini",
+      "label": "Lorenzo Bandini",
+      "group": "1960s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 42,
+        "wins": 1,
+        "podiums": 8,
+        "poles": 1,
+        "fastestLaps": 2,
+        "points": 58,
+        "dnfs": 13,
+        "winRate": 2.38,
+        "pointsPerStart": 1.38,
+        "dnfRate": 30.95
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Lorenzo Bandini",
+        "firstYear": 1961,
+        "lastYear": 1967,
+        "sourceDriverId": "lorenzo-bandini"
+      }
+    },
+    {
+      "id": "roberto-moreno",
+      "label": "Roberto Moreno",
+      "group": "1980s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 42,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 15,
+        "dnfs": 22,
+        "winRate": 0,
+        "pointsPerStart": 0.36,
+        "dnfRate": 52.38
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Forti",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Roberto Pupo Moreno",
+        "firstYear": 1982,
+        "lastYear": 1995,
+        "sourceDriverId": "roberto-moreno"
+      }
+    },
+    {
+      "id": "tom-pryce",
+      "label": "Tom Pryce",
+      "group": "1970s",
+      "kind": "British",
+      "metrics": {
+        "starts": 42,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 19,
+        "dnfs": 17,
+        "winRate": 0,
+        "pointsPerStart": 0.45,
+        "dnfRate": 40.48
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Shadow",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Thomas Maldwyn Pryce",
+        "firstYear": 1974,
+        "lastYear": 1977,
+        "sourceDriverId": "tom-pryce"
+      }
+    },
+    {
+      "id": "alex-zanardi",
+      "label": "Alex Zanardi",
+      "group": "1990s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 41,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 1,
+        "dnfs": 23,
+        "winRate": 0,
+        "pointsPerStart": 0.02,
+        "dnfRate": 56.1
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Alessandro Leone Zanardi",
+        "firstYear": 1991,
+        "lastYear": 1999,
+        "sourceDriverId": "alex-zanardi"
+      }
+    },
+    {
+      "id": "hector-rebaque",
+      "label": "Héctor Rebaque",
+      "group": "1970s",
+      "kind": "Mexican",
+      "metrics": {
+        "starts": 41,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 13,
+        "dnfs": 25,
+        "winRate": 0,
+        "pointsPerStart": 0.32,
+        "dnfRate": 60.98
+      },
+      "values": {
+        "nationality": "Mexican",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Héctor Alonso Rebaque",
+        "firstYear": 1977,
+        "lastYear": 1981,
+        "sourceDriverId": "hector-rebaque"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 60.98,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "karl-wendlinger",
+      "label": "Karl Wendlinger",
+      "group": "1990s",
+      "kind": "Austrian",
+      "metrics": {
+        "starts": 41,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 14,
+        "dnfs": 23,
+        "winRate": 0,
+        "pointsPerStart": 0.34,
+        "dnfRate": 56.1
+      },
+      "values": {
+        "nationality": "Austrian",
+        "constructor": "Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Karl Wendlinger",
+        "firstYear": 1991,
+        "lastYear": 1995,
+        "sourceDriverId": "karl-wendlinger"
+      }
+    },
+    {
+      "id": "olivier-grouillard",
+      "label": "Olivier Grouillard",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 41,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 1,
+        "dnfs": 26,
+        "winRate": 0,
+        "pointsPerStart": 0.02,
+        "dnfRate": 63.41
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Ligier",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Olivier Grouillard",
+        "firstYear": 1989,
+        "lastYear": 1992,
+        "sourceDriverId": "olivier-grouillard"
+      },
+      "anomalies": [
+        {
+          "code": "HIGH_DNF_RATE",
+          "detail": "DNF rate at or above 60% of starts",
+          "observed": 63.41,
+          "threshold": 60,
+          "severity": "critical",
+          "columnId": "dnfs"
+        }
+      ]
+    },
+    {
+      "id": "stoffel-vandoorne",
+      "label": "Stoffel Vandoorne",
+      "group": "2010s",
+      "kind": "Belgian",
+      "metrics": {
+        "starts": 41,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 26,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0.63,
+        "dnfRate": 17.07
+      },
+      "values": {
+        "nationality": "Belgian",
+        "constructor": "McLaren",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Stoffel Jacques Luc Vandoorne",
+        "firstYear": 2016,
+        "lastYear": 2026,
+        "sourceDriverId": "stoffel-vandoorne"
+      }
+    },
+    {
+      "id": "christian-fittipaldi",
+      "label": "Christian Fittipaldi",
+      "group": "1990s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 40,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 12,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0.3,
+        "dnfRate": 32.5
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Christian Fittipaldi",
+        "firstYear": 1992,
+        "lastYear": 1994,
+        "sourceDriverId": "christian-fittipaldi"
+      }
+    },
+    {
+      "id": "charles-pic",
+      "label": "Charles Pic",
+      "group": "2010s",
+      "kind": "French",
+      "metrics": {
+        "starts": 39,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 9,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 23.08
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Marussia",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Charles Maurice Marcel Pic",
+        "firstYear": 2012,
+        "lastYear": 2014,
+        "sourceDriverId": "charles-pic"
+      }
+    },
+    {
+      "id": "felipe-nasr",
+      "label": "Felipe Nasr",
+      "group": "2010s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 39,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 29,
+        "dnfs": 5,
+        "winRate": 0,
+        "pointsPerStart": 0.74,
+        "dnfRate": 12.82
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Sauber",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Luiz Felipe de Oliveira Nasr",
+        "firstYear": 2014,
+        "lastYear": 2016,
+        "sourceDriverId": "felipe-nasr"
+      }
+    },
+    {
+      "id": "pascal-wehrlein",
+      "label": "Pascal Wehrlein",
+      "group": "2010s",
+      "kind": "German",
+      "metrics": {
+        "starts": 39,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 6,
+        "dnfs": 8,
+        "winRate": 0,
+        "pointsPerStart": 0.15,
+        "dnfRate": 20.51
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Manor",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Pascal Konrad Wehrlein",
+        "firstYear": 2016,
+        "lastYear": 2017,
+        "sourceDriverId": "pascal-wehrlein"
+      }
+    },
+    {
+      "id": "gabriele-tarquini",
+      "label": "Gabriele Tarquini",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 38,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 1,
+        "dnfs": 24,
+        "winRate": 0,
+        "pointsPerStart": 0.03,
+        "dnfRate": 63.16
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "AGS",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Gabriele Tarquini",
+        "firstYear": 1987,
+        "lastYear": 1995,
+        "sourceDriverId": "gabriele-tarquini"
+      }
+    },
+    {
+      "id": "louis-rosier",
+      "label": "Louis Rosier",
+      "group": "1950s",
+      "kind": "French",
+      "metrics": {
+        "starts": 38,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 18,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0.47,
+        "dnfRate": 34.21
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Louis Claude Rosier",
+        "firstYear": 1950,
+        "lastYear": 1956,
+        "sourceDriverId": "louis-rosier"
+      }
+    },
+    {
+      "id": "masten-gregory",
+      "label": "Masten Gregory",
+      "group": "1950s",
+      "kind": "American",
+      "metrics": {
+        "starts": 38,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 21,
+        "dnfs": 17,
+        "winRate": 0,
+        "pointsPerStart": 0.55,
+        "dnfRate": 44.74
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Cooper",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Masten Gregory",
+        "firstYear": 1957,
+        "lastYear": 1965,
+        "sourceDriverId": "masten-gregory"
+      }
+    },
+    {
+      "id": "tony-brooks",
+      "label": "Tony Brooks",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 38,
+        "wins": 6,
+        "podiums": 10,
+        "poles": 3,
+        "fastestLaps": 3,
+        "points": 75,
+        "dnfs": 18,
+        "winRate": 15.79,
+        "pointsPerStart": 1.97,
+        "dnfRate": 47.37
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Vanwall",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Charles Anthony Standish Brooks",
+        "firstYear": 1956,
+        "lastYear": 1961,
+        "sourceDriverId": "tony-brooks"
+      }
+    },
+    {
+      "id": "emanuele-pirro",
+      "label": "Emanuele Pirro",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 37,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 3,
+        "dnfs": 20,
+        "winRate": 0,
+        "pointsPerStart": 0.08,
+        "dnfRate": 54.05
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Dallara",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Emanuele Pirro",
+        "firstYear": 1989,
+        "lastYear": 1991,
+        "sourceDriverId": "emanuele-pirro"
+      }
+    },
+    {
+      "id": "tiago-monteiro",
+      "label": "Tiago Monteiro",
+      "group": "2000s",
+      "kind": "Portuguese",
+      "metrics": {
+        "starts": 37,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 7,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0.19,
+        "dnfRate": 18.92
+      },
+      "values": {
+        "nationality": "Portuguese",
+        "constructor": "Jordan",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Tiago Vagaroso da Costa Monteiro",
+        "firstYear": 2005,
+        "lastYear": 2006,
+        "sourceDriverId": "tiago-monteiro"
+      }
+    },
+    {
+      "id": "christian-danner",
+      "label": "Christian Danner",
+      "group": "1980s",
+      "kind": "German",
+      "metrics": {
+        "starts": 36,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 4,
+        "dnfs": 21,
+        "winRate": 0,
+        "pointsPerStart": 0.11,
+        "dnfRate": 58.33
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Zakspeed",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Christian Josef Danner",
+        "firstYear": 1985,
+        "lastYear": 1989,
+        "sourceDriverId": "christian-danner"
+      }
+    },
+    {
+      "id": "kazuki-nakajima",
+      "label": "Kazuki Nakajima",
+      "group": "2000s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 36,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 9,
+        "dnfs": 6,
+        "winRate": 0,
+        "pointsPerStart": 0.25,
+        "dnfRate": 16.67
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Kazuki Nakajima",
+        "firstYear": 2007,
+        "lastYear": 2009,
+        "sourceDriverId": "kazuki-nakajima"
+      }
+    },
+    {
+      "id": "logan-sargeant",
+      "label": "Logan Sargeant",
+      "group": "2020s",
+      "kind": "American",
+      "metrics": {
+        "starts": 36,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 1,
+        "dnfs": 6,
+        "winRate": 0,
+        "pointsPerStart": 0.03,
+        "dnfRate": 16.67
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Williams",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Logan Hunter Sargeant",
+        "firstYear": 2022,
+        "lastYear": 2024,
+        "sourceDriverId": "logan-sargeant"
+      }
+    },
+    {
+      "id": "marc-gene",
+      "label": "Marc Gené",
+      "group": "1990s",
+      "kind": "Spanish",
+      "metrics": {
+        "starts": 36,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 5,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0.14,
+        "dnfRate": 36.11
+      },
+      "values": {
+        "nationality": "Spanish",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Marc Gené i Guerrero",
+        "firstYear": 1999,
+        "lastYear": 2004,
+        "sourceDriverId": "marc-gene"
+      }
+    },
+    {
+      "id": "mauro-baldi",
+      "label": "Mauro Baldi",
+      "group": "1980s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 36,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 5,
+        "dnfs": 19,
+        "winRate": 0,
+        "pointsPerStart": 0.14,
+        "dnfRate": 52.78
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Alfa Romeo",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Mauro Giuseppe Baldi",
+        "firstYear": 1982,
+        "lastYear": 1985,
+        "sourceDriverId": "mauro-baldi"
+      }
+    },
+    {
+      "id": "mike-spence",
+      "label": "Mike Spence",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 36,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 27,
+        "dnfs": 16,
+        "winRate": 0,
+        "pointsPerStart": 0.75,
+        "dnfRate": 44.44
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Michael Henderson Spence",
+        "firstYear": 1963,
+        "lastYear": 1968,
+        "sourceDriverId": "mike-spence"
+      }
+    },
+    {
+      "id": "ricardo-zonta",
+      "label": "Ricardo Zonta",
+      "group": "1990s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 36,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 3,
+        "dnfs": 17,
+        "winRate": 0,
+        "pointsPerStart": 0.08,
+        "dnfRate": 47.22
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "BAR",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Ricardo Luiz Zonta",
+        "firstYear": 1999,
+        "lastYear": 2005,
+        "sourceDriverId": "ricardo-zonta"
+      }
+    },
+    {
+      "id": "howden-ganley",
+      "label": "Howden Ganley",
+      "group": "1970s",
+      "kind": "New Zealander",
+      "metrics": {
+        "starts": 35,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 10,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0.29,
+        "dnfRate": 28.57
+      },
+      "values": {
+        "nationality": "New Zealander",
+        "constructor": "BRM",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "James Howden Ganley",
+        "firstYear": 1971,
+        "lastYear": 1974,
+        "sourceDriverId": "howden-ganley"
+      }
+    },
+    {
+      "id": "jolyon-palmer",
+      "label": "Jolyon Palmer",
+      "group": "2010s",
+      "kind": "British",
+      "metrics": {
+        "starts": 35,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 9,
+        "dnfs": 9,
+        "winRate": 0,
+        "pointsPerStart": 0.26,
+        "dnfRate": 25.71
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Renault",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jolyon Carlyle Palmer",
+        "firstYear": 2015,
+        "lastYear": 2017,
+        "sourceDriverId": "jolyon-palmer"
+      }
+    },
+    {
+      "id": "max-chilton",
+      "label": "Max Chilton",
+      "group": "2010s",
+      "kind": "British",
+      "metrics": {
+        "starts": 35,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 3,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 8.57
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Marussia",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Maximilian Alexander Chilton",
+        "firstYear": 2012,
+        "lastYear": 2014,
+        "sourceDriverId": "max-chilton"
+      }
+    },
+    {
+      "id": "wilson-fittipaldi",
+      "label": "Wilson Fittipaldi",
+      "group": "1970s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 35,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 3,
+        "dnfs": 17,
+        "winRate": 0,
+        "pointsPerStart": 0.09,
+        "dnfRate": 48.57
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Wilson Fittipaldi Júnior",
+        "firstYear": 1972,
+        "lastYear": 1975,
+        "sourceDriverId": "wilson-fittipaldi"
+      }
+    },
+    {
+      "id": "brett-lunger",
+      "label": "Brett Lunger",
+      "group": "1970s",
+      "kind": "American",
+      "metrics": {
+        "starts": 34,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 11,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 32.35
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "McLaren",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Robert Brett Lunger",
+        "firstYear": 1975,
+        "lastYear": 1978,
+        "sourceDriverId": "brett-lunger"
+      }
+    },
+    {
+      "id": "jules-bianchi",
+      "label": "Jules Bianchi",
+      "group": "2010s",
+      "kind": "French",
+      "metrics": {
+        "starts": 34,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 2,
+        "dnfs": 5,
+        "winRate": 0,
+        "pointsPerStart": 0.06,
+        "dnfRate": 14.71
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Marussia",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jules Lucien André Bianchi",
+        "firstYear": 2012,
+        "lastYear": 2014,
+        "sourceDriverId": "jules-bianchi"
+      }
+    },
+    {
+      "id": "tim-schenken",
+      "label": "Tim Schenken",
+      "group": "1970s",
+      "kind": "Australian",
+      "metrics": {
+        "starts": 34,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 7,
+        "dnfs": 16,
+        "winRate": 0,
+        "pointsPerStart": 0.21,
+        "dnfRate": 47.06
+      },
+      "values": {
+        "nationality": "Australian",
+        "constructor": "Surtees",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Timothy Theodore Schenken",
+        "firstYear": 1970,
+        "lastYear": 1974,
+        "sourceDriverId": "tim-schenken"
+      }
+    },
+    {
+      "id": "nino-farina",
+      "label": "Nino Farina",
+      "group": "1950s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 33,
+        "wins": 5,
+        "podiums": 19,
+        "poles": 5,
+        "fastestLaps": 5,
+        "points": 127.33,
+        "dnfs": 9,
+        "winRate": 15.15,
+        "pointsPerStart": 3.86,
+        "dnfRate": 27.27
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Ferrari",
+        "championships": 1
+      },
+      "metadata": {
+        "fullName": "Emilio Giuseppe Farina",
+        "firstYear": 1950,
+        "lastYear": 1955,
+        "sourceDriverId": "nino-farina"
+      }
+    },
+    {
+      "id": "shinji-nakano",
+      "label": "Shinji Nakano",
+      "group": "1990s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 33,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 2,
+        "dnfs": 15,
+        "winRate": 0,
+        "pointsPerStart": 0.06,
+        "dnfRate": 45.45
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Prost",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Shinji Nakano",
+        "firstYear": 1997,
+        "lastYear": 1998,
+        "sourceDriverId": "shinji-nakano"
+      }
+    },
+    {
+      "id": "alberto-ascari",
+      "label": "Alberto Ascari",
+      "group": "1950s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 32,
+        "wins": 13,
+        "podiums": 17,
+        "poles": 14,
+        "fastestLaps": 13,
+        "points": 140.14,
+        "dnfs": 13,
+        "winRate": 40.63,
+        "pointsPerStart": 4.38,
+        "dnfRate": 40.63
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Ferrari",
+        "championships": 2
+      },
+      "metadata": {
+        "fullName": "Alberto Ascari",
+        "firstYear": 1950,
+        "lastYear": 1955,
+        "sourceDriverId": "alberto-ascari"
+      },
+      "anomalies": [
+        {
+          "code": "EXTRAORDINARY_WIN_RATE",
+          "detail": "Career win rate at or above 25%",
+          "observed": 40.63,
+          "threshold": 25,
+          "severity": "info",
+          "columnId": "winRate"
+        }
+      ]
+    },
+    {
+      "id": "pedro-lamy",
+      "label": "Pedro Lamy",
+      "group": "1990s",
+      "kind": "Portuguese",
+      "metrics": {
+        "starts": 32,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 1,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0.03,
+        "dnfRate": 40.63
+      },
+      "values": {
+        "nationality": "Portuguese",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "José Pedro Mourão Lamy Viçoso",
+        "firstYear": 1993,
+        "lastYear": 1996,
+        "sourceDriverId": "pedro-lamy"
+      }
+    },
+    {
+      "id": "peter-collins",
+      "label": "Peter Collins",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 32,
+        "wins": 3,
+        "podiums": 9,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 47,
+        "dnfs": 20,
+        "winRate": 9.38,
+        "pointsPerStart": 1.47,
+        "dnfRate": 62.5
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Peter John Collins",
+        "firstYear": 1952,
+        "lastYear": 1958,
+        "sourceDriverId": "peter-collins"
+      }
+    },
+    {
+      "id": "toranosuke-takagi",
+      "label": "Toranosuke Takagi",
+      "group": "1990s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 32,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 19,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 59.38
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Toranosuke Takagi",
+        "firstYear": 1998,
+        "lastYear": 1999,
+        "sourceDriverId": "toranosuke-takagi"
+      }
+    },
+    {
+      "id": "gunnar-nilsson",
+      "label": "Gunnar Nilsson",
+      "group": "1970s",
+      "kind": "Swedish",
+      "metrics": {
+        "starts": 31,
+        "wins": 1,
+        "podiums": 4,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 31,
+        "dnfs": 17,
+        "winRate": 3.23,
+        "pointsPerStart": 1,
+        "dnfRate": 54.84
+      },
+      "values": {
+        "nationality": "Swedish",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Gunnar Axel Arvid Nilsson",
+        "firstYear": 1976,
+        "lastYear": 1977,
+        "sourceDriverId": "gunnar-nilsson"
+      }
+    },
+    {
+      "id": "luigi-villoresi",
+      "label": "Luigi Villoresi",
+      "group": "1950s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 31,
+        "wins": 0,
+        "podiums": 8,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 49,
+        "dnfs": 15,
+        "winRate": 0,
+        "pointsPerStart": 1.58,
+        "dnfRate": 48.39
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Luigi Villoresi",
+        "firstYear": 1950,
+        "lastYear": 1956,
+        "sourceDriverId": "luigi-villoresi"
+      },
+      "anomalies": [
+        {
+          "code": "PODIUMS_WITHOUT_WINS",
+          "detail": "Career podiums with zero wins",
+          "observed": 8,
+          "threshold": 8,
+          "severity": "warning",
+          "columnId": "podiums"
+        }
+      ]
+    },
+    {
+      "id": "andrea-de-adamich",
+      "label": "Andrea de Adamich",
+      "group": "1960s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 30,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 6,
+        "dnfs": 15,
+        "winRate": 0,
+        "pointsPerStart": 0.2,
+        "dnfRate": 50
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Surtees",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Andrea Lodovico de Adamich",
+        "firstYear": 1968,
+        "lastYear": 1973,
+        "sourceDriverId": "andrea-de-adamich"
+      }
+    },
+    {
+      "id": "peter-gethin",
+      "label": "Peter Gethin",
+      "group": "1970s",
+      "kind": "British",
+      "metrics": {
+        "starts": 30,
+        "wins": 1,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 11,
+        "dnfs": 16,
+        "winRate": 3.33,
+        "pointsPerStart": 0.37,
+        "dnfRate": 53.33
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "BRM",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Peter Kenneth Gethin",
+        "firstYear": 1970,
+        "lastYear": 1974,
+        "sourceDriverId": "peter-gethin"
+      }
+    },
+    {
+      "id": "peter-revson",
+      "label": "Peter Revson",
+      "group": "1960s",
+      "kind": "American",
+      "metrics": {
+        "starts": 30,
+        "wins": 2,
+        "podiums": 8,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 61,
+        "dnfs": 8,
+        "winRate": 6.67,
+        "pointsPerStart": 2.03,
+        "dnfRate": 26.67
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "McLaren",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Peter Jeffrey Revlon Revson",
+        "firstYear": 1964,
+        "lastYear": 1974,
+        "sourceDriverId": "peter-revson"
+      }
+    },
+    {
+      "id": "carel-godin-de-beaufort",
+      "label": "Carel Godin de Beaufort",
+      "group": "1950s",
+      "kind": "Dutch",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 4,
+        "dnfs": 5,
+        "winRate": 0,
+        "pointsPerStart": 0.14,
+        "dnfRate": 17.86
+      },
+      "values": {
+        "nationality": "Dutch",
+        "constructor": "Porsche",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Karel Pieter Antoni Jan Hubertus Godin de Beaufort",
+        "firstYear": 1957,
+        "lastYear": 1964,
+        "sourceDriverId": "carel-godin-de-beaufort"
+      }
+    },
+    {
+      "id": "cristiano-da-matta",
+      "label": "Cristiano da Matta",
+      "group": "2000s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 13,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0.46,
+        "dnfRate": 25
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Toyota",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Cristiano Monteiro da Matta",
+        "firstYear": 2003,
+        "lastYear": 2004,
+        "sourceDriverId": "cristiano-da-matta"
+      }
+    },
+    {
+      "id": "enrique-bernoldi",
+      "label": "Enrique Bernoldi",
+      "group": "2000s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 18,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 64.29
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Arrows",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Enrique Antônio Langue e Silvério de Bernoldi",
+        "firstYear": 2001,
+        "lastYear": 2002,
+        "sourceDriverId": "enrique-bernoldi"
+      }
+    },
+    {
+      "id": "mike-beuttler",
+      "label": "Mike Beuttler",
+      "group": "1970s",
+      "kind": "British",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 11,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 39.29
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "March",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Michael Simon Brindley Bream Beuttler",
+        "firstYear": 1971,
+        "lastYear": 1973,
+        "sourceDriverId": "mike-beuttler"
+      }
+    },
+    {
+      "id": "nelson-piquet-jr",
+      "label": "Nelson Piquet Jr.",
+      "group": "2000s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 19,
+        "dnfs": 11,
+        "winRate": 0,
+        "pointsPerStart": 0.68,
+        "dnfRate": 39.29
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Renault",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Nelson Ângelo Tamsma Piquet Souto Maior",
+        "firstYear": 2008,
+        "lastYear": 2009,
+        "sourceDriverId": "nelson-piquet-jr"
+      }
+    },
+    {
+      "id": "piers-courage",
+      "label": "Piers Courage",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 20,
+        "dnfs": 18,
+        "winRate": 0,
+        "pointsPerStart": 0.71,
+        "dnfRate": 64.29
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "BRM",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Piers Raymond Courage",
+        "firstYear": 1966,
+        "lastYear": 1970,
+        "sourceDriverId": "piers-courage"
+      }
+    },
+    {
+      "id": "robert-manzon",
+      "label": "Robert Manzon",
+      "group": "1950s",
+      "kind": "French",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 2,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 16,
+        "dnfs": 17,
+        "winRate": 0,
+        "pointsPerStart": 0.57,
+        "dnfRate": 60.71
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Gordini",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Robert Jean Joseph Manzon",
+        "firstYear": 1950,
+        "lastYear": 1956,
+        "sourceDriverId": "robert-manzon"
+      }
+    },
+    {
+      "id": "scott-speed",
+      "label": "Scott Speed",
+      "group": "2000s",
+      "kind": "American",
+      "metrics": {
+        "starts": 28,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 11,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 39.29
+      },
+      "values": {
+        "nationality": "American",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Scott Andrew Speed",
+        "firstYear": 2005,
+        "lastYear": 2007,
+        "sourceDriverId": "scott-speed"
+      }
+    },
+    {
+      "id": "sebastien-bourdais",
+      "label": "Sébastien Bourdais",
+      "group": "2000s",
+      "kind": "French",
+      "metrics": {
+        "starts": 27,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 6,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0.22,
+        "dnfRate": 25.93
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Sébastien Olivier Bourdais",
+        "firstYear": 2008,
+        "lastYear": 2009,
+        "sourceDriverId": "sebastien-bourdais"
+      }
+    },
+    {
+      "id": "trevor-taylor",
+      "label": "Trevor Taylor",
+      "group": "1950s",
+      "kind": "British",
+      "metrics": {
+        "starts": 27,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 8,
+        "dnfs": 15,
+        "winRate": 0,
+        "pointsPerStart": 0.3,
+        "dnfRate": 55.56
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Trevor Taylor",
+        "firstYear": 1959,
+        "lastYear": 1966,
+        "sourceDriverId": "trevor-taylor"
+      }
+    },
+    {
+      "id": "wolfgang-von-trips",
+      "label": "Wolfgang von Trips",
+      "group": "1950s",
+      "kind": "German",
+      "metrics": {
+        "starts": 27,
+        "wins": 2,
+        "podiums": 6,
+        "poles": 1,
+        "fastestLaps": 0,
+        "points": 56,
+        "dnfs": 7,
+        "winRate": 7.41,
+        "pointsPerStart": 2.07,
+        "dnfRate": 25.93
+      },
+      "values": {
+        "nationality": "German",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Wolfgang Alexander Albert Eduard Maximilian Reichsgraf Berghe von Trips",
+        "firstYear": 1956,
+        "lastYear": 1961,
+        "sourceDriverId": "wolfgang-von-trips"
+      }
+    },
+    {
+      "id": "jose-froilan-gonzalez",
+      "label": "José Froilán González",
+      "group": "1950s",
+      "kind": "Argentine",
+      "metrics": {
+        "starts": 26,
+        "wins": 2,
+        "podiums": 15,
+        "poles": 3,
+        "fastestLaps": 6,
+        "points": 77.64,
+        "dnfs": 10,
+        "winRate": 7.69,
+        "pointsPerStart": 2.99,
+        "dnfRate": 38.46
+      },
+      "values": {
+        "nationality": "Argentine",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "José Froilán González",
+        "firstYear": 1950,
+        "lastYear": 1960,
+        "sourceDriverId": "jose-froilan-gonzalez"
+      }
+    },
+    {
+      "id": "luis-perez-sala",
+      "label": "Luis Pérez-Sala",
+      "group": "1980s",
+      "kind": "Spanish",
+      "metrics": {
+        "starts": 26,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 1,
+        "dnfs": 14,
+        "winRate": 0,
+        "pointsPerStart": 0.04,
+        "dnfRate": 53.85
+      },
+      "values": {
+        "nationality": "Spanish",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Luis Pérez-Sala Valls-Taberner",
+        "firstYear": 1988,
+        "lastYear": 1989,
+        "sourceDriverId": "luis-perez-sala"
+      }
+    },
+    {
+      "id": "ricardo-rosset",
+      "label": "Ricardo Rosset",
+      "group": "1990s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 26,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 14,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 53.85
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Footwork",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Ricardo Rosset",
+        "firstYear": 1996,
+        "lastYear": 1998,
+        "sourceDriverId": "ricardo-rosset"
+      }
+    },
+    {
+      "id": "bob-anderson",
+      "label": "Bob Anderson",
+      "group": "1960s",
+      "kind": "British",
+      "metrics": {
+        "starts": 25,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 8,
+        "dnfs": 8,
+        "winRate": 0,
+        "pointsPerStart": 0.32,
+        "dnfRate": 32
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Brabham",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Robert Hugh Fearon Anderson",
+        "firstYear": 1963,
+        "lastYear": 1967,
+        "sourceDriverId": "bob-anderson"
+      }
+    },
+    {
+      "id": "brendon-hartley",
+      "label": "Brendon Hartley",
+      "group": "2010s",
+      "kind": "New Zealander",
+      "metrics": {
+        "starts": 25,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 4,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0.16,
+        "dnfRate": 28
+      },
+      "values": {
+        "nationality": "New Zealander",
+        "constructor": "Toro Rosso",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Brendon Morris Hartley",
+        "firstYear": 2017,
+        "lastYear": 2018,
+        "sourceDriverId": "brendon-hartley"
+      }
+    },
+    {
+      "id": "huub-rothengatter",
+      "label": "Huub Rothengatter",
+      "group": "1980s",
+      "kind": "Dutch",
+      "metrics": {
+        "starts": 25,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 52
+      },
+      "values": {
+        "nationality": "Dutch",
+        "constructor": "Zakspeed",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Hubertus Rothengatter",
+        "firstYear": 1984,
+        "lastYear": 1986,
+        "sourceDriverId": "huub-rothengatter"
+      }
+    },
+    {
+      "id": "rupert-keegan",
+      "label": "Rupert Keegan",
+      "group": "1970s",
+      "kind": "British",
+      "metrics": {
+        "starts": 25,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 52
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Surtees",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Rupert Keegan",
+        "firstYear": 1977,
+        "lastYear": 1982,
+        "sourceDriverId": "rupert-keegan"
+      }
+    },
+    {
+      "id": "tony-maggs",
+      "label": "Tony Maggs",
+      "group": "1960s",
+      "kind": "South African",
+      "metrics": {
+        "starts": 25,
+        "wins": 0,
+        "podiums": 3,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 26,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 1.04,
+        "dnfRate": 28
+      },
+      "values": {
+        "nationality": "South African",
+        "constructor": "Cooper",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Anthony Francis O'Connell Maggs",
+        "firstYear": 1961,
+        "lastYear": 1965,
+        "sourceDriverId": "tony-maggs"
+      }
+    },
+    {
+      "id": "anthony-davidson",
+      "label": "Anthony Davidson",
+      "group": "2000s",
+      "kind": "British",
+      "metrics": {
+        "starts": 24,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 41.67
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Super Aguri",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Anthony Denis Davidson",
+        "firstYear": 2002,
+        "lastYear": 2008,
+        "sourceDriverId": "anthony-davidson"
+      }
+    },
+    {
+      "id": "david-brabham",
+      "label": "David Brabham",
+      "group": "1990s",
+      "kind": "Australian",
+      "metrics": {
+        "starts": 24,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 17,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 70.83
+      },
+      "values": {
+        "nationality": "Australian",
+        "constructor": "Simtek",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "David Philip Brabham",
+        "firstYear": 1990,
+        "lastYear": 1994,
+        "sourceDriverId": "david-brabham"
+      }
+    },
+    {
+      "id": "eliseo-salazar",
+      "label": "Eliseo Salazar",
+      "group": "1980s",
+      "kind": "Chilean",
+      "metrics": {
+        "starts": 24,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 3,
+        "dnfs": 14,
+        "winRate": 0,
+        "pointsPerStart": 0.13,
+        "dnfRate": 58.33
+      },
+      "values": {
+        "nationality": "Chilean",
+        "constructor": "ATS",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Eliseo Salazar Valenzuela",
+        "firstYear": 1981,
+        "lastYear": 1983,
+        "sourceDriverId": "eliseo-salazar"
+      }
+    },
+    {
+      "id": "jan-magnussen",
+      "label": "Jan Magnussen",
+      "group": "1990s",
+      "kind": "Danish",
+      "metrics": {
+        "starts": 24,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 1,
+        "dnfs": 15,
+        "winRate": 0,
+        "pointsPerStart": 0.04,
+        "dnfRate": 62.5
+      },
+      "values": {
+        "nationality": "Danish",
+        "constructor": "Stewart",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Jan Ellegaard Magnussen",
+        "firstYear": 1995,
+        "lastYear": 1998,
+        "sourceDriverId": "jan-magnussen"
+      }
+    },
+    {
+      "id": "luigi-musso",
+      "label": "Luigi Musso",
+      "group": "1950s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 24,
+        "wins": 1,
+        "podiums": 7,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 44,
+        "dnfs": 11,
+        "winRate": 4.17,
+        "pointsPerStart": 1.83,
+        "dnfRate": 45.83
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Luigi Musso",
+        "firstYear": 1953,
+        "lastYear": 1958,
+        "sourceDriverId": "luigi-musso"
+      }
+    },
+    {
+      "id": "tarso-marques",
+      "label": "Tarso Marques",
+      "group": "1990s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 24,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 14,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 58.33
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Tarso Anibal Santanna Marques",
+        "firstYear": 1996,
+        "lastYear": 2001,
+        "sourceDriverId": "tarso-marques"
+      }
+    },
+    {
+      "id": "jan-lammers",
+      "label": "Jan Lammers",
+      "group": "1970s",
+      "kind": "Dutch",
+      "metrics": {
+        "starts": 23,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 43.48
+      },
+      "values": {
+        "nationality": "Dutch",
+        "constructor": "Shadow",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Johannes Antonius Lammers",
+        "firstYear": 1979,
+        "lastYear": 1993,
+        "sourceDriverId": "jan-lammers"
+      }
+    },
+    {
+      "id": "johnny-claes",
+      "label": "Johnny Claes",
+      "group": "1950s",
+      "kind": "Belgian",
+      "metrics": {
+        "starts": 23,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 9,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 39.13
+      },
+      "values": {
+        "nationality": "Belgian",
+        "constructor": "Talbot-Lago",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Octave John Claes",
+        "firstYear": 1950,
+        "lastYear": 1955,
+        "sourceDriverId": "johnny-claes"
+      }
+    },
+    {
+      "id": "raul-boesel",
+      "label": "Raul Boesel",
+      "group": "1980s",
+      "kind": "Brazilian",
+      "metrics": {
+        "starts": 23,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 12,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 52.17
+      },
+      "values": {
+        "nationality": "Brazilian",
+        "constructor": "Ligier",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Raul de Mesquita Boesel",
+        "firstYear": 1982,
+        "lastYear": 1983,
+        "sourceDriverId": "raul-boesel"
+      }
+    },
+    {
+      "id": "yannick-dalmas",
+      "label": "Yannick Dalmas",
+      "group": "1980s",
+      "kind": "French",
+      "metrics": {
+        "starts": 23,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 30.43
+      },
+      "values": {
+        "nationality": "French",
+        "constructor": "AGS",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Yannick Paul Marie Dalmas",
+        "firstYear": 1987,
+        "lastYear": 1994,
+        "sourceDriverId": "yannick-dalmas"
+      }
+    },
+    {
+      "id": "arvid-lindblad",
+      "label": "Arvid Lindblad",
+      "group": "2020s",
+      "kind": "British",
+      "metrics": {
+        "starts": 22,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 38,
+        "dnfs": 4,
+        "winRate": 0,
+        "pointsPerStart": 1.73,
+        "dnfRate": 18.18
+      },
+      "values": {
+        "nationality": "British",
+        "constructor": "Racing Bulls",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Arvid Anand Olof Lindblad",
+        "firstYear": 2025,
+        "lastYear": 2026,
+        "sourceDriverId": "arvid-lindblad"
+      }
+    },
+    {
+      "id": "emmanuel-de-graffenried",
+      "label": "Emmanuel de Graffenried",
+      "group": "1950s",
+      "kind": "Swiss",
+      "metrics": {
+        "starts": 22,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 9,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0.41,
+        "dnfRate": 45.45
+      },
+      "values": {
+        "nationality": "Swiss",
+        "constructor": "Maserati",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Baron Emmanuel Leo Ludwig de Graffenried",
+        "firstYear": 1950,
+        "lastYear": 1956,
+        "sourceDriverId": "emmanuel-de-graffenried"
+      }
+    },
+    {
+      "id": "reine-wisell",
+      "label": "Reine Wisell",
+      "group": "1970s",
+      "kind": "Swedish",
+      "metrics": {
+        "starts": 22,
+        "wins": 0,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 13,
+        "dnfs": 10,
+        "winRate": 0,
+        "pointsPerStart": 0.59,
+        "dnfRate": 45.45
+      },
+      "values": {
+        "nationality": "Swedish",
+        "constructor": "Lotus",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Reine Tore Leif Wisell",
+        "firstYear": 1970,
+        "lastYear": 1974,
+        "sourceDriverId": "reine-wisell"
+      }
+    },
+    {
+      "id": "gaston-mazzacane",
+      "label": "Gastón Mazzacane",
+      "group": "2000s",
+      "kind": "Argentine",
+      "metrics": {
+        "starts": 21,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 8,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 38.1
+      },
+      "values": {
+        "nationality": "Argentine",
+        "constructor": "Minardi",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Gastón Hugo Mazzacane",
+        "firstYear": 2000,
+        "lastYear": 2001,
+        "sourceDriverId": "gaston-mazzacane"
+      }
+    },
+    {
+      "id": "giancarlo-baghetti",
+      "label": "Giancarlo Baghetti",
+      "group": "1960s",
+      "kind": "Italian",
+      "metrics": {
+        "starts": 21,
+        "wins": 1,
+        "podiums": 1,
+        "poles": 0,
+        "fastestLaps": 1,
+        "points": 14,
+        "dnfs": 10,
+        "winRate": 4.76,
+        "pointsPerStart": 0.67,
+        "dnfRate": 47.62
+      },
+      "values": {
+        "nationality": "Italian",
+        "constructor": "Ferrari",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Giancarlo Baghetti",
+        "firstYear": 1961,
+        "lastYear": 1967,
+        "sourceDriverId": "giancarlo-baghetti"
+      }
+    },
+    {
+      "id": "nikita-mazepin",
+      "label": "Nikita Mazepin",
+      "group": "2020s",
+      "kind": "Russian",
+      "metrics": {
+        "starts": 21,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 5,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 23.81
+      },
+      "values": {
+        "nationality": "Russian",
+        "constructor": "Haas",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Nikita Dmitriyevich Mazepin",
+        "firstYear": 2021,
+        "lastYear": 2021,
+        "sourceDriverId": "nikita-mazepin"
+      }
+    },
+    {
+      "id": "roberto-guerrero",
+      "label": "Roberto Guerrero",
+      "group": "1980s",
+      "kind": "Colombian",
+      "metrics": {
+        "starts": 21,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 13,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 61.9
+      },
+      "values": {
+        "nationality": "Colombian",
+        "constructor": "Ensign",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Roberto José Guerrero Isaza",
+        "firstYear": 1982,
+        "lastYear": 1983,
+        "sourceDriverId": "roberto-guerrero"
+      }
+    },
+    {
+      "id": "sakon-yamamoto",
+      "label": "Sakon Yamamoto",
+      "group": "2000s",
+      "kind": "Japanese",
+      "metrics": {
+        "starts": 21,
+        "wins": 0,
+        "podiums": 0,
+        "poles": 0,
+        "fastestLaps": 0,
+        "points": 0,
+        "dnfs": 7,
+        "winRate": 0,
+        "pointsPerStart": 0,
+        "dnfRate": 33.33
+      },
+      "values": {
+        "nationality": "Japanese",
+        "constructor": "HRT",
+        "championships": 0
+      },
+      "metadata": {
+        "fullName": "Sakon Yamamoto",
+        "firstYear": 2005,
+        "lastYear": 2010,
+        "sourceDriverId": "sakon-yamamoto"
+      }
+    }
+  ]
+}

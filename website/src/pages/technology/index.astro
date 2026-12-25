@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+---
+
+<BaseLayout
+  title="Technology"
+  description="Focus+context Table Lens origin, visual encoding, micro-bar scaling, anomaly strips, and the zero-dependency CSP-safe DOM architecture."
+  path="/technology"
+  prose
+>
+  <h1>Technology</h1>
+  <p class="lede">
+    Digitilius TableLens implements a focus+context table for metrics at scale. These notes cover the research origin,
+    the visual encoding, and the DOM architecture used by <code>@digitilius/tablelens</code> v0.1.0.
+  </p>
+
+  <section class="api-section" id="origin">
+    <h2>Focus+Context Table Lens</h2>
+    <p>
+      The Table Lens was introduced by Ramana Rao and Stuart K. Card at Xerox PARC in
+      <em>The Table Lens: Merging Graphical and Symbolic Representations in an Interactive Focus+Context Visualization
+      for Tabular Information</em>, CHI 1994. The paper treats a cases-by-variables table as a structure that must keep
+      row and column identity while compressing context. Focal cells expand; distal cells shrink to graphical marks.
+      Rows and columns stay unbent so labels remain readable and a reader can scan an entire row or column with one eye
+      movement.
+    </p>
+    <p>
+      Rao and Card reported that a conventional spreadsheet shows on the order of 660 cells on a 19-inch display, while
+      a Table Lens can manage roughly 30 times as many cells and up to 100 times as many for some tasks. Digitilius
+      TableLens applies that idea to metric tables: compact context rows, one or more expanded focal rows, and
+      graphical bars in place of repeated numerals until a row is focused.
+    </p>
+    <p>
+      Paper:
+      <a href="https://doi.org/10.1145/191666.191776">doi:10.1145/191666.191776</a>.
+    </p>
+  </section>
+
+  <section class="api-section" id="encoding">
+    <h2>Visual encoding</h2>
+    <p>
+      Each dataset is a cases-by-variables table. Rows are cases (drivers, classes, services). Columns are metric,
+      text, or category variables. In compact mode a row is an 8px strip: a group tick, a truncated label, and one
+      micro-bar per metric column. Text and category values stay hidden until the row is focal, which keeps the
+      compressed field graphical rather than a wall of clipped strings.
+    </p>
+    <p>
+      Focal rows grow to at least 56px. The label, group and kind badges, formatted metric values, text cells, and an
+      Open button appear. Keyboard users move with Arrow Up / Arrow Down and activate with Enter. Compact mode keeps a
+      single focal row unless <code>multiFocus</code> is enabled and the user Ctrl/Cmd-clicks additional rows.
+    </p>
+  </section>
+
+  <section class="api-section" id="bars">
+    <h2>Micro-bar scaling</h2>
+    <p>
+      For a metric column the viewer computes a scale maximum: the column’s optional <code>max</code> if it is a
+      positive number, otherwise the largest finite value in the current dataset, otherwise 1. Each bar width is
+      <code>clamp(value / max, 0, 1) * 100%</code>. Optional column <code>accent</code> colors tint the fill through
+      <code>--tl-bar-accent</code>. Widths are assigned with CSSOM (<code>element.style.width</code>), never with
+      HTML strings.
+    </p>
+  </section>
+
+  <section class="api-section" id="anomalies">
+    <h2>Anomaly detection and sub-strip rendering</h2>
+    <p>
+      Rows may carry <code>anomalies</code> with a <code>code</code>, optional <code>detail</code>,
+      <code>observed</code>, <code>threshold</code>, <code>severity</code> (<code>info</code>, <code>warning</code>,
+      <code>critical</code>), and <code>columnId</code>. Compact and focal cells show severity dots on the matching
+      column. When a focal row has anomalies, the viewer also renders a full-width sub-strip under the cells so the
+      detail text is readable without crowding the metric bars.
+    </p>
+    <p>
+      The toolbar’s <strong>Anomalies only</strong> filter keeps rows that have at least one anomaly. Gallery datasets
+      ship precomputed markers: F1 win-rate, podium, and DNF patterns; Jmix size, coupling, churn, and author counts.
+    </p>
+  </section>
+
+  <section class="api-section" id="architecture">
+    <h2>Zero-dependency, strict-CSP DOM architecture</h2>
+    <p>
+      The library has no runtime dependencies. The viewer constructs every node with
+      <code>document.createElement</code> and writes labels with <code>textContent</code>. It does not use
+      <code>innerHTML</code>, <code>eval</code>, or inline event-handler attributes. Dynamic geometry — bar widths and
+      CSS custom properties — goes through the CSSOM. That combination is compatible with a strict VS Code webview
+      Content Security Policy that forbids unsafe inline script and unsafe inline style attributes in markup, while
+      still allowing stylesheet rules and script-driven style updates.
+    </p>
+    <p>
+      Themes are <code>light</code>, <code>dark</code>, and <code>minimal</code>, applied as
+      <code>data-tl-theme</code> on the root. Host pages override look-and-feel with <code>--tl-*</code> tokens on
+      <code>.tl-root</code> or a parent. See the
+      <a href="/docs/api">API reference</a> for the token list and a webview CSP sketch.
+    </p>
+  </section>
+</BaseLayout>

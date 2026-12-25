@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { GALLERY_DATASETS } from '../lib/datasets'
+---
+
+<BaseLayout
+  title="Playground"
+  description="Digitilius TableLens playground — dataset presets, JSON upload, validation, theme and mode switches, and an event log."
+  path="/playground"
+>
+  <div class="playground" data-playground-shell>
+    <header class="playground__header">
+      <h1>Playground</h1>
+      <p class="lede">
+        Load a real preset or paste a <code>TableLensDataset</code>. Validation runs in the browser with
+        <code>validateTableLensData</code>. Nothing is uploaded to a server.
+      </p>
+    </header>
+
+    <div class="playground__layout">
+      <aside class="playground__panel" aria-label="Dataset and view controls">
+        <section class="playground__section">
+          <h2>Preset</h2>
+          <label class="sr-only" for="playground-preset">Dataset preset</label>
+          <select id="playground-preset" data-preset-select>
+            {GALLERY_DATASETS.map((d) => (
+              <option value={d.slug}>{d.shortTitle}</option>
+            ))}
+          </select>
+        </section>
+
+        <section class="playground__section">
+          <h2>Upload dataset JSON</h2>
+          <input type="file" accept=".json,application/json" data-file-input />
+          <p class="playground__hint">Client-side only — the file is read locally.</p>
+        </section>
+
+        <section class="playground__section">
+          <h2>Inline dataset JSON</h2>
+          <label class="sr-only" for="playground-dataset-json">Dataset JSON</label>
+          <textarea
+            id="playground-dataset-json"
+            rows="10"
+            spellcheck="false"
+            data-dataset-textarea
+            placeholder='{ "columns": [...], "rows": [...] }'
+          ></textarea>
+          <button type="button" class="btn" data-apply-dataset>Apply dataset</button>
+          <p class="playground__error" data-dataset-error hidden role="alert"></p>
+        </section>
+
+        <section class="playground__section">
+          <h2>Theme and mode</h2>
+          <div class="playground__grid">
+            <label>
+              Theme
+              <select data-theme-select>
+                <option value="light">light</option>
+                <option value="dark">dark</option>
+                <option value="minimal">minimal</option>
+              </select>
+            </label>
+            <label>
+              Mode
+              <select data-mode-select>
+                <option value="compact">compact</option>
+                <option value="expanded">expanded</option>
+              </select>
+            </label>
+          </div>
+        </section>
+      </aside>
+
+      <div>
+        <div class="tablelens-panel">
+          <div class="playground__stage" data-stage></div>
+        </div>
+        <p class="playground__status" data-status role="status">Preparing playground…</p>
+      </div>
+
+      <aside class="playground__panel" aria-label="Event log and diagnostics">
+        <section class="playground__section">
+          <h2>Event log</h2>
+          <div class="event-log" data-event-log></div>
+        </section>
+        <section class="playground__section">
+          <h2>Diagnostics</h2>
+          <pre class="playground__mono" data-diagnostics>—</pre>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountPlayground } from '../scripts/playground'
+
+  const shells = document.querySelectorAll('[data-playground-shell]')
+  const handles: Array<{ destroy: () => void }> = []
+
+  for (const shell of shells) {
+    if (shell instanceof HTMLElement) {
+      void mountPlayground(shell).then((h) => handles.push(h))
+    }
+  }
+
+  const cleanup = () => handles.forEach((h) => h.destroy())
+  document.addEventListener('astro:before-swap', cleanup)
+  window.addEventListener('pagehide', cleanup)
+</script>

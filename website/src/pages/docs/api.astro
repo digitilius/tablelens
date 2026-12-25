@@ -1,0 +1,171 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+import CodeBlock from '../../components/CodeBlock.astro'
+
+const toc = [
+  { id: 'exports', label: 'Package exports' },
+  { id: 'viewer', label: 'TableLensViewer' },
+  { id: 'validate', label: 'validateTableLensData' },
+  { id: 'error', label: 'TableLensError' },
+  { id: 'defaults', label: 'DEFAULT_TABLE_LENS_OPTIONS' },
+  { id: 'model', label: 'Data model' },
+  { id: 'events', label: 'Events' },
+  { id: 'theming', label: 'Theming' },
+  { id: 'csp', label: 'CSP' },
+]
+
+const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
+--tl-header-bg, --tl-row-bg, --tl-focal-bg, --tl-row-hover,
+--tl-row-selected, --tl-selected-fg, --tl-bar-track, --tl-bar-fill,
+--tl-bar-accent, --tl-accent, --tl-button-bg, --tl-button-fg,
+--tl-badge-bg, --tl-badge-fg, --tl-input-bg, --tl-compact-height,
+--tl-focal-min-height, --tl-font-family, --tl-font-size, --tl-col-count`
+---
+
+<DocsLayout
+  title="API Reference"
+  description="Digitilius TableLens v0.1.0 public API: TableLensViewer, validateTableLensData, TableLensError, data model, events, and --tl-* tokens."
+  path="/docs/api"
+  toc={toc}
+>
+  <h1>API Reference</h1>
+  <p class="lede">
+    Public surface of <code>@digitilius/tablelens</code> v0.1.0, matching <code>src/index.ts</code> and
+    <code>dist/tablelens.d.ts</code>.
+  </p>
+
+  <section class="api-section" id="exports">
+    <h2>Package exports</h2>
+    <p>Values:</p>
+    <p>
+      <code>TableLensViewer</code>, <code>validateTableLensData</code>, <code>TableLensError</code>,
+      <code>DEFAULT_TABLE_LENS_OPTIONS</code>
+    </p>
+    <p>Types:</p>
+    <p>
+      <code>TableLensErrorCode</code>, <code>TableLensDataset</code>, <code>TableLensColumn</code>,
+      <code>TableLensRow</code>, <code>TableLensAnomaly</code>, <code>TableLensOptions</code>,
+      <code>TableLensSortState</code>, <code>TableLensFilterState</code>, <code>TableLensMode</code>,
+      <code>TableLensThemeName</code>, <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
+      <code>TableLensEventMap</code>, and the per-event payload types.
+    </p>
+    <p>Stylesheet: <code>@digitilius/tablelens/style.css</code>.</p>
+  </section>
+
+  <section class="api-section" id="viewer">
+    <h2><span class="api-symbol">TableLensViewer</span></h2>
+    <p class="api-kind">Class</p>
+    <p>
+      Construct with <code>TableLensViewerOptions</code>: required <code>container</code> and <code>data</code>,
+      plus optional theme, mode, toolbar, multi-focus, selection, sort, and filter.
+    </p>
+    <ul class="api-member-list">
+      <li><code>on(event, handler)</code> / <code>off(event, handler)</code> — subscribe to viewer events.</li>
+      <li><code>setData(data)</code>, <code>setSort(sort)</code>, <code>setFilter(filter)</code></li>
+      <li><code>setMode(mode)</code>, <code>setTheme(theme)</code></li>
+      <li><code>focusRow(rowId, opts?)</code>, <code>clearFocalRows()</code></li>
+      <li>
+        <code>getSelection()</code>, <code>getFocalRowIds()</code>, <code>getSort()</code>,
+        <code>getFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>, <code>getDiagnostics()</code>
+      </li>
+      <li><code>destroy()</code> — unmount and release listeners. Further calls throw <code>DESTROYED</code>.</li>
+      <li><code>attachDemoEventLog(element)</code> — optional helper that appends event lines; used by demos.</li>
+    </ul>
+  </section>
+
+  <section class="api-section" id="validate">
+    <h2><span class="api-symbol">validateTableLensData</span></h2>
+    <p class="api-kind">Function</p>
+    <p>
+      <code>validateTableLensData(data: TableLensDataset): TableLensDataset</code> returns the same object after
+      checks, or throws <code>TableLensError</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="error">
+    <h2><span class="api-symbol">TableLensError</span></h2>
+    <p class="api-kind">Class</p>
+    <p>
+      Extends <code>Error</code> with <code>code: TableLensErrorCode</code>. Codes:
+      <code>INVALID_CONTAINER</code>, <code>INVALID_DATA</code>, <code>DUPLICATE_ROW_ID</code>,
+      <code>DUPLICATE_COLUMN_ID</code>, <code>UNKNOWN_COLUMN</code>, <code>DESTROYED</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="defaults">
+    <h2><span class="api-symbol">DEFAULT_TABLE_LENS_OPTIONS</span></h2>
+    <p class="api-kind">Constant</p>
+    <p>
+      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, multiFocus: false }`}</code>
+    </p>
+  </section>
+
+  <section class="api-section" id="model">
+    <h2>Data model</h2>
+    <ul class="api-member-list">
+      <li>
+        <code>TableLensMetricColumn</code> — <code>type: 'metric'</code>, optional <code>max</code>,
+        <code>unit</code>, <code>format</code>, <code>accent</code>, <code>sortable</code>.
+      </li>
+      <li>
+        <code>TableLensTextColumn</code> / <code>TableLensCategoryColumn</code> — optional <code>width</code> and
+        <code>sortable</code>.
+      </li>
+      <li>
+        <code>TableLensRow</code> — <code>id</code>, <code>label</code>, <code>metrics</code>, optional
+        <code>group</code>, <code>kind</code>, <code>values</code>, <code>anomalies</code>, <code>metadata</code>.
+      </li>
+      <li>
+        <code>TableLensAnomaly</code> — <code>code</code>, optional <code>detail</code>, <code>observed</code>,
+        <code>threshold</code>, <code>severity</code>, <code>columnId</code>.
+      </li>
+      <li>
+        <code>TableLensSortState</code> — <code>columnId</code> and <code>direction: 'asc' | 'desc'</code>.
+      </li>
+      <li>
+        <code>TableLensFilterState</code> — optional <code>query</code>, <code>groups</code>, <code>kinds</code>,
+        <code>anomaliesOnly</code>.
+      </li>
+      <li>
+        <code>TableLensDiagnostics</code> — instance id, theme, mode, sort, filter, selection, focal ids, visible
+        and total counts.
+      </li>
+    </ul>
+  </section>
+
+  <section class="api-section" id="events">
+    <h2>Events</h2>
+    <ul class="api-member-list">
+      <li><code>selectionChange</code> — <code>{`{ rowId, row }`}</code></li>
+      <li><code>rowActivate</code> — <code>{`{ rowId, row, trigger: 'double-click' | 'enter' | 'button' }`}</code></li>
+      <li><code>focusChange</code> — <code>{`{ focalRowIds }`}</code></li>
+      <li><code>sortChange</code> — <code>{`{ sort }`}</code></li>
+      <li><code>filterChange</code> — <code>{`{ filter, visibleCount, totalCount }`}</code></li>
+      <li><code>modeChange</code> — <code>{`{ mode }`}</code></li>
+      <li><code>destroyed</code> — <code>undefined</code></li>
+    </ul>
+  </section>
+
+  <section class="api-section" id="theming">
+    <h2>Theming with <code>--tl-*</code></h2>
+    <p>
+      Themes set tokens on <code>.tl-viewer-host</code> and <code>.tl-root</code>. Override any token from the host
+      page:
+    </p>
+    <CodeBlock code={TOKEN_LIST} lang="css" />
+    <p>
+      Built-in theme names: <code>light</code>, <code>dark</code>, <code>minimal</code>
+      (<code>TableLensThemeName</code>).
+    </p>
+  </section>
+
+  <section class="api-section" id="csp">
+    <h2>Strict CSP</h2>
+    <p>
+      Serve the JS and CSS as external resources. A typical policy is
+      <code>default-src 'none'; style-src 'self'; script-src 'self'</code> plus whatever your host needs for images.
+      Do not add <code>'unsafe-inline'</code> for TableLens itself. See
+      <a href="/docs/examples#csp">Examples</a> for a VS Code webview sketch.
+    </p>
+  </section>
+</DocsLayout>

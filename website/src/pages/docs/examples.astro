@@ -1,0 +1,54 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+import CodeBlock from '../../components/CodeBlock.astro'
+import { FILTER_SNIPPET, LOAD_JSON_SNIPPET, THEME_SNIPPET, VSCODE_CSP_SNIPPET } from '../../lib/doc-snippets'
+
+const toc = [
+  { id: 'themes', label: 'Themes and mode' },
+  { id: 'filter', label: 'Sort, filter, focus' },
+  { id: 'json', label: 'Load gallery JSON' },
+  { id: 'csp', label: 'VS Code webview CSP' },
+]
+---
+
+<DocsLayout
+  title="Examples"
+  description="TableLens integration examples for themes, filtering, gallery JSON, and a strict VS Code webview CSP."
+  path="/docs/examples"
+  toc={toc}
+>
+  <h1>Examples</h1>
+  <p class="lede">
+    Use the <a href="/playground">playground</a> and <a href="/gallery">gallery</a> for live datasets. Snippets
+    below match the v0.1.0 public API.
+  </p>
+
+  <section class="api-section" id="themes">
+    <h2>Themes and mode</h2>
+    <CodeBlock code={THEME_SNIPPET} />
+  </section>
+
+  <section class="api-section" id="filter">
+    <h2>Sort, filter, and focus</h2>
+    <CodeBlock code={FILTER_SNIPPET} />
+  </section>
+
+  <section class="api-section" id="json">
+    <h2>Load a gallery snapshot</h2>
+    <p>
+      Gallery JSON files include extra metadata (<code>title</code>, <code>attribution</code>, <code>source</code>).
+      Pass only <code>columns</code> and <code>rows</code> into <code>validateTableLensData</code>.
+    </p>
+    <CodeBlock code={LOAD_JSON_SNIPPET} />
+  </section>
+
+  <section class="api-section" id="csp">
+    <h2>Strict VS Code webview CSP</h2>
+    <p>
+      Bundle the viewer script and stylesheet as webview resources. Keep <code>script-src</code> limited to the
+      webview origin. TableLens does not need <code>'unsafe-inline'</code> or <code>'unsafe-eval'</code>: it never
+      writes HTML strings or evaluates code. Dynamic bar widths use CSSOM after the nodes exist.
+    </p>
+    <CodeBlock code={VSCODE_CSP_SNIPPET} lang="html" />
+  </section>
+</DocsLayout>

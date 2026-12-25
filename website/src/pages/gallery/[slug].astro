@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import TableLensEmbed from '../../components/TableLensEmbed.astro'
+import { galleryStaticPaths, getGalleryDataset } from '../../lib/datasets'
+
+export function getStaticPaths() {
+  return galleryStaticPaths()
+}
+
+const { slug } = Astro.params
+const demo = getGalleryDataset(slug ?? '')
+if (!demo) {
+  throw new Error(`Unknown gallery dataset: ${slug}`)
+}
+---
+
+<BaseLayout title={`${demo.title} — Gallery`} description={demo.description} path={`/gallery/${demo.slug}`}>
+  <p class="lede" style="margin-top: 0">
+    <a href="/gallery">← Gallery</a>
+  </p>
+  <h1>{demo.title}</h1>
+  <p class="lede">{demo.description}</p>
+  <p>
+    {demo.attribution}
+    {' '}
+    <a href={demo.sourceUrl}>{demo.sourceName}</a>
+    {' · '}
+    <a href={demo.licenseUrl}>{demo.license}</a>
+  </p>
+
+  <TableLensEmbed datasetUrl={demo.dataPath} title={demo.title} tall />
+
+  <div class="gallery-notes">
+    <section class="card">
+      <h2>Dataset notes</h2>
+      <ul>
+        {demo.notes.map((note) => (
+          <li>{note}</li>
+        ))}
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Column guide</h2>
+      <ul>
+        {demo.columns.map((col) => (
+          <li>
+            <strong>{col.label}</strong> — {col.note}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top: var(--space-4)">
+    <h2>Anomalies to try</h2>
+    <ul>
+      {demo.anomalies.map((item) => (
+        <li>
+          <strong>{item.code}</strong> — {item.tryThis}
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
