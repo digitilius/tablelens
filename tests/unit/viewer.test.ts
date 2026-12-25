@@ -101,5 +101,6 @@ describe('TableLensViewer', () => {
     const viewer = new TableLensViewer({ container, data: sampleData })
     viewer.destroy()
     expect(() => viewer.setMode('expanded')).toThrowError(TableLensError)
+    expect(() => viewer.setScaleMode('clipped')).toThrowError(TableLensError)
   })
 })

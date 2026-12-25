@@ -5,7 +5,7 @@ import { GALLERY_DATASETS } from '../lib/datasets'
 
 <BaseLayout
   title="Playground"
-  description="Digitilius TableLens playground — dataset presets, JSON upload, validation, theme and mode switches, and an event log."
+  description="Digitilius TableLens playground — dataset presets, JSON upload, validation, theme, mode, and scale switches, and an event log."
   path="/playground"
 >
   <div class="playground" data-playground-shell>
@@ -50,7 +50,7 @@ import { GALLERY_DATASETS } from '../lib/datasets'
         </section>
 
         <section class="playground__section">
-          <h2>Theme and mode</h2>
+          <h2>Theme, mode, and scale</h2>
           <div class="playground__grid">
             <label>
               Theme
@@ -65,6 +65,14 @@ import { GALLERY_DATASETS } from '../lib/datasets'
               <select data-mode-select>
                 <option value="compact">compact</option>
                 <option value="expanded">expanded</option>
+              </select>
+            </label>
+            <label>
+              Scale
+              <select data-scale-select>
+                <option value="linear">linear</option>
+                <option value="clipped">clipped (P95)</option>
+                <option value="log">log</option>
               </select>
             </label>
           </div>

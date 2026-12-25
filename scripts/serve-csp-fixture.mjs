@@ -43,12 +43,26 @@ const data = validateTableLensData({
   ],
   rows: [
     { id: 'r1', label: 'Alpha', metrics: { latency: 12, errors: 0 } },
-    { id: 'r2', label: 'Beta', metrics: { latency: 88, errors: 3 }, anomalies: [{ code: 'ERR_SPIKE', severity: 'warning' }] },
+    { id: 'r2', label: 'Beta', metrics: { latency: 18, errors: 1 } },
+    { id: 'r3', label: 'Gamma', metrics: { latency: 22, errors: 1 } },
+    { id: 'r4', label: 'Delta', metrics: { latency: 27, errors: 2 } },
+    { id: 'r5', label: 'Epsilon', metrics: { latency: 31, errors: 2 } },
+    { id: 'r6', label: 'Zeta', metrics: { latency: 36, errors: 2 } },
+    { id: 'r7', label: 'Eta', metrics: { latency: 41, errors: 3 } },
+    { id: 'r8', label: 'Theta', metrics: { latency: 47, errors: 3 } },
+    { id: 'r9', label: 'Iota', metrics: { latency: 52, errors: 3 } },
+    { id: 'r10', label: 'Kappa', metrics: { latency: 58, errors: 4 } },
+    { id: 'r11', label: 'Lambda', metrics: { latency: 63, errors: 4 } },
+    { id: 'r12', label: 'Mu', metrics: { latency: 69, errors: 4 } },
+    { id: 'r13', label: 'Nu', metrics: { latency: 74, errors: 5 } },
+    { id: 'r14', label: 'Xi', metrics: { latency: 80, errors: 5 } },
+    { id: 'r15', label: 'Omicron', metrics: { latency: 88, errors: 3 }, anomalies: [{ code: 'ERR_SPIKE', severity: 'warning' }] },
+    { id: 'r16', label: 'Outlier', metrics: { latency: 2400, errors: 90 } },
   ],
 })
 
-const v = new TableLensViewer({ container: document.getElementById('root'), data, showToolbar: false })
-v.focusRow('r2')
+const v = new TableLensViewer({ container: document.getElementById('root'), data })
+v.focusRow('r15')
 document.body.dataset.ready = '1'
 `
 

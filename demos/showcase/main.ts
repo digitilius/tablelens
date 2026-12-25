@@ -81,6 +81,7 @@ for (const event of [
   'sortChange',
   'filterChange',
   'modeChange',
+  'scaleChange',
 ] as const) {
   viewer.on(event, (payload) => {
     console.log(event, payload)

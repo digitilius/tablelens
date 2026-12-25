@@ -55,10 +55,26 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
     <h2>Micro-bar scaling</h2>
     <p>
       For a metric column the viewer computes a scale maximum: the column’s optional <code>max</code> if it is a
-      positive number, otherwise the largest finite value in the current dataset, otherwise 1. Each bar width is
-      <code>clamp(value / max, 0, 1) * 100%</code>. Optional column <code>accent</code> colors tint the fill through
-      <code>--tl-bar-accent</code>. Widths are assigned with CSSOM (<code>element.style.width</code>), never with
-      HTML strings.
+      positive number, otherwise the largest finite value in scope, otherwise 1. Default <code>scaleScope</code> is
+      <code>visible</code>, so the maximum and any percentile cap come from the currently filtered rows rather than
+      hidden outliers. <code>scaleScope: 'all'</code> keeps the full dataset.
+    </p>
+    <p>
+      Default <code>scaleMode</code> is <code>linear</code>: each bar width is
+      <code>clamp(value / max, 0, 1) * 100%</code>. <code>clipped</code> mode winsorizes at
+      <code>clipPercentile</code> (default P95). Values at or below the cap scale linearly to 100% of the cap;
+      values above the cap clamp to 100% and render a CSP-safe overflow notch with class
+      <code>tl-bar-clipped</code>. If the cap does not actually clip any value, the column behaves like linear.
+      <code>log</code> mode uses <code>Math.log1p(Math.max(0, v)) / Math.log1p(Math.max(0, max))</code>, with signed
+      <code>log1p</code> when a column contains negative values.
+    </p>
+    <p>
+      This matters for heavy-tailed repository metrics. In <code>jmix-framework/jmix</code>, generated
+      <code>JPA2Parser</code> has 23,128 LOC while most classes sit near a few hundred lines. Linear bars for the
+      rest of the codebase collapse toward the left edge; P95 clipping or log scaling opens that distribution
+      immediately. Optional column <code>accent</code> colors tint the fill through <code>--tl-bar-accent</code>.
+      Widths are assigned with CSSOM (<code>element.style.width</code>), never with HTML strings. A metric column
+      may set <code>scale</code> to override the viewer mode.
     </p>
   </section>
 

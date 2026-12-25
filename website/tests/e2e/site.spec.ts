@@ -76,6 +76,9 @@ test.describe('Digitilius TableLens website', () => {
     await expect(page.locator('.tl-root')).toHaveAttribute('data-tl-theme', 'minimal')
     await page.locator('[data-mode-select]').selectOption('expanded')
     await expect(page.locator('[data-event-log]')).toContainText('modeChange')
+    await page.locator('[data-scale-select]').selectOption('clipped')
+    await expect(page.locator('[data-event-log]')).toContainText('scaleChange')
+    await expect(page.locator('.tl-root')).toHaveAttribute('data-tl-scale-mode', 'clipped')
 
     expect(pageErrors).toEqual([])
     expect(errors).toEqual([])

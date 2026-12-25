@@ -3,7 +3,11 @@ import './tablelens.css'
 export { TableLensViewer } from './viewer.js'
 export { validateTableLensData } from './validate.js'
 export { TableLensError } from './errors.js'
-export { DEFAULT_TABLE_LENS_OPTIONS } from './types.js'
+export {
+  DEFAULT_TABLE_LENS_OPTIONS,
+  TABLE_LENS_CLIP_PERCENTILE_MIN,
+  TABLE_LENS_CLIP_PERCENTILE_MAX,
+} from './types.js'
 export type { TableLensErrorCode } from './errors.js'
 export type {
   TableLensDataset,
@@ -15,6 +19,8 @@ export type {
   TableLensFilterState,
   TableLensMode,
   TableLensThemeName,
+  TableLensScaleMode,
+  TableLensScaleScope,
   TableLensDiagnostics,
   TableLensViewerOptions,
   TableLensEventMap,
@@ -24,6 +30,7 @@ export type {
   TableLensSortChangePayload,
   TableLensFilterChangePayload,
   TableLensModeChangePayload,
+  TableLensScaleChangePayload,
   TableLensMetricColumn,
   TableLensTextColumn,
   TableLensCategoryColumn,

@@ -28,4 +28,28 @@ test.describe('strict CSP fixture', () => {
     expect(pageErrors).toEqual([])
     await expect(page.locator('.tl-row--focal')).toHaveCount(1)
   })
+
+  test('scale switching stays CSP-safe and marks clipped bars', async ({ page }) => {
+    const cspViolations: string[] = []
+    page.on('console', () => {})
+    await page.addInitScript(() => {
+      document.addEventListener('securitypolicyviolation', (e) => {
+        ;(window as unknown as { __csp: string[] }).__csp =
+          (window as unknown as { __csp?: string[] }).__csp ?? []
+        ;(window as unknown as { __csp: string[] }).__csp.push(e.violatedDirective)
+      })
+    })
+
+    await page.goto('http://127.0.0.1:4188/')
+    await expect(page.locator('body')).toHaveAttribute('data-ready', '1')
+    await page.locator('.tl-scale-select').selectOption('clipped')
+    await expect(page.locator('[data-row-id="r16"] .tl-bar-clipped').first()).toBeVisible()
+    await expect(page.locator('[data-row-id="r16"] [data-tl-clipped="true"]').first()).toBeVisible()
+    await page.locator('.tl-scale-select').selectOption('log')
+    await expect(page.locator('.tl-header-cell[data-column-id="latency"] .tl-scale-cue')).toHaveText('log')
+
+    const violated = await page.evaluate(() => (window as unknown as { __csp?: string[] }).__csp ?? [])
+    cspViolations.push(...violated)
+    expect(cspViolations).toEqual([])
+  })
 })

@@ -5,6 +5,7 @@ const toc = [
   { id: 'dataset', label: 'Dataset model' },
   { id: 'focus', label: 'Focus + context' },
   { id: 'sort-filter', label: 'Sort and filter' },
+  { id: 'scaling', label: 'Bar scaling' },
   { id: 'anomalies', label: 'Anomalies' },
   { id: 'themes', label: 'Themes' },
 ]
@@ -12,14 +13,14 @@ const toc = [
 
 <DocsLayout
   title="Concepts"
-  description="How Digitilius TableLens models datasets, expands focal rows, sorts and filters, and applies themes."
+  description="How Digitilius TableLens models datasets, expands focal rows, sorts and filters, scales metric bars, and applies themes."
   path="/docs/concepts"
   toc={toc}
 >
   <h1>Concepts</h1>
   <p class="lede">
-    These notes follow <code>src/types.ts</code>, <code>src/viewer.ts</code>, <code>src/sort.ts</code>, and
-    <code>src/filter.ts</code>.
+    These notes follow <code>src/types.ts</code>, <code>src/viewer.ts</code>, <code>src/sort.ts</code>,
+    <code>src/filter.ts</code>, and <code>src/scale.ts</code>.
   </p>
 
   <section class="api-section" id="dataset">
@@ -61,7 +62,30 @@ const toc = [
     <p>
       Filter state may include <code>query</code> (label, group, kind, and stringified values),
       <code>groups</code>, <code>kinds</code>, and <code>anomaliesOnly</code>. The default toolbar exposes search,
-      group and kind selects, the anomalies checkbox, and a compact/expanded toggle.
+      group and kind selects, the anomalies checkbox, a Scale control, and a compact/expanded toggle.
+    </p>
+  </section>
+
+  <section class="api-section" id="scaling">
+    <h2>Bar scaling</h2>
+    <p>
+      Metric bars default to <code>linear</code> scaling against the column maximum. That works when values share a
+      similar order of magnitude. Heavy-tailed columns do not: in the Jmix snapshot, generated
+      <code>JPA2Parser</code> has 23,128 LOC while the median class is about 500, so a linear bar for a typical
+      class collapses to a sliver.
+    </p>
+    <p>
+      <code>clipped</code> mode computes a percentile cap (default P95) and scales values up to that cap across the
+      full bar width. Values above the cap stay full-width and show a notched overflow mark plus a tooltip such as
+      <code>23,128 (exceeds P95 cap of 1,424)</code>. <code>log</code> mode uses <code>log1p</code> so large and
+      small magnitudes remain comparable. Column headers show a <code>P95</code> or <code>log</code> cue when the
+      active scale is capped or logarithmic.
+    </p>
+    <p>
+      <code>scaleScope</code> defaults to <code>visible</code>, so filtering by module, search, or anomalies
+      recalculates maxima and percentile caps from the rows still on screen. Set <code>scaleScope: 'all'</code> to
+      keep the unfiltered distribution. A metric column may set <code>scale</code> to override the viewer
+      <code>scaleMode</code>.
     </p>
   </section>
 

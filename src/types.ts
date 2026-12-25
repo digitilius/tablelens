@@ -1,5 +1,7 @@
 export type TableLensMode = 'compact' | 'expanded'
 export type TableLensThemeName = 'light' | 'dark' | 'minimal'
+export type TableLensScaleMode = 'linear' | 'clipped' | 'log'
+export type TableLensScaleScope = 'visible' | 'all'
 
 export interface TableLensAnomaly {
   code: string
@@ -33,6 +35,8 @@ export type TableLensMetricColumn = TableLensColumnBase & {
   unit?: string
   format?: (value: number) => string
   accent?: string
+  /** Overrides viewer `scaleMode` for this metric column. */
+  scale?: TableLensScaleMode
 }
 
 export type TableLensTextColumn = TableLensColumnBase & {
@@ -71,6 +75,15 @@ export interface TableLensOptions {
   multiFocus?: boolean
   /** Show compact-row labels and text/category values. Default true. Set false for 8px bar-only strips. */
   compactLabels?: boolean
+  /** Numeric bar scale. Default `'linear'` preserves historical widths. */
+  scaleMode?: TableLensScaleMode
+  /** Percentile cap used by `clipped` mode. Default `95`. Clamped to `50..99.9`. */
+  clipPercentile?: number
+  /**
+   * Rows used to compute scale maxima and percentile caps.
+   * Default `'visible'` recalculates bars from the currently filtered rows.
+   */
+  scaleScope?: TableLensScaleScope
 }
 
 export interface TableLensDiagnostics {
@@ -83,6 +96,9 @@ export interface TableLensDiagnostics {
   focalRowIds: string[]
   visibleCount: number
   totalCount: number
+  scaleMode: TableLensScaleMode
+  clipPercentile: number
+  scaleScope: TableLensScaleScope
 }
 
 export interface TableLensViewerOptions extends TableLensOptions {
@@ -123,6 +139,10 @@ export interface TableLensModeChangePayload {
   mode: TableLensMode
 }
 
+export interface TableLensScaleChangePayload {
+  scaleMode: TableLensScaleMode
+}
+
 export interface TableLensEventMap {
   selectionChange: TableLensSelectionChangePayload
   rowActivate: TableLensRowActivatePayload
@@ -130,17 +150,27 @@ export interface TableLensEventMap {
   sortChange: TableLensSortChangePayload
   filterChange: TableLensFilterChangePayload
   modeChange: TableLensModeChangePayload
+  scaleChange: TableLensScaleChangePayload
   destroyed: undefined
 }
 
 export type TableLensEventName = keyof TableLensEventMap
 
 export const DEFAULT_TABLE_LENS_OPTIONS: Required<
-  Pick<TableLensOptions, 'theme' | 'mode' | 'showToolbar' | 'multiFocus' | 'compactLabels'>
+  Pick<
+    TableLensOptions,
+    'theme' | 'mode' | 'showToolbar' | 'multiFocus' | 'compactLabels' | 'scaleMode' | 'clipPercentile' | 'scaleScope'
+  >
 > = {
   theme: 'light',
   mode: 'compact',
   showToolbar: true,
   multiFocus: false,
   compactLabels: true,
+  scaleMode: 'linear',
+  clipPercentile: 95,
+  scaleScope: 'visible',
 }
+
+export const TABLE_LENS_CLIP_PERCENTILE_MIN = 50
+export const TABLE_LENS_CLIP_PERCENTILE_MAX = 99.9

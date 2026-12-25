@@ -10,6 +10,7 @@ const toc = [
   { id: 'defaults', label: 'DEFAULT_TABLE_LENS_OPTIONS' },
   { id: 'model', label: 'Data model' },
   { id: 'events', label: 'Events' },
+  { id: 'scaling', label: 'Scaling' },
   { id: 'theming', label: 'Theming' },
   { id: 'csp', label: 'CSP' },
 ]
@@ -46,7 +47,8 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <code>TableLensErrorCode</code>, <code>TableLensDataset</code>, <code>TableLensColumn</code>,
       <code>TableLensRow</code>, <code>TableLensAnomaly</code>, <code>TableLensOptions</code>,
       <code>TableLensSortState</code>, <code>TableLensFilterState</code>, <code>TableLensMode</code>,
-      <code>TableLensThemeName</code>, <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
+      <code>TableLensThemeName</code>, <code>TableLensScaleMode</code>, <code>TableLensScaleScope</code>,
+      <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
       <code>TableLensEventMap</code>, and the per-event payload types.
     </p>
     <p>Stylesheet: <code>@digitilius/tablelens/style.css</code>.</p>
@@ -57,16 +59,18 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p class="api-kind">Class</p>
     <p>
       Construct with <code>TableLensViewerOptions</code>: required <code>container</code> and <code>data</code>,
-      plus optional theme, mode, toolbar, multi-focus, compact labels, selection, sort, and filter.
+      plus optional theme, mode, toolbar, multi-focus, compact labels, scale mode, clip percentile, scale scope,
+      selection, sort, and filter.
     </p>
     <ul class="api-member-list">
       <li><code>on(event, handler)</code> / <code>off(event, handler)</code> — subscribe to viewer events.</li>
       <li><code>setData(data)</code>, <code>setSort(sort)</code>, <code>setFilter(filter)</code></li>
-      <li><code>setMode(mode)</code>, <code>setTheme(theme)</code></li>
+      <li><code>setMode(mode)</code>, <code>setTheme(theme)</code>, <code>setScaleMode(mode)</code></li>
       <li><code>focusRow(rowId, opts?)</code>, <code>clearFocalRows()</code></li>
       <li>
         <code>getSelection()</code>, <code>getFocalRowIds()</code>, <code>getSort()</code>,
-        <code>getFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>, <code>getDiagnostics()</code>
+        <code>getFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>, <code>getScaleMode()</code>,
+        <code>getClipPercentile()</code>, <code>getScaleScope()</code>, <code>getDiagnostics()</code>
       </li>
       <li><code>destroy()</code> — unmount and release listeners. Further calls throw <code>DESTROYED</code>.</li>
       <li><code>attachDemoEventLog(element)</code> — optional helper that appends event lines; used by demos.</li>
@@ -96,7 +100,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <h2><span class="api-symbol">DEFAULT_TABLE_LENS_OPTIONS</span></h2>
     <p class="api-kind">Constant</p>
     <p>
-      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, multiFocus: false, compactLabels: true }`}</code>
+      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, multiFocus: false, compactLabels: true, scaleMode: 'linear', clipPercentile: 95, scaleScope: 'visible' }`}</code>
     </p>
   </section>
 
@@ -105,7 +109,9 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <ul class="api-member-list">
       <li>
         <code>TableLensMetricColumn</code> — <code>type: 'metric'</code>, optional <code>max</code>,
-        <code>unit</code>, <code>format</code>, <code>accent</code>, <code>sortable</code>.
+        <code>unit</code>, <code>format</code>, <code>accent</code>, <code>sortable</code>, and
+        <code>scale</code> (<code>linear</code> | <code>clipped</code> | <code>log</code>) to override the viewer
+        <code>scaleMode</code> for that column.
       </li>
       <li>
         <code>TableLensTextColumn</code> / <code>TableLensCategoryColumn</code> — optional <code>width</code> and
@@ -127,8 +133,8 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
         <code>anomaliesOnly</code>.
       </li>
       <li>
-        <code>TableLensDiagnostics</code> — instance id, theme, mode, sort, filter, selection, focal ids, visible
-        and total counts.
+        <code>TableLensDiagnostics</code> — instance id, theme, mode, scale mode, clip percentile, scale scope,
+        sort, filter, selection, focal ids, visible and total counts.
       </li>
     </ul>
   </section>
@@ -142,8 +148,40 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li><code>sortChange</code> — <code>{`{ sort }`}</code></li>
       <li><code>filterChange</code> — <code>{`{ filter, visibleCount, totalCount }`}</code></li>
       <li><code>modeChange</code> — <code>{`{ mode }`}</code></li>
+      <li><code>scaleChange</code> — <code>{`{ scaleMode }`}</code></li>
       <li><code>destroyed</code> — <code>undefined</code></li>
     </ul>
+  </section>
+
+  <section class="api-section" id="scaling">
+    <h2>Numeric bar scaling</h2>
+    <p>
+      <code>scaleMode</code> is <code>linear</code> (default), <code>clipped</code>, or <code>log</code>.
+      <code>clipPercentile</code> defaults to <code>95</code> and is clamped to <code>50..99.9</code>.
+      <code>scaleScope</code> is <code>visible</code> (default) or <code>all</code>. A metric column may set
+      <code>scale</code> to override the viewer mode.
+    </p>
+    <ul class="api-member-list">
+      <li>
+        <code>linear</code> — bar width is <code>clamp(value / max, 0, 1) * 100%</code>, using the scoped maximum.
+      </li>
+      <li>
+        <code>clipped</code> — compute the percentile cap across scoped values. Values at or below the cap scale
+        linearly to 100% of the cap. Values above the cap stay at 100% width and receive
+        <code>data-tl-clipped="true"</code> plus class <code>tl-bar-clipped</code>. If the cap is
+        <code>&lt;= 0</code> or no value exceeds it, scaling matches <code>linear</code> with no clip indicator.
+      </li>
+      <li>
+        <code>log</code> — <code>log1p(max(0, value)) / log1p(max(0, max))</code>. Signed columns use signed
+        <code>log1p</code> so negative values stay finite.
+      </li>
+    </ul>
+    <p>
+      Heavy-tailed columns such as Jmix <code>LOC</code>, where <code>JPA2Parser</code> is 23,128 lines and the
+      median class is about 500, squash linear bars into slivers. Switch to <code>clipped</code> (P95) or
+      <code>log</code> so the rest of the distribution uses the full column width. Call
+      <code>setScaleMode</code> or use the toolbar Scale control; both emit <code>scaleChange</code>.
+    </p>
   </section>
 
   <section class="api-section" id="theming">
