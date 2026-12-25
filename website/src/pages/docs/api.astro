@@ -59,13 +59,16 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p class="api-kind">Class</p>
     <p>
       Construct with <code>TableLensViewerOptions</code>: required <code>container</code> and <code>data</code>,
-      plus optional theme, mode, toolbar, multi-focus, compact labels, scale mode, clip percentile, scale scope,
-      selection, sort, and filter.
+      plus optional theme, mode, toolbar, multi-focus, compact labels, row action label, scale mode, clip percentile,
+      scale scope, selection, sort, and filter.
     </p>
     <ul class="api-member-list">
       <li><code>on(event, handler)</code> / <code>off(event, handler)</code> — subscribe to viewer events.</li>
       <li><code>setData(data)</code>, <code>setSort(sort)</code>, <code>setFilter(filter)</code></li>
-      <li><code>setMode(mode)</code>, <code>setTheme(theme)</code>, <code>setScaleMode(mode)</code></li>
+      <li>
+        <code>setMode(mode)</code>, <code>setTheme(theme)</code>, <code>setScaleMode(mode)</code>,
+        <code>setClipPercentile(percentile)</code>
+      </li>
       <li><code>focusRow(rowId, opts?)</code>, <code>clearFocalRows()</code></li>
       <li>
         <code>getSelection()</code>, <code>getFocalRowIds()</code>, <code>getSort()</code>,
@@ -136,6 +139,12 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
         <code>TableLensDiagnostics</code> — instance id, theme, mode, scale mode, clip percentile, scale scope,
         sort, filter, selection, focal ids, visible and total counts.
       </li>
+      <li>
+        <code>rowActionLabel</code> — optional string shown on the focal-row action button. Omit the option, pass
+        <code>false</code>, or pass an empty string to hide the button. Double-click and <code>Enter</code> still
+        emit <code>rowActivate</code>. Pass a label such as <code>'Open'</code> or <code>'GitHub ↗'</code> when a
+        host handles that event.
+      </li>
     </ul>
   </section>
 
@@ -148,7 +157,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li><code>sortChange</code> — <code>{`{ sort }`}</code></li>
       <li><code>filterChange</code> — <code>{`{ filter, visibleCount, totalCount }`}</code></li>
       <li><code>modeChange</code> — <code>{`{ mode }`}</code></li>
-      <li><code>scaleChange</code> — <code>{`{ scaleMode }`}</code></li>
+      <li><code>scaleChange</code> — <code>{`{ scaleMode, clipPercentile }`}</code></li>
       <li><code>destroyed</code> — <code>undefined</code></li>
     </ul>
   </section>
@@ -157,9 +166,11 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <h2>Numeric bar scaling</h2>
     <p>
       <code>scaleMode</code> is <code>linear</code> (default), <code>clipped</code>, or <code>log</code>.
-      <code>clipPercentile</code> defaults to <code>95</code> and is clamped to <code>50..99.9</code>.
-      <code>scaleScope</code> is <code>visible</code> (default) or <code>all</code>. A metric column may set
-      <code>scale</code> to override the viewer mode.
+      <code>clipPercentile</code> defaults to <code>95</code> and accepts values in <code>(50, 99.99]</code>
+      such as <code>95</code>, <code>98</code>, <code>99</code>, <code>99.5</code>, <code>99.9</code>, and
+      <code>99.99</code>. Out-of-range numbers are clamped. <code>scaleScope</code> is <code>visible</code>
+      (default) or <code>all</code>. A metric column may set <code>scale</code> to override the viewer mode.
+      Call <code>setClipPercentile(percentile)</code> or <code>getClipPercentile()</code> after mount.
     </p>
     <ul class="api-member-list">
       <li>
@@ -178,9 +189,13 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     </ul>
     <p>
       Heavy-tailed columns such as Jmix <code>LOC</code>, where <code>JPA2Parser</code> is 23,128 lines and the
-      median class is about 500, squash linear bars into slivers. Switch to <code>clipped</code> (P95) or
-      <code>log</code> so the rest of the distribution uses the full column width. Call
-      <code>setScaleMode</code> or use the toolbar Scale control; both emit <code>scaleChange</code>.
+      median class is about 500, squash linear bars into slivers. Switch to <code>clipped</code> (toolbar
+      <code>P99</code>, <code>P98</code>, or <code>P95</code>) or <code>log</code> so the rest of the distribution
+      uses the full column width. On a 250-row snapshot, <code>P99</code> typically marks only the two or three
+      most extreme values, while <code>P95</code> marks about thirteen. Call <code>setScaleMode</code>,
+      <code>setClipPercentile</code>, or use the toolbar Scale control; each emits <code>scaleChange</code> with
+      <code>{`{ scaleMode, clipPercentile }`}</code>. Header badges format as <code>P99</code>, <code>P95</code>,
+      <code>P99.5</code>, or <code>P99.99</code>.
     </p>
   </section>
 

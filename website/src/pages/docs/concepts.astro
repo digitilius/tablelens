@@ -44,12 +44,18 @@ const toc = [
     <p>
       Default mode is <code>compact</code>. Context rows render as 18px strips with an 11px label, muted
       text/category values, and micro-bars. Clicking a row selects it and, in compact mode, makes it the focal row.
-      Focal rows show a larger bold label, badges, formatted values, and anomaly text. Mode <code>expanded</code>
-      treats every visible row as focal. Set <code>compactLabels: false</code> to restore 8px bar-only strips.
+      Focal rows show a larger bold label, badges, formatted values, and anomaly text. In compact mode each focal
+      row also shows a <code>×</code> button labelled <code>Collapse row</code>. Clicking an already-expanded focal
+      row collapses it, and <code>Escape</code> collapses every focal row while the viewer has focus. Mode
+      <code>expanded</code> treats every visible row as focal. Set <code>compactLabels: false</code> to restore 8px
+      bar-only strips.
     </p>
     <p>
       With <code>multiFocus: true</code>, Ctrl/Cmd-click toggles extra focal rows. Arrow keys move selection;
-      Enter emits <code>rowActivate</code>. The Open button on a focal row also emits <code>rowActivate</code>.
+      Enter emits <code>rowActivate</code>. Double-click also emits <code>rowActivate</code>. A focal-row action
+      button appears only when <code>rowActionLabel</code> is a non-empty string such as <code>'Open'</code> or
+      <code>'GitHub ↗'</code>; omit the option or pass <code>false</code> on static pages that do not handle the
+      event.
     </p>
   </section>
 
@@ -75,11 +81,16 @@ const toc = [
       class collapses to a sliver.
     </p>
     <p>
-      <code>clipped</code> mode computes a percentile cap (default P95) and scales values up to that cap across the
-      full bar width. Values above the cap stay full-width and show a notched overflow mark plus a tooltip such as
-      <code>23,128 (exceeds P95 cap of 1,424)</code>. <code>log</code> mode uses <code>log1p</code> so large and
-      small magnitudes remain comparable. Column headers show a <code>P95</code> or <code>log</code> cue when the
-      active scale is capped or logarithmic.
+      <code>clipped</code> mode computes a percentile cap (default P95) with linear interpolation and scales values
+      up to that cap across the full bar width. Caps may be any percentile in <code>(50, 99.99]</code>, including
+      <code>P99</code>, <code>P98</code>, <code>P95</code>, <code>P99.5</code>, <code>P99.9</code>, and
+      <code>P99.99</code>. Values above the cap stay full-width and show a notched overflow mark plus a tooltip such
+      as <code>23,128 (exceeds P99 cap of 3,519)</code>. On the 250-row Jmix snapshot, P95 marks about thirteen LOC
+      outliers, while P99 marks only the two or three most extreme classes. <code>log</code> mode uses
+      <code>log1p</code> so large and small magnitudes remain comparable. Column headers show a matching
+      <code>P99</code> / <code>P95</code> / <code>P99.5</code> or <code>log</code> cue when the active scale is
+      capped or logarithmic. The toolbar Scale control lists Linear, P99, P98, P95, and Log, and adds a custom
+      percentile when one is set through <code>setClipPercentile</code>.
     </p>
     <p>
       <code>scaleScope</code> defaults to <code>visible</code>, so filtering by module, search, or anomalies

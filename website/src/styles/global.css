@@ -421,7 +421,8 @@ a:hover {
 
 .playground__section select,
 .playground__section textarea,
-.playground__section input[type='file'] {
+.playground__section input[type='file'],
+.playground__section input[type='number'] {
   width: 100%;
   font: inherit;
 }

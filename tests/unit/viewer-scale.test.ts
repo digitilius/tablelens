@@ -146,23 +146,49 @@ describe('TableLensViewer scaling', () => {
     const container = mount()
     const viewer = new TableLensViewer({ container, data: heavyTail })
     const seen: string[] = []
-    viewer.on('scaleChange', (p) => seen.push(p.scaleMode))
+    viewer.on('scaleChange', (p) => seen.push(`${p.scaleMode}:${p.clipPercentile}`))
 
     const select = container.querySelector('.tl-scale-select') as HTMLSelectElement
     expect(select).toBeTruthy()
     expect((select.closest('.tl-scale-control') as HTMLElement).hidden).toBe(false)
-    select.value = 'clipped'
+    expect([...select.options].map((opt) => opt.textContent)).toEqual(['Linear', 'P99', 'P98', 'P95', 'Log'])
+    select.value = 'clip:95'
     select.dispatchEvent(new Event('change'))
     expect(viewer.getScaleMode()).toBe('clipped')
-    expect(seen).toEqual(['clipped'])
+    expect(viewer.getClipPercentile()).toBe(95)
+    expect(seen).toEqual(['clipped:95'])
     expect(container.querySelector('.tl-bar-clipped')).toBeTruthy()
 
     viewer.setScaleMode('log')
     expect(viewer.getScaleMode()).toBe('log')
-    expect(seen).toEqual(['clipped', 'log'])
+    expect(seen).toEqual(['clipped:95', 'log:95'])
     viewer.setScaleMode('log')
-    expect(seen).toEqual(['clipped', 'log'])
+    expect(seen).toEqual(['clipped:95', 'log:95'])
     expect(viewer.getDiagnostics().scaleMode).toBe('log')
+    viewer.destroy()
+  })
+
+  it('applies setClipPercentile, shows custom toolbar labels, and badges P99', () => {
+    const container = mount()
+    const viewer = new TableLensViewer({
+      container,
+      data: heavyTail,
+      scaleMode: 'clipped',
+      clipPercentile: 99,
+    })
+    expect(viewer.getClipPercentile()).toBe(99)
+    expect((container.querySelector('.tl-scale-select') as HTMLSelectElement).value).toBe('clip:99')
+    expect(container.querySelector('.tl-header-cell[data-column-id="loc"] .tl-scale-cue')?.textContent).toBe('P99')
+
+    const seen: Array<{ scaleMode: string; clipPercentile: number }> = []
+    viewer.on('scaleChange', (p) => seen.push(p))
+    viewer.setClipPercentile(99.5)
+    expect(viewer.getClipPercentile()).toBe(99.5)
+    expect(seen).toEqual([{ scaleMode: 'clipped', clipPercentile: 99.5 }])
+    const select = container.querySelector('.tl-scale-select') as HTMLSelectElement
+    expect([...select.options].map((opt) => opt.textContent)).toContain('P99.5')
+    expect(select.value).toBe('clip:99.5')
+    expect(container.querySelector('.tl-header-cell[data-column-id="loc"] .tl-scale-cue')?.textContent).toBe('P99.5')
     viewer.destroy()
   })
 

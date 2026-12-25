@@ -51,7 +51,12 @@ describe('TableLensViewer', () => {
 
   it('shows compact labels, text values, and focal anomaly details in a row strip', () => {
     const container = mount()
-    const viewer = new TableLensViewer({ container, data: sampleData, showToolbar: false })
+    const viewer = new TableLensViewer({
+      container,
+      data: sampleData,
+      showToolbar: false,
+      rowActionLabel: 'Open',
+    })
     expect(container.getAttribute('data-tl-compact-labels')).toBe('true')
     const compact = container.querySelector('[data-row-id="r2"]') as HTMLElement
     expect(compact.querySelector('.tl-compact-tick')).toBeTruthy()
@@ -62,7 +67,8 @@ describe('TableLensViewer', () => {
     focal.click()
     const expanded = container.querySelector('[data-row-id="r1"]') as HTMLElement
     expect(expanded.querySelector('.tl-label')?.textContent).toBe('Alpha')
-    expect(expanded.querySelector('.tl-activate-btn')).toBeTruthy()
+    expect(expanded.querySelector('.tl-activate-btn')?.textContent).toBe('Open')
+    expect(expanded.querySelector('.tl-collapse-btn')?.getAttribute('aria-label')).toBe('Collapse row')
     expect(expanded.querySelector('.tl-row-anomalies')).toBeTruthy()
     expect(expanded.querySelector('.tl-anomaly-list')).toBeFalsy()
     expect(expanded.querySelector('.tl-row-anomaly-text')?.textContent).toContain('HIGH')
@@ -102,5 +108,41 @@ describe('TableLensViewer', () => {
     viewer.destroy()
     expect(() => viewer.setMode('expanded')).toThrowError(TableLensError)
     expect(() => viewer.setScaleMode('clipped')).toThrowError(TableLensError)
+    expect(() => viewer.setClipPercentile(99)).toThrowError(TableLensError)
+  })
+
+  it('hides the focal action button unless rowActionLabel is a non-empty string', () => {
+    const container = mount()
+    const viewer = new TableLensViewer({ container, data: sampleData, showToolbar: false })
+    ;(container.querySelector('[data-row-id="r1"]') as HTMLElement).click()
+    const expanded = container.querySelector('[data-row-id="r1"]') as HTMLElement
+    expect(expanded.querySelector('.tl-activate-btn')).toBeFalsy()
+    expect(expanded.querySelector('.tl-collapse-btn')).toBeTruthy()
+    viewer.destroy()
+  })
+
+  it('collapses a focal row from the close button, a second click, and Escape', () => {
+    const container = mount()
+    const viewer = new TableLensViewer({ container, data: sampleData, showToolbar: false })
+    const root = container.querySelector('.tl-root') as HTMLElement
+
+    ;(container.querySelector('[data-row-id="r2"]') as HTMLElement).click()
+    expect(viewer.getFocalRowIds()).toEqual(['r2'])
+    const collapse = container.querySelector('[data-row-id="r2"] .tl-collapse-btn') as HTMLButtonElement
+    expect(collapse.title).toBe('Collapse row')
+    collapse.click()
+    expect(viewer.getFocalRowIds()).toEqual([])
+    expect(container.querySelector('[data-row-id="r2"]')?.classList.contains('tl-row--compact')).toBe(true)
+
+    ;(container.querySelector('[data-row-id="r2"]') as HTMLElement).click()
+    expect(viewer.getFocalRowIds()).toEqual(['r2'])
+    ;(container.querySelector('[data-row-id="r2"]') as HTMLElement).click()
+    expect(viewer.getFocalRowIds()).toEqual([])
+
+    ;(container.querySelector('[data-row-id="r3"]') as HTMLElement).click()
+    expect(viewer.getFocalRowIds()).toEqual(['r3'])
+    root.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }))
+    expect(viewer.getFocalRowIds()).toEqual([])
+    viewer.destroy()
   })
 })

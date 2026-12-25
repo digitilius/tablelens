@@ -75,9 +75,14 @@ export interface TableLensOptions {
   multiFocus?: boolean
   /** Show compact-row labels and text/category values. Default true. Set false for 8px bar-only strips. */
   compactLabels?: boolean
+  /**
+   * Label for the focal-row action button. Omit, pass `false`, or pass an empty
+   * string to hide the button. Double-click and Enter still emit `rowActivate`.
+   */
+  rowActionLabel?: string | false
   /** Numeric bar scale. Default `'linear'` preserves historical widths. */
   scaleMode?: TableLensScaleMode
-  /** Percentile cap used by `clipped` mode. Default `95`. Clamped to `50..99.9`. */
+  /** Percentile cap used by `clipped` mode. Default `95`. Clamped to `(50, 99.99]`. */
   clipPercentile?: number
   /**
    * Rows used to compute scale maxima and percentile caps.
@@ -141,6 +146,7 @@ export interface TableLensModeChangePayload {
 
 export interface TableLensScaleChangePayload {
   scaleMode: TableLensScaleMode
+  clipPercentile: number
 }
 
 export interface TableLensEventMap {
@@ -173,4 +179,4 @@ export const DEFAULT_TABLE_LENS_OPTIONS: Required<
 }
 
 export const TABLE_LENS_CLIP_PERCENTILE_MIN = 50
-export const TABLE_LENS_CLIP_PERCENTILE_MAX = 99.9
+export const TABLE_LENS_CLIP_PERCENTILE_MAX = 99.99

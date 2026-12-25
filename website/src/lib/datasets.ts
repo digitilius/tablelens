@@ -98,7 +98,7 @@ export const GALLERY_DATASETS: GalleryDataset[] = [
       'Each row is one src/main/java class. Group is the Maven module; kind is the Java package prefix.',
       'Selection is the top 250 classes by non-blank lines of code, excluding package-info.java.',
       'Git metrics come from the pinned commit 433c7d65e5e879a2331cee88391ff60abfcea8a3.',
-      'JPA2Parser is 23,128 LOC, far above the rest of this snapshot. Switch Scale to P95 or Log in the toolbar to open up the remaining LOC and Size KB bars immediately.',
+      'JPA2Parser is 23,128 LOC, far above the rest of this snapshot. Switch Scale to P99, P95, or Log in the toolbar to open up the remaining LOC and Size KB bars immediately.',
     ],
     columns: [
       { id: 'loc', label: 'LOC', note: 'Non-blank lines of code.' },

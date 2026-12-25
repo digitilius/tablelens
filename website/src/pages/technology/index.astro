@@ -45,9 +45,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
       carry badges, formatted numbers, and anomaly detail.
     </p>
     <p>
-      Focal rows grow to at least 56px. The label, group and kind badges, formatted metric values, text cells, and an
-      Open button appear. Keyboard users move with Arrow Up / Arrow Down and activate with Enter. Compact mode keeps a
-      single focal row unless <code>multiFocus</code> is enabled and the user Ctrl/Cmd-clicks additional rows.
+      Focal rows grow to at least 56px. The label, group and kind badges, formatted metric values, text cells, a
+      collapse button, and an optional action button appear. Keyboard users move with Arrow Up / Arrow Down and
+      activate with Enter. Compact mode keeps a single focal row unless <code>multiFocus</code> is enabled and the
+      user Ctrl/Cmd-clicks additional rows.
     </p>
   </section>
 
@@ -62,7 +63,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
     <p>
       Default <code>scaleMode</code> is <code>linear</code>: each bar width is
       <code>clamp(value / max, 0, 1) * 100%</code>. <code>clipped</code> mode winsorizes at
-      <code>clipPercentile</code> (default P95). Values at or below the cap scale linearly to 100% of the cap;
+      <code>clipPercentile</code> (default P95, configurable through P99.99). Values at or below the cap scale linearly to 100% of the cap;
       values above the cap clamp to 100% and render a CSP-safe overflow notch with class
       <code>tl-bar-clipped</code>. If the cap does not actually clip any value, the column behaves like linear.
       <code>log</code> mode uses <code>Math.log1p(Math.max(0, v)) / Math.log1p(Math.max(0, max))</code>, with signed

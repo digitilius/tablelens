@@ -155,8 +155,23 @@ export function formatScaleNumber(value: number): string {
   return value.toLocaleString('en-US', { maximumFractionDigits: 2 })
 }
 
+export function formatClipPercentileNumber(percentile: number): string {
+  const p = normalizeClipPercentile(percentile)
+  const rounded = Math.round(p * 100) / 100
+  if (Number.isInteger(rounded)) return String(rounded)
+  return String(rounded)
+    .replace(/(\.\d*?)0+$/, '$1')
+    .replace(/\.$/, '')
+}
+
 export function formatClipPercentileLabel(percentile: number): string {
-  return `P${normalizeClipPercentile(percentile)}`
+  return `P${formatClipPercentileNumber(percentile)}`
+}
+
+export function normalizeRowActionLabel(value: string | false | undefined): string | null {
+  if (typeof value !== 'string') return null
+  const trimmed = value.trim()
+  return trimmed ? trimmed : null
 }
 
 export function clippedBarTitle(value: number, cap: number, percentile: number): string {

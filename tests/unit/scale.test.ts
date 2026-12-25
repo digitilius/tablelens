@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   buildMetricScalePlan,
   computePercentile,
+  formatClipPercentileLabel,
   logPercent,
   normalizeClipPercentile,
   scaleMetricValue,
@@ -16,12 +17,22 @@ function rows(values: number[]): TableLensRow[] {
 }
 
 describe('scale math', () => {
-  it('clamps clipPercentile into 50..99.9 and defaults invalid values to 95', () => {
+  it('clamps clipPercentile into 50..99.99 and defaults invalid values to 95', () => {
     expect(normalizeClipPercentile(undefined)).toBe(95)
     expect(normalizeClipPercentile(Number.NaN)).toBe(95)
     expect(normalizeClipPercentile(10)).toBe(50)
-    expect(normalizeClipPercentile(120)).toBe(99.9)
+    expect(normalizeClipPercentile(120)).toBe(99.99)
     expect(normalizeClipPercentile(97.5)).toBe(97.5)
+    expect(normalizeClipPercentile(99.99)).toBe(99.99)
+  })
+
+  it('formats clip percentile badges without trailing zeros', () => {
+    expect(formatClipPercentileLabel(99)).toBe('P99')
+    expect(formatClipPercentileLabel(98)).toBe('P98')
+    expect(formatClipPercentileLabel(95)).toBe('P95')
+    expect(formatClipPercentileLabel(99.5)).toBe('P99.5')
+    expect(formatClipPercentileLabel(99.9)).toBe('P99.9')
+    expect(formatClipPercentileLabel(99.99)).toBe('P99.99')
   })
 
   it('computes an interpolated percentile', () => {
@@ -31,6 +42,16 @@ describe('scale math', () => {
     const p95 = computePercentile(heavy, 95)
     expect(p95).toBeGreaterThan(90)
     expect(p95).toBeLessThan(1000)
+
+    const twoFifty = Array.from({ length: 250 }, (_, i) => i + 1)
+    twoFifty[247] = 800
+    twoFifty[248] = 4000
+    twoFifty[249] = 23000
+    const p99 = computePercentile(twoFifty, 99)
+    const aboveP99 = twoFifty.filter((v) => v > p99)
+    expect(aboveP99.length).toBeGreaterThanOrEqual(2)
+    expect(aboveP99.length).toBeLessThanOrEqual(3)
+    expect(computePercentile(twoFifty, 99.99)).toBeGreaterThan(p99)
   })
 
   it('scales linear bars as value/max without clipping', () => {
