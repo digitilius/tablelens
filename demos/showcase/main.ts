@@ -22,6 +22,7 @@ const viewer = new TableLensViewer({
   container: root,
   data: toTableLensData(SHOWCASE_DATASETS[currentId]),
   multiFocus: true,
+  rowActionLabel: 'Open',
 })
 viewer.attachDemoEventLog(log)
 

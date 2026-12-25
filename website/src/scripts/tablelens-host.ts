@@ -10,6 +10,28 @@ import { getSiteTheme, mapSiteThemeToViewer } from './theme-init'
 
 export type TableLensHostHandle = { destroy: () => void; viewer: TableLensViewer | null }
 
+const JMIX_COMMIT = '433c7d65e5e879a2331cee88391ff60abfcea8a3'
+
+function jmixSourcePath(row: { metadata?: Record<string, unknown>; values?: Record<string, unknown> }): string | null {
+  const metaPath = row.metadata?.path
+  if (typeof metaPath === 'string' && metaPath) return metaPath
+  const valuePath = row.values?.path
+  if (typeof valuePath === 'string' && valuePath) return valuePath
+  return null
+}
+
+function openExternal(url: string): void {
+  window.open(url, '_blank', 'noopener,noreferrer')
+}
+
+function githubBlobUrl(path: string): string {
+  const encoded = path
+    .split('/')
+    .map((part) => encodeURIComponent(part))
+    .join('/')
+  return `https://github.com/jmix-framework/jmix/blob/${JMIX_COMMIT}/${encoded}`
+}
+
 function asDataset(raw: unknown): TableLensDataset {
   if (!raw || typeof raw !== 'object') {
     throw new Error('Dataset JSON must be an object')
@@ -62,13 +84,21 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
     const res = await fetch(datasetUrl)
     if (!res.ok) throw new Error(`Failed to load ${datasetUrl}: ${res.status}`)
     const data = asDataset(await res.json())
+    const isJmix = datasetUrl.includes('jmix-metrics')
     viewer = new TableLensViewer({
       container: stage,
       data,
       theme: mapSiteThemeToViewer(getSiteTheme()),
       mode: 'compact',
       multiFocus: true,
+      rowActionLabel: isJmix ? 'GitHub ↗' : false,
     })
+    if (isJmix) {
+      viewer.on('rowActivate', ({ row }) => {
+        const path = jmixSourcePath(row)
+        if (path) openExternal(githubBlobUrl(path))
+      })
+    }
     root.setAttribute('data-tablelens-ready', 'true')
     setStatus(`${data.rows.length} rows · click a strip to expand · click a column header to sort`)
 

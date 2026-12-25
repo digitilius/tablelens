@@ -45,6 +45,8 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
   const themeSelect = root.querySelector<HTMLSelectElement>('[data-theme-select]')!
   const modeSelect = root.querySelector<HTMLSelectElement>('[data-mode-select]')!
   const scaleSelect = root.querySelector<HTMLSelectElement>('[data-scale-select]')!
+  const clipSelect = root.querySelector<HTMLSelectElement>('[data-clip-select]')!
+  const clipCustom = root.querySelector<HTMLInputElement>('[data-clip-custom]')!
   const stage = root.querySelector<HTMLElement>('[data-stage]')!
   const status = root.querySelector<HTMLElement>('[data-status]')!
   const eventLog = root.querySelector<HTMLElement>('[data-event-log]')!
@@ -78,6 +80,37 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
     diagnostics.textContent = JSON.stringify(viewer.getDiagnostics(), null, 2)
   }
 
+  const readClipPercentile = (): number => {
+    if (clipSelect.value === 'custom') {
+      const custom = Number(clipCustom.value)
+      return Number.isFinite(custom) ? custom : 95
+    }
+    const preset = Number(clipSelect.value)
+    return Number.isFinite(preset) ? preset : 95
+  }
+
+  const syncClipControls = (percentile: number) => {
+    const presets = ['95', '98', '99', '99.5', '99.9', '99.99']
+    const asText = String(percentile)
+    if (presets.includes(asText)) {
+      clipSelect.value = asText
+      clipCustom.hidden = true
+    } else {
+      clipSelect.value = 'custom'
+      clipCustom.hidden = false
+      clipCustom.value = asText
+    }
+  }
+
+  const applyClipPercentile = () => {
+    if (!viewer) return
+    viewer.setClipPercentile(readClipPercentile())
+    if (viewer.getScaleMode() !== 'clipped') viewer.setScaleMode('clipped')
+    scaleSelect.value = 'clipped'
+    syncClipControls(viewer.getClipPercentile())
+    refreshDiagnostics()
+  }
+
   const bindViewer = (data: TableLensDataset) => {
     viewer?.destroy()
     const theme = isTheme(themeSelect.value) ? themeSelect.value : mapSiteThemeToViewer(getSiteTheme())
@@ -89,14 +122,17 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
       theme,
       mode,
       scaleMode,
+      clipPercentile: readClipPercentile(),
       multiFocus: true,
+      rowActionLabel: 'Emit rowActivate',
     })
     for (const event of EVENT_NAMES) {
       viewer.on(event, (payload) => {
         logEvent(event, payload)
         if (event === 'scaleChange' && payload && typeof payload === 'object' && 'scaleMode' in payload) {
-          const next = (payload as { scaleMode: string }).scaleMode
-          if (isScaleMode(next)) scaleSelect.value = next
+          const next = payload as { scaleMode: string; clipPercentile?: number }
+          if (isScaleMode(next.scaleMode)) scaleSelect.value = next.scaleMode
+          if (typeof next.clipPercentile === 'number') syncClipControls(next.clipPercentile)
         }
         refreshDiagnostics()
       })
@@ -163,6 +199,16 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
   scaleSelect.addEventListener('change', () => {
     if (viewer && isScaleMode(scaleSelect.value)) viewer.setScaleMode(scaleSelect.value)
     refreshDiagnostics()
+  })
+
+  clipSelect.addEventListener('change', () => {
+    clipCustom.hidden = clipSelect.value !== 'custom'
+    if (clipSelect.value === 'custom' && !clipCustom.value) clipCustom.value = '99.5'
+    applyClipPercentile()
+  })
+
+  clipCustom.addEventListener('change', () => {
+    applyClipPercentile()
   })
 
   const onSiteTheme = () => {

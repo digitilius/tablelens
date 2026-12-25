@@ -42,7 +42,7 @@ test.describe('strict CSP fixture', () => {
 
     await page.goto('http://127.0.0.1:4188/')
     await expect(page.locator('body')).toHaveAttribute('data-ready', '1')
-    await page.locator('.tl-scale-select').selectOption('clipped')
+    await page.locator('.tl-scale-select').selectOption('clip:95')
     await expect(page.locator('[data-row-id="r16"] .tl-bar-clipped').first()).toBeVisible()
     await expect(page.locator('[data-row-id="r16"] [data-tl-clipped="true"]').first()).toBeVisible()
     await page.locator('.tl-scale-select').selectOption('log')

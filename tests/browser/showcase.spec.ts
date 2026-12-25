@@ -90,10 +90,31 @@ test.describe('showcase demo', () => {
   test('click expands row and expanded mode shows all focal', async ({ page }) => {
     await page.locator('[data-row-id="fernando-alonso"]').click()
     await expect(page.locator('[data-row-id="fernando-alonso"]')).toHaveClass(/tl-row--focal/)
+    await expect(page.locator('[data-row-id="fernando-alonso"] .tl-activate-btn')).toHaveText('Open')
     await page.locator('.tl-mode-btn').click()
     const focalCount = await page.locator('.tl-row--focal').count()
     const rowCount = await page.locator('.tl-row').count()
     expect(focalCount).toBe(rowCount)
+  })
+
+  test('collapses a focal row with the close button, a second click, and Escape', async ({ page }) => {
+    const row = page.locator('[data-row-id="fernando-alonso"]')
+    await row.click()
+    await expect(row).toHaveClass(/tl-row--focal/)
+    await expect(row.locator('.tl-collapse-btn')).toHaveAttribute('aria-label', 'Collapse row')
+    await row.locator('.tl-collapse-btn').click()
+    await expect(page.locator('[data-row-id="fernando-alonso"]')).toHaveClass(/tl-row--compact/)
+
+    await page.locator('[data-row-id="fernando-alonso"]').click()
+    await expect(page.locator('[data-row-id="fernando-alonso"]')).toHaveClass(/tl-row--focal/)
+    await page.locator('[data-row-id="fernando-alonso"] .tl-label').click()
+    await expect(page.locator('[data-row-id="fernando-alonso"]')).toHaveClass(/tl-row--compact/)
+
+    await page.locator('[data-row-id="fernando-alonso"]').click()
+    await expect(page.locator('[data-row-id="fernando-alonso"]')).toHaveClass(/tl-row--focal/)
+    await page.locator('.tl-root').focus()
+    await page.keyboard.press('Escape')
+    await expect(page.locator('[data-row-id="fernando-alonso"]')).toHaveClass(/tl-row--compact/)
   })
 
   test('sorting, filtering, keyboard activate', async ({ page }) => {

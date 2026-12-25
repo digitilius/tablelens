@@ -5,7 +5,7 @@ import { GALLERY_DATASETS } from '../lib/datasets'
 
 <BaseLayout
   title="Playground"
-  description="Digitilius TableLens playground — dataset presets, JSON upload, validation, theme, mode, and scale switches, and an event log."
+  description="Digitilius TableLens playground — dataset presets, JSON upload, validation, theme, mode, scale, and clip percentile switches, and an event log."
   path="/playground"
 >
   <div class="playground" data-playground-shell>
@@ -71,9 +71,33 @@ import { GALLERY_DATASETS } from '../lib/datasets'
               Scale
               <select data-scale-select>
                 <option value="linear">linear</option>
-                <option value="clipped">clipped (P95)</option>
+                <option value="clipped">clipped</option>
                 <option value="log">log</option>
               </select>
+            </label>
+            <label>
+              Clip percentile
+              <select data-clip-select>
+                <option value="95" selected>95</option>
+                <option value="98">98</option>
+                <option value="99">99</option>
+                <option value="99.5">99.5</option>
+                <option value="99.9">99.9</option>
+                <option value="99.99">99.99</option>
+                <option value="custom">custom</option>
+              </select>
+            </label>
+            <label>
+              Custom clip
+              <input
+                type="number"
+                min="50.01"
+                max="99.99"
+                step="0.01"
+                value="99.5"
+                data-clip-custom
+                hidden
+              />
             </label>
           </div>
         </section>

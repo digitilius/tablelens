@@ -23,12 +23,25 @@ import {
   buildMetricScalePlan,
   clippedBarTitle,
   formatClipPercentileLabel,
+  formatClipPercentileNumber,
   isScaleMode,
   metricValue,
   normalizeClipPercentile,
+  normalizeRowActionLabel,
   scaleMetricValue,
   type MetricScalePlan,
 } from './scale.js'
+
+const TOOLBAR_CLIP_PRESETS = [99, 98, 95] as const
+
+function isInteractiveEventTarget(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false
+  return !!target.closest('button, a, input, select, textarea, label')
+}
+
+function clipSelectValue(percentile: number): string {
+  return `clip:${formatClipPercentileNumber(percentile)}`
+}
 
 type EventHandler<K extends keyof TableLensEventMap> = (payload: TableLensEventMap[K]) => void
 
@@ -79,6 +92,7 @@ export class TableLensViewer {
   private showToolbar: boolean
   private multiFocus: boolean
   private compactLabels: boolean
+  private rowActionLabel: string | null
   private scaleMode: TableLensScaleMode
   private clipPercentile: number
   private scaleScope: TableLensScaleScope
@@ -102,6 +116,7 @@ export class TableLensViewer {
     this.showToolbar = options.showToolbar ?? DEFAULT_TABLE_LENS_OPTIONS.showToolbar
     this.multiFocus = options.multiFocus ?? DEFAULT_TABLE_LENS_OPTIONS.multiFocus
     this.compactLabels = options.compactLabels ?? DEFAULT_TABLE_LENS_OPTIONS.compactLabels
+    this.rowActionLabel = normalizeRowActionLabel(options.rowActionLabel)
     this.scaleMode = isScaleMode(options.scaleMode) ? options.scaleMode : DEFAULT_TABLE_LENS_OPTIONS.scaleMode
     this.clipPercentile = normalizeClipPercentile(options.clipPercentile)
     this.scaleScope = options.scaleScope === 'all' ? 'all' : DEFAULT_TABLE_LENS_OPTIONS.scaleScope
@@ -190,8 +205,7 @@ export class TableLensViewer {
       attrs: { id: `${this.instanceId}-scale`, 'aria-label': 'Scale' },
     }) as HTMLSelectElement
     this.scaleSelect.addEventListener('change', () => {
-      const next = this.scaleSelect.value
-      if (isScaleMode(next)) this.setScaleMode(next)
+      this.applyToolbarScale(this.scaleSelect.value)
     })
     const scaleLabel = el('label', {
       className: 'tl-scale-label',
@@ -250,15 +264,50 @@ export class TableLensViewer {
   }
 
   private syncScaleControl(): void {
-    const clipLabel = formatClipPercentileLabel(this.clipPercentile)
+    const clipOptions: number[] = [...TOOLBAR_CLIP_PRESETS]
+    if (!clipOptions.some((percentile) => percentile === this.clipPercentile)) {
+      clipOptions.push(this.clipPercentile)
+    }
+    clipOptions.sort((a, b) => b - a)
+
     clearElement(this.scaleSelect)
-    this.scaleSelect.append(
-      el('option', { attrs: { value: 'linear' }, text: 'Linear' }),
-      el('option', { attrs: { value: 'clipped' }, text: clipLabel }),
-      el('option', { attrs: { value: 'log' }, text: 'Log' }),
-    )
-    this.scaleSelect.value = this.scaleMode
+    this.scaleSelect.append(el('option', { attrs: { value: 'linear' }, text: 'Linear' }))
+    for (const percentile of clipOptions) {
+      this.scaleSelect.append(
+        el('option', {
+          attrs: { value: clipSelectValue(percentile) },
+          text: formatClipPercentileLabel(percentile),
+        }),
+      )
+    }
+    this.scaleSelect.append(el('option', { attrs: { value: 'log' }, text: 'Log' }))
+    this.scaleSelect.value = this.scaleMode === 'clipped' ? clipSelectValue(this.clipPercentile) : this.scaleMode
     this.scaleControl.hidden = !this.hasMetricColumns()
+  }
+
+  private applyToolbarScale(value: string): void {
+    if (value === 'linear' || value === 'log') {
+      this.setScaleMode(value)
+      return
+    }
+    if (!value.startsWith('clip:')) return
+    const percentile = normalizeClipPercentile(Number(value.slice(5)))
+    this.applyScale('clipped', percentile)
+  }
+
+  private emitScaleChange(): void {
+    this.emit('scaleChange', { scaleMode: this.scaleMode, clipPercentile: this.clipPercentile })
+  }
+
+  private applyScale(mode: TableLensScaleMode, percentile: number): void {
+    this.assertAlive()
+    if (!isScaleMode(mode)) return
+    const nextPercentile = normalizeClipPercentile(percentile)
+    if (this.scaleMode === mode && this.clipPercentile === nextPercentile) return
+    this.scaleMode = mode
+    this.clipPercentile = nextPercentile
+    this.render()
+    this.emitScaleChange()
   }
 
   private rebuildColumnScales(visible: TableLensRow[]): void {
@@ -379,7 +428,21 @@ export class TableLensViewer {
       attrs: { role: 'gridcell', title: row.label },
     })
     if (focal) {
-      labelCell.appendChild(el('span', { className: 'tl-label', attrs: { title: row.label }, text: row.label }))
+      const labelRow = el('div', { className: 'tl-focal-label-row' })
+      labelRow.appendChild(el('span', { className: 'tl-label', attrs: { title: row.label }, text: row.label }))
+      if (this.mode === 'compact') {
+        const collapse = el('button', {
+          className: 'tl-collapse-btn',
+          attrs: { type: 'button', 'aria-label': 'Collapse row', title: 'Collapse row' },
+          text: '×',
+        })
+        collapse.addEventListener('click', (e) => {
+          e.stopPropagation()
+          this.collapseFocalRow(row.id)
+        })
+        labelRow.appendChild(collapse)
+      }
+      labelCell.appendChild(labelRow)
       const badges = el('div', { className: 'tl-badges' })
       if (row.group) {
         badges.appendChild(el('span', { className: 'tl-badge', attrs: { title: row.group }, text: row.group }))
@@ -390,16 +453,18 @@ export class TableLensViewer {
         )
       }
       if (badges.childNodes.length) labelCell.appendChild(badges)
-      const activate = el('button', {
-        className: 'tl-activate-btn',
-        attrs: { type: 'button', 'aria-label': `Activate ${row.label}` },
-        text: 'Open',
-      })
-      activate.addEventListener('click', (e) => {
-        e.stopPropagation()
-        this.emitRowActivate(row.id, 'button')
-      })
-      labelCell.appendChild(activate)
+      if (this.rowActionLabel) {
+        const activate = el('button', {
+          className: 'tl-activate-btn',
+          attrs: { type: 'button', 'aria-label': `${this.rowActionLabel} ${row.label}` },
+          text: this.rowActionLabel,
+        })
+        activate.addEventListener('click', (e) => {
+          e.stopPropagation()
+          this.emitRowActivate(row.id, 'button')
+        })
+        labelCell.appendChild(activate)
+      }
     } else {
       const tick = el('span', { className: 'tl-compact-tick', attrs: { 'aria-hidden': 'true' } })
       tick.style.background = groupTickColor(row.group)
@@ -495,6 +560,7 @@ export class TableLensViewer {
   }
 
   private onRowClick(rowId: string, e: MouseEvent): void {
+    if (isInteractiveEventTarget(e.target)) return
     const multi = this.multiFocus && (e.metaKey || e.ctrlKey)
     if (multi) {
       if (this.focalRowIds.has(rowId)) this.focalRowIds.delete(rowId)
@@ -505,8 +571,17 @@ export class TableLensViewer {
       this.render()
       return
     }
+    if (this.mode === 'compact' && this.focalRowIds.has(rowId)) {
+      this.selectedRowId = rowId
+      this.focalRowIds.delete(rowId)
+      this.emitFocusChange()
+      this.emitSelectionChange()
+      this.render()
+      this.focusRowEl(rowId)
+      return
+    }
     this.selectedRowId = rowId
-  if (this.mode === 'compact') {
+    if (this.mode === 'compact') {
       this.focalRowIds.clear()
       this.focalRowIds.add(rowId)
       this.emitFocusChange()
@@ -514,6 +589,25 @@ export class TableLensViewer {
     this.emitSelectionChange()
     this.render()
     this.focusRowEl(rowId)
+  }
+
+  private collapseFocalRow(rowId: string): void {
+    if (this.mode !== 'compact' || !this.focalRowIds.has(rowId)) return
+    this.selectedRowId = rowId
+    this.focalRowIds.delete(rowId)
+    this.emitFocusChange()
+    this.emitSelectionChange()
+    this.render()
+    this.focusRowEl(rowId)
+    this.root.focus()
+  }
+
+  private collapseAllFocalRows(): void {
+    if (this.mode !== 'compact' || this.focalRowIds.size === 0) return
+    this.focalRowIds.clear()
+    this.emitFocusChange()
+    this.render()
+    this.root.focus()
   }
 
   private onKeyDown(e: KeyboardEvent): void {
@@ -532,6 +626,12 @@ export class TableLensViewer {
     } else if (e.key === 'Enter' && this.selectedRowId) {
       e.preventDefault()
       this.emitRowActivate(this.selectedRowId, 'enter')
+    } else if (e.key === 'Escape') {
+      if (isInteractiveEventTarget(e.target) && !(e.target instanceof HTMLButtonElement)) return
+      if (this.mode === 'compact' && this.focalRowIds.size) {
+        e.preventDefault()
+        this.collapseAllFocalRows()
+      }
     }
   }
 
@@ -698,11 +798,11 @@ export class TableLensViewer {
   }
 
   setScaleMode(mode: TableLensScaleMode): void {
-    this.assertAlive()
-    if (!isScaleMode(mode) || this.scaleMode === mode) return
-    this.scaleMode = mode
-    this.render()
-    this.emit('scaleChange', { scaleMode: mode })
+    this.applyScale(mode, this.clipPercentile)
+  }
+
+  setClipPercentile(percentile: number): void {
+    this.applyScale(this.scaleMode, percentile)
   }
 
   setTheme(theme: TableLensThemeName): void {

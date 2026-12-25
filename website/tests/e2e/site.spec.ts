@@ -33,6 +33,8 @@ test.describe('Digitilius TableLens website', () => {
 
     await page.locator('.tl-row').click()
     await expect(page.locator('.tl-row--focal')).toHaveCount(1)
+    await expect(page.locator('.tl-row--focal .tl-collapse-btn')).toHaveAttribute('aria-label', 'Collapse row')
+    await expect(page.locator('.tl-activate-btn')).toHaveCount(0)
 
     expect(pageErrors).toEqual([])
     expect(errors).toEqual([])
@@ -52,6 +54,15 @@ test.describe('Digitilius TableLens website', () => {
     await expect(page.getByRole('heading', { name: 'Jmix Framework' })).toBeVisible()
     await expect(page.getByText('OVERSIZED_HIGH_COUPLING')).toBeVisible()
     await expect(page.locator('.tl-row')).toHaveCount(250)
+    await page.locator('.tl-scale-select').selectOption('clip:99')
+    await expect(page.locator('.tl-header-cell[data-column-id="loc"] .tl-scale-cue')).toHaveText('P99')
+    const jmixRow = page.locator(
+      '[data-row-id="jmix-fullcalendar_fullcalendar-flowui-kit_src_main_java_io_jmix_fullcalendarflowui_kit_component_JmixFullCalendar.java"]',
+    )
+    await jmixRow.click()
+    await expect(jmixRow).toHaveClass(/tl-row--focal/)
+    await expect(jmixRow.locator('.tl-collapse-btn')).toBeVisible()
+    await expect(jmixRow.locator('.tl-activate-btn')).toHaveText('GitHub ↗')
 
     expect(pageErrors).toEqual([])
     expect(errors).toEqual([])
@@ -79,6 +90,13 @@ test.describe('Digitilius TableLens website', () => {
     await page.locator('[data-scale-select]').selectOption('clipped')
     await expect(page.locator('[data-event-log]')).toContainText('scaleChange')
     await expect(page.locator('.tl-root')).toHaveAttribute('data-tl-scale-mode', 'clipped')
+    await page.locator('[data-clip-select]').selectOption('99')
+    await expect(page.locator('[data-event-log]')).toContainText('"clipPercentile":99')
+    await page.locator('[data-mode-select]').selectOption('compact')
+    await page.locator('.tl-row').first().click()
+    await expect(page.locator('.tl-row--focal .tl-activate-btn')).toHaveText('Emit rowActivate')
+    await page.locator('.tl-row--focal .tl-activate-btn').click()
+    await expect(page.locator('[data-event-log]')).toContainText('rowActivate')
 
     expect(pageErrors).toEqual([])
     expect(errors).toEqual([])
