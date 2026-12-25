@@ -1,4 +1,10 @@
-import { TableLensViewer, type TableLensThemeName } from '@digitilius/tablelens'
+import {
+  TableLensViewer,
+  type TableLensRangeFilter,
+  type TableLensRow,
+  type TableLensThemeName,
+  type TableLensViewerOptions,
+} from '@digitilius/tablelens'
 import '@digitilius/tablelens/style.css'
 import {
   DATASET_ORDER,
@@ -17,14 +23,62 @@ const subtitleEl = document.getElementById('dataset-subtitle')!
 const attributionEl = document.getElementById('dataset-attribution')!
 
 let currentId: ShowcaseDatasetId = resolveDatasetId(window.location.search)
+let theme: TableLensThemeName = 'light'
 
-const viewer = new TableLensViewer({
-  container: root,
-  data: toTableLensData(SHOWCASE_DATASETS[currentId]),
-  multiFocus: true,
-  rowActionLabel: 'Open',
-})
-viewer.attachDemoEventLog(log)
+function f1CareerRange(row: TableLensRow): [number, number] | null {
+  const first = row.metadata?.firstYear
+  const last = row.metadata?.lastYear
+  if (typeof first !== 'number' || typeof last !== 'number') return null
+  if (!Number.isFinite(first) || !Number.isFinite(last)) return null
+  return first <= last ? [first, last] : [last, first]
+}
+
+function f1RangeFilter(id: ShowcaseDatasetId): TableLensRangeFilter | undefined {
+  if (id !== 'f1') return undefined
+  const data = toTableLensData(SHOWCASE_DATASETS.f1)
+  let min = Infinity
+  let max = -Infinity
+  for (const row of data.rows) {
+    const range = f1CareerRange(row)
+    if (!range) continue
+    min = Math.min(min, range[0])
+    max = Math.max(max, range[1])
+  }
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return undefined
+  return { label: 'Years', min, max, getRange: f1CareerRange }
+}
+
+function viewerOptions(id: ShowcaseDatasetId): TableLensViewerOptions {
+  const rangeFilter = f1RangeFilter(id)
+  return {
+    container: root,
+    data: toTableLensData(SHOWCASE_DATASETS[id]),
+    theme,
+    multiFocus: true,
+    rowActionLabel: 'Open',
+    showGroupFilter: rangeFilter ? false : true,
+    rangeFilter,
+  }
+}
+
+let viewer: TableLensViewer
+
+function bindViewerEvents(instance: TableLensViewer): void {
+  for (const event of [
+    'selectionChange',
+    'rowActivate',
+    'focusChange',
+    'sortChange',
+    'filterChange',
+    'rangeFilterChange',
+    'modeChange',
+    'scaleChange',
+  ] as const) {
+    instance.on(event, (payload) => {
+      console.log(event, payload)
+    })
+  }
+}
 
 function applyDataset(id: ShowcaseDatasetId, updateUrl: boolean): void {
   const dataset = SHOWCASE_DATASETS[id]
@@ -34,9 +88,11 @@ function applyDataset(id: ShowcaseDatasetId, updateUrl: boolean): void {
   attributionEl.textContent = dataset.attribution
   document.body.dataset.dataset = id
   document.title = `TableLens Showcase — ${dataset.title}`
-  viewer.setSort(null)
-  viewer.setFilter({})
-  viewer.setData(toTableLensData(dataset))
+  viewer?.destroy()
+  log.replaceChildren()
+  viewer = new TableLensViewer(viewerOptions(id))
+  viewer.attachDemoEventLog(log)
+  bindViewerEvents(viewer)
   if (updateUrl) {
     const url = new URL(window.location.href)
     url.searchParams.set('dataset', id)
@@ -64,9 +120,10 @@ for (const t of themes) {
   opt.textContent = t
   themeSelect.appendChild(opt)
 }
-function applyShowcaseTheme(theme: TableLensThemeName): void {
-  viewer.setTheme(theme)
-  document.body.dataset.theme = theme
+function applyShowcaseTheme(next: TableLensThemeName): void {
+  theme = next
+  viewer.setTheme(next)
+  document.body.dataset.theme = next
 }
 
 themeSelect.value = 'light'
@@ -74,19 +131,5 @@ document.body.dataset.theme = 'light'
 themeSelect.addEventListener('change', () => {
   applyShowcaseTheme(themeSelect.value as TableLensThemeName)
 })
-
-for (const event of [
-  'selectionChange',
-  'rowActivate',
-  'focusChange',
-  'sortChange',
-  'filterChange',
-  'modeChange',
-  'scaleChange',
-] as const) {
-  viewer.on(event, (payload) => {
-    console.log(event, payload)
-  })
-}
 
 document.body.dataset.demoReady = '1'

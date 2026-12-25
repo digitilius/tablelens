@@ -46,7 +46,8 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p>
       <code>TableLensErrorCode</code>, <code>TableLensDataset</code>, <code>TableLensColumn</code>,
       <code>TableLensRow</code>, <code>TableLensAnomaly</code>, <code>TableLensOptions</code>,
-      <code>TableLensSortState</code>, <code>TableLensFilterState</code>, <code>TableLensMode</code>,
+      <code>TableLensSortState</code>, <code>TableLensFilterState</code>, <code>TableLensRangeFilter</code>,
+      <code>TableLensMode</code>,
       <code>TableLensThemeName</code>, <code>TableLensScaleMode</code>, <code>TableLensScaleScope</code>,
       <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
       <code>TableLensEventMap</code>, and the per-event payload types.
@@ -59,12 +60,13 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p class="api-kind">Class</p>
     <p>
       Construct with <code>TableLensViewerOptions</code>: required <code>container</code> and <code>data</code>,
-      plus optional theme, mode, toolbar, multi-focus, compact labels, row action label, scale mode, clip percentile,
-      scale scope, selection, sort, and filter.
+      plus optional theme, mode, toolbar, group filter, range filter, multi-focus, compact labels, row action label,
+      scale mode, clip percentile, scale scope, selection, sort, and filter.
     </p>
     <ul class="api-member-list">
       <li><code>on(event, handler)</code> / <code>off(event, handler)</code> — subscribe to viewer events.</li>
       <li><code>setData(data)</code>, <code>setSort(sort)</code>, <code>setFilter(filter)</code></li>
+      <li><code>setRangeFilter(min, max)</code> — clamp the active dual-handle interval and re-filter rows.</li>
       <li>
         <code>setMode(mode)</code>, <code>setTheme(theme)</code>, <code>setScaleMode(mode)</code>,
         <code>setClipPercentile(percentile)</code>
@@ -72,7 +74,8 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li><code>focusRow(rowId, opts?)</code>, <code>clearFocalRows()</code></li>
       <li>
         <code>getSelection()</code>, <code>getFocalRowIds()</code>, <code>getSort()</code>,
-        <code>getFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>, <code>getScaleMode()</code>,
+        <code>getFilter()</code>, <code>getRangeFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>,
+        <code>getScaleMode()</code>,
         <code>getClipPercentile()</code>, <code>getScaleScope()</code>, <code>getDiagnostics()</code>
       </li>
       <li><code>destroy()</code> — unmount and release listeners. Further calls throw <code>DESTROYED</code>.</li>
@@ -103,7 +106,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <h2><span class="api-symbol">DEFAULT_TABLE_LENS_OPTIONS</span></h2>
     <p class="api-kind">Constant</p>
     <p>
-      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, multiFocus: false, compactLabels: true, scaleMode: 'linear', clipPercentile: 95, scaleScope: 'visible' }`}</code>
+      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, showGroupFilter: true, multiFocus: false, compactLabels: true, scaleMode: 'linear', clipPercentile: 95, scaleScope: 'visible' }`}</code>
     </p>
   </section>
 
@@ -136,6 +139,17 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
         <code>anomaliesOnly</code>.
       </li>
       <li>
+        <code>TableLensRangeFilter</code> — optional toolbar dual-handle slider. Provide <code>min</code>,
+        <code>max</code>, and <code>getRange(row)</code> returning <code>[start, end]</code> or <code>null</code>.
+        Optional <code>label</code>, <code>step</code> (default <code>1</code>), <code>initialMin</code>, and
+        <code>initialMax</code>. A row matches the active interval when its range overlaps it. At the full
+        configured <code>[min, max]</code>, every row matches, including rows whose range is <code>null</code>.
+      </li>
+      <li>
+        <code>showGroupFilter</code> — default <code>true</code>. Set <code>false</code> to hide the discrete
+        <code>All groups</code> dropdown while keeping row group color ticks.
+      </li>
+      <li>
         <code>TableLensDiagnostics</code> — instance id, theme, mode, scale mode, clip percentile, scale scope,
         sort, filter, selection, focal ids, visible and total counts.
       </li>
@@ -156,6 +170,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li><code>focusChange</code> — <code>{`{ focalRowIds }`}</code></li>
       <li><code>sortChange</code> — <code>{`{ sort }`}</code></li>
       <li><code>filterChange</code> — <code>{`{ filter, visibleCount, totalCount }`}</code></li>
+      <li><code>rangeFilterChange</code> — <code>{`{ min, max }`}</code> after the dual-handle interval changes.</li>
       <li><code>modeChange</code> — <code>{`{ mode }`}</code></li>
       <li><code>scaleChange</code> — <code>{`{ scaleMode, clipPercentile }`}</code></li>
       <li><code>destroyed</code> — <code>undefined</code></li>

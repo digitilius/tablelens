@@ -1,5 +1,12 @@
 import { TableLensError } from './errors.js'
 import { filterRows, normalizeFilter, collectCategories, EMPTY_FILTER } from './filter.js'
+import {
+  clampRangePair,
+  filterRowsByRange,
+  formatRangeReadout,
+  normalizeRangeFilter,
+  type NormalizedRangeFilter,
+} from './range-filter.js'
 import { createInstanceId } from './instance-id.js'
 import { nextSortState, sortRows } from './sort.js'
 import {
@@ -84,12 +91,21 @@ export class TableLensViewer {
   private modeBtn!: HTMLButtonElement
   private scaleControl!: HTMLElement
   private scaleSelect!: HTMLSelectElement
+  private groupFilterSelect!: HTMLSelectElement
+  private rangeFromInput: HTMLInputElement | null = null
+  private rangeToInput: HTMLInputElement | null = null
+  private rangeFillEl: HTMLElement | null = null
+  private rangeReadoutEl: HTMLElement | null = null
   private eventLogEl: HTMLElement | null = null
 
   private data: TableLensDataset
   private theme: TableLensThemeName
   private mode: TableLensMode
   private showToolbar: boolean
+  private showGroupFilter: boolean
+  private rangeFilter: NormalizedRangeFilter | null
+  private rangeMin: number
+  private rangeMax: number
   private multiFocus: boolean
   private compactLabels: boolean
   private rowActionLabel: string | null
@@ -114,6 +130,10 @@ export class TableLensViewer {
     this.theme = options.theme ?? DEFAULT_TABLE_LENS_OPTIONS.theme
     this.mode = options.mode ?? DEFAULT_TABLE_LENS_OPTIONS.mode
     this.showToolbar = options.showToolbar ?? DEFAULT_TABLE_LENS_OPTIONS.showToolbar
+    this.showGroupFilter = options.showGroupFilter ?? DEFAULT_TABLE_LENS_OPTIONS.showGroupFilter
+    this.rangeFilter = normalizeRangeFilter(options.rangeFilter)
+    this.rangeMin = this.rangeFilter?.initialMin ?? 0
+    this.rangeMax = this.rangeFilter?.initialMax ?? 0
     this.multiFocus = options.multiFocus ?? DEFAULT_TABLE_LENS_OPTIONS.multiFocus
     this.compactLabels = options.compactLabels ?? DEFAULT_TABLE_LENS_OPTIONS.compactLabels
     this.rowActionLabel = normalizeRowActionLabel(options.rowActionLabel)
@@ -189,10 +209,14 @@ export class TableLensViewer {
       this.setMode(this.mode === 'compact' ? 'expanded' : 'compact')
     })
 
-    const groupFilter = el('select', { className: 'tl-group-filter', attrs: { 'aria-label': 'Filter by group' } })
+    this.groupFilterSelect = el('select', {
+      className: 'tl-group-filter',
+      attrs: { 'aria-label': 'Filter by group' },
+    }) as HTMLSelectElement
+    this.groupFilterSelect.hidden = !this.showGroupFilter
     const kindFilter = el('select', { className: 'tl-kind-filter', attrs: { 'aria-label': 'Filter by kind' } })
-    groupFilter.addEventListener('change', () => {
-      const v = groupFilter.value
+    this.groupFilterSelect.addEventListener('change', () => {
+      const v = this.groupFilterSelect.value
       this.setFilter({ ...this.filter, groups: v ? [v] : undefined })
     })
     kindFilter.addEventListener('change', () => {
@@ -215,9 +239,9 @@ export class TableLensViewer {
     this.scaleControl = el('div', { className: 'tl-scale-control' })
     this.scaleControl.append(scaleLabel, this.scaleSelect)
 
+    this.toolbarEl.append(this.searchInput, this.groupFilterSelect)
+    if (this.rangeFilter) this.toolbarEl.append(this.mountRangeFilter(this.rangeFilter))
     this.toolbarEl.append(
-      this.searchInput,
-      groupFilter,
       kindFilter,
       anomaliesLabel,
       this.anomaliesToggle,
@@ -252,7 +276,115 @@ export class TableLensViewer {
 
   private visibleRows(): TableLensRow[] {
     const filtered = filterRows(this.data.rows, this.filter)
-    return sortRows(filtered, this.data.columns, this.sort)
+    const ranged = filterRowsByRange(filtered, this.rangeMin, this.rangeMax, this.rangeFilter)
+    return sortRows(ranged, this.data.columns, this.sort)
+  }
+
+  private mountRangeFilter(config: NormalizedRangeFilter): HTMLElement {
+    const wrap = el('div', {
+      className: 'tl-range-filter',
+      attrs: { role: 'group', 'aria-label': config.label },
+    })
+    wrap.appendChild(el('span', { className: 'tl-range-filter-label', text: config.label }))
+
+    const slider = el('div', { className: 'tl-range-slider' })
+    slider.appendChild(el('div', { className: 'tl-range-track', attrs: { 'aria-hidden': 'true' } }))
+    const fill = el('div', { className: 'tl-range-fill', attrs: { 'aria-hidden': 'true' } })
+    slider.appendChild(fill)
+
+    const fromInput = el('input', {
+      className: 'tl-range-input tl-range-input--from',
+      attrs: {
+        type: 'range',
+        min: String(config.min),
+        max: String(config.max),
+        step: String(config.step),
+        'aria-label': 'From',
+      },
+    }) as HTMLInputElement
+    const toInput = el('input', {
+      className: 'tl-range-input tl-range-input--to',
+      attrs: {
+        type: 'range',
+        min: String(config.min),
+        max: String(config.max),
+        step: String(config.step),
+        'aria-label': 'To',
+      },
+    }) as HTMLInputElement
+    fromInput.value = String(this.rangeMin)
+    toInput.value = String(this.rangeMax)
+
+    fromInput.addEventListener('input', () => {
+      const nextFrom = Math.min(Number(fromInput.value), this.rangeMax)
+      this.applyRangeFilter(nextFrom, this.rangeMax)
+    })
+    toInput.addEventListener('input', () => {
+      const nextTo = Math.max(Number(toInput.value), this.rangeMin)
+      this.applyRangeFilter(this.rangeMin, nextTo)
+    })
+    fromInput.addEventListener('pointerdown', () => this.raiseRangeThumb('from'))
+    toInput.addEventListener('pointerdown', () => this.raiseRangeThumb('to'))
+
+    slider.append(fromInput, toInput)
+    const readout = el('span', {
+      className: 'tl-range-readout',
+      attrs: { 'aria-live': 'polite' },
+      text: formatRangeReadout(this.rangeMin, this.rangeMax),
+    })
+    wrap.append(slider, readout)
+
+    this.rangeFromInput = fromInput
+    this.rangeToInput = toInput
+    this.rangeFillEl = fill
+    this.rangeReadoutEl = readout
+    this.syncRangeFilterUi()
+    return wrap
+  }
+
+  private raiseRangeThumb(which: 'from' | 'to'): void {
+    if (!this.rangeFromInput || !this.rangeToInput) return
+    this.rangeFromInput.style.zIndex = which === 'from' ? '5' : '3'
+    this.rangeToInput.style.zIndex = which === 'to' ? '5' : '4'
+  }
+
+  private syncRangeFilterUi(): void {
+    const config = this.rangeFilter
+    if (!config || !this.rangeFromInput || !this.rangeToInput || !this.rangeFillEl || !this.rangeReadoutEl) return
+    this.rangeFromInput.value = String(this.rangeMin)
+    this.rangeToInput.value = String(this.rangeMax)
+    this.rangeFromInput.setAttribute('aria-valuemin', String(config.min))
+    this.rangeFromInput.setAttribute('aria-valuemax', String(this.rangeMax))
+    this.rangeFromInput.setAttribute('aria-valuenow', String(this.rangeMin))
+    this.rangeToInput.setAttribute('aria-valuemin', String(this.rangeMin))
+    this.rangeToInput.setAttribute('aria-valuemax', String(config.max))
+    this.rangeToInput.setAttribute('aria-valuenow', String(this.rangeMax))
+    this.rangeReadoutEl.textContent = formatRangeReadout(this.rangeMin, this.rangeMax)
+
+    const span = config.max - config.min
+    const fromRatio = span === 0 ? 0 : (this.rangeMin - config.min) / span
+    const toRatio = span === 0 ? 1 : (this.rangeMax - config.min) / span
+    this.rangeFillEl.style.left = `calc(7px + (100% - 14px) * ${fromRatio})`
+    this.rangeFillEl.style.width = `calc((100% - 14px) * ${Math.max(0, toRatio - fromRatio)})`
+
+    const fromNearMax = this.rangeMin >= config.max - (span === 0 ? 0 : span * 0.5)
+    this.rangeFromInput.style.zIndex = fromNearMax ? '5' : '3'
+    this.rangeToInput.style.zIndex = fromNearMax ? '4' : '4'
+  }
+
+  private applyRangeFilter(nextMin: number, nextMax: number): void {
+    this.assertAlive()
+    const config = this.rangeFilter
+    if (!config) return
+    const [min, max] = clampRangePair(nextMin, nextMax, config)
+    const unchanged = min === this.rangeMin && max === this.rangeMax
+    this.rangeMin = min
+    this.rangeMax = max
+    this.syncRangeFilterUi()
+    if (unchanged) return
+    this.render()
+    this.emit('rangeFilterChange', { min, max })
+    this.emitFilterChange()
   }
 
   private scaleRows(visible: TableLensRow[]): TableLensRow[] {
@@ -338,10 +470,12 @@ export class TableLensViewer {
     this.modeBtn.textContent = this.mode === 'compact' ? 'Expanded' : 'Compact'
     this.syncScaleControl()
 
+    this.syncRangeFilterUi()
     const { groups, kinds } = collectCategories(this.data.rows)
-    const groupSelect = this.toolbarEl.querySelector('.tl-group-filter') as HTMLSelectElement
+    const groupSelect = this.groupFilterSelect
     const kindSelect = this.toolbarEl.querySelector('.tl-kind-filter') as HTMLSelectElement
     if (groupSelect) {
+      groupSelect.hidden = !this.showGroupFilter
       clearElement(groupSelect)
       groupSelect.appendChild(el('option', { attrs: { value: '' }, text: 'All groups' }))
       for (const g of groups) {
@@ -717,6 +851,11 @@ export class TableLensViewer {
     return { ...this.filter }
   }
 
+  getRangeFilter(): [number, number] | null {
+    if (!this.rangeFilter) return null
+    return [this.rangeMin, this.rangeMax]
+  }
+
   getMode(): TableLensMode {
     return this.mode
   }
@@ -783,6 +922,10 @@ export class TableLensViewer {
     this.anomaliesToggle.checked = !!this.filter.anomaliesOnly
     this.render()
     this.emitFilterChange()
+  }
+
+  setRangeFilter(min: number, max: number): void {
+    this.applyRangeFilter(min, max)
   }
 
   setMode(mode: TableLensMode): void {

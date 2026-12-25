@@ -42,6 +42,7 @@ export const GALLERY_DATASETS: GalleryDataset[] = [
     tags: ['motorsport', 'metrics', 'CC BY 4.0'],
     notes: [
       'Each row is one driver. Group is the debut decade; kind is nationality.',
+      'The Years slider keeps drivers whose careers overlap the selected interval, including careers that span decades.',
       'Win rate, points per start, and DNF rate are derived from career totals in the F1DB dump.',
       'The snapshot is the top 250 drivers by F1DB totalRaceStarts.',
     ],
