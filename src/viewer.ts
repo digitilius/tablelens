@@ -10,13 +10,25 @@ import {
   type TableLensFilterState,
   type TableLensMode,
   type TableLensRow,
+  type TableLensScaleMode,
+  type TableLensScaleScope,
   type TableLensSortState,
   type TableLensThemeName,
   type TableLensViewerOptions,
   type TableLensDiagnostics,
 } from './types.js'
-import { validateTableLensData, computeMetricMax } from './validate.js'
+import { validateTableLensData } from './validate.js'
 import { clearElement, el, severityClass } from './dom.js'
+import {
+  buildMetricScalePlan,
+  clippedBarTitle,
+  formatClipPercentileLabel,
+  isScaleMode,
+  metricValue,
+  normalizeClipPercentile,
+  scaleMetricValue,
+  type MetricScalePlan,
+} from './scale.js'
 
 type EventHandler<K extends keyof TableLensEventMap> = (payload: TableLensEventMap[K]) => void
 
@@ -57,6 +69,8 @@ export class TableLensViewer {
   private searchInput!: HTMLInputElement
   private anomaliesToggle!: HTMLInputElement
   private modeBtn!: HTMLButtonElement
+  private scaleControl!: HTMLElement
+  private scaleSelect!: HTMLSelectElement
   private eventLogEl: HTMLElement | null = null
 
   private data: TableLensDataset
@@ -65,10 +79,14 @@ export class TableLensViewer {
   private showToolbar: boolean
   private multiFocus: boolean
   private compactLabels: boolean
+  private scaleMode: TableLensScaleMode
+  private clipPercentile: number
+  private scaleScope: TableLensScaleScope
   private sort: TableLensSortState | null
   private filter: TableLensFilterState
   private selectedRowId: string | null
   private focalRowIds: Set<string>
+  private columnScales = new Map<string, MetricScalePlan>()
 
   private listeners = new Map<keyof TableLensEventMap, Set<EventHandler<keyof TableLensEventMap>>>()
   private keyHandler = (e: KeyboardEvent) => this.onKeyDown(e)
@@ -84,6 +102,9 @@ export class TableLensViewer {
     this.showToolbar = options.showToolbar ?? DEFAULT_TABLE_LENS_OPTIONS.showToolbar
     this.multiFocus = options.multiFocus ?? DEFAULT_TABLE_LENS_OPTIONS.multiFocus
     this.compactLabels = options.compactLabels ?? DEFAULT_TABLE_LENS_OPTIONS.compactLabels
+    this.scaleMode = isScaleMode(options.scaleMode) ? options.scaleMode : DEFAULT_TABLE_LENS_OPTIONS.scaleMode
+    this.clipPercentile = normalizeClipPercentile(options.clipPercentile)
+    this.scaleScope = options.scaleScope === 'all' ? 'all' : DEFAULT_TABLE_LENS_OPTIONS.scaleScope
     this.sort = options.sort ?? null
     this.filter = normalizeFilter(options.filter ?? EMPTY_FILTER)
     this.selectedRowId = options.selectedRowId ?? null
@@ -163,7 +184,32 @@ export class TableLensViewer {
       const v = kindFilter.value
       this.setFilter({ ...this.filter, kinds: v ? [v] : undefined })
     })
-    this.toolbarEl.append(this.searchInput, groupFilter, kindFilter, anomaliesLabel, this.anomaliesToggle, this.modeBtn)
+
+    this.scaleSelect = el('select', {
+      className: 'tl-scale-select',
+      attrs: { id: `${this.instanceId}-scale`, 'aria-label': 'Scale' },
+    }) as HTMLSelectElement
+    this.scaleSelect.addEventListener('change', () => {
+      const next = this.scaleSelect.value
+      if (isScaleMode(next)) this.setScaleMode(next)
+    })
+    const scaleLabel = el('label', {
+      className: 'tl-scale-label',
+      attrs: { for: `${this.instanceId}-scale` },
+      text: 'Scale',
+    })
+    this.scaleControl = el('div', { className: 'tl-scale-control' })
+    this.scaleControl.append(scaleLabel, this.scaleSelect)
+
+    this.toolbarEl.append(
+      this.searchInput,
+      groupFilter,
+      kindFilter,
+      anomaliesLabel,
+      this.anomaliesToggle,
+      this.scaleControl,
+      this.modeBtn,
+    )
     this.toolbarEl.dataset.tlGroupFilter = ''
     this.toolbarEl.dataset.tlKindFilter = ''
 
@@ -195,6 +241,41 @@ export class TableLensViewer {
     return sortRows(filtered, this.data.columns, this.sort)
   }
 
+  private scaleRows(visible: TableLensRow[]): TableLensRow[] {
+    return this.scaleScope === 'all' ? this.data.rows : visible
+  }
+
+  private hasMetricColumns(): boolean {
+    return this.data.columns.some((col) => col.type === 'metric')
+  }
+
+  private syncScaleControl(): void {
+    const clipLabel = formatClipPercentileLabel(this.clipPercentile)
+    clearElement(this.scaleSelect)
+    this.scaleSelect.append(
+      el('option', { attrs: { value: 'linear' }, text: 'Linear' }),
+      el('option', { attrs: { value: 'clipped' }, text: clipLabel }),
+      el('option', { attrs: { value: 'log' }, text: 'Log' }),
+    )
+    this.scaleSelect.value = this.scaleMode
+    this.scaleControl.hidden = !this.hasMetricColumns()
+  }
+
+  private rebuildColumnScales(visible: TableLensRow[]): void {
+    this.columnScales.clear()
+    const rows = this.scaleRows(visible)
+    for (const col of this.data.columns) {
+      if (col.type !== 'metric') continue
+      this.columnScales.set(col.id, buildMetricScalePlan(col, rows, this.scaleMode, this.clipPercentile))
+    }
+  }
+
+  private columnHasVisibleClippedRows(columnId: string, visible: TableLensRow[]): boolean {
+    const plan = this.columnScales.get(columnId)
+    if (!plan?.clipActive) return false
+    return visible.some((row) => scaleMetricValue(metricValue(row, columnId), plan).clipped)
+  }
+
   private isFocal(rowId: string): boolean {
     if (this.mode === 'expanded') return true
     return this.focalRowIds.has(rowId)
@@ -203,7 +284,10 @@ export class TableLensViewer {
   private render(): void {
     this.applyTheme()
     this.root.style.setProperty('--tl-col-count', String(this.data.columns.length))
+    this.root.setAttribute('data-tl-scale-mode', this.scaleMode)
+    this.container.setAttribute('data-tl-scale-mode', this.scaleMode)
     this.modeBtn.textContent = this.mode === 'compact' ? 'Expanded' : 'Compact'
+    this.syncScaleControl()
 
     const { groups, kinds } = collectCategories(this.data.rows)
     const groupSelect = this.toolbarEl.querySelector('.tl-group-filter') as HTMLSelectElement
@@ -227,6 +311,9 @@ export class TableLensViewer {
       }
     }
 
+    const rows = this.visibleRows()
+    this.rebuildColumnScales(rows)
+
     clearElement(this.headerEl)
     const labelHead = el('div', {
       className: 'tl-header-cell tl-header-label',
@@ -235,11 +322,18 @@ export class TableLensViewer {
     })
     this.headerEl.appendChild(labelHead)
     for (const col of this.data.columns) {
+      const plan = this.columnScales.get(col.id)
+      const cue = this.headerScaleCue(col.id, rows)
+      const title = cue ? `${col.label} — ${cue} scale` : col.label
       const cell = el('button', {
         className: 'tl-header-cell tl-header-metric',
-        attrs: { type: 'button', 'data-column-id': col.id, title: col.label },
-        text: col.label,
+        attrs: { type: 'button', 'data-column-id': col.id, title },
       })
+      cell.appendChild(el('span', { className: 'tl-header-label-text', text: col.label }))
+      if (cue) {
+        cell.appendChild(el('span', { className: 'tl-scale-cue', attrs: { title }, text: cue }))
+        cell.setAttribute('data-tl-scale', plan?.mode ?? this.scaleMode)
+      }
       if (this.sort?.columnId === col.id) {
         cell.classList.add('tl-sorted')
         cell.setAttribute('aria-sort', this.sort.direction === 'asc' ? 'ascending' : 'descending')
@@ -255,12 +349,21 @@ export class TableLensViewer {
     }
 
     clearElement(this.bodyEl)
-    const rows = this.visibleRows()
     this.emptyEl.hidden = rows.length > 0
 
     for (const row of rows) {
       this.bodyEl.appendChild(this.renderRow(row))
     }
+  }
+
+  private headerScaleCue(columnId: string, visible: TableLensRow[]): string | null {
+    const plan = this.columnScales.get(columnId)
+    if (!plan) return null
+    if (plan.mode === 'log') return 'log'
+    if (plan.mode === 'clipped' && this.columnHasVisibleClippedRows(columnId, visible)) {
+      return formatClipPercentileLabel(plan.clipPercentile)
+    }
+    return null
   }
 
   private renderRow(row: TableLensRow): HTMLElement {
@@ -314,13 +417,24 @@ export class TableLensViewer {
         attrs: { role: 'gridcell', 'data-column-id': col.id },
       })
       if (col.type === 'metric') {
-        const max = computeMetricMax(this.data, col.id, col.max)
-        const value = row.metrics[col.id] ?? 0
-        const pct = Math.min(100, Math.max(0, (value / max) * 100))
-        const track = el('div', { className: 'tl-bar-track' })
-        const bar = el('div', { className: 'tl-bar-fill' })
+        const plan = this.columnScales.get(col.id) ?? buildMetricScalePlan(col, [row], this.scaleMode, this.clipPercentile)
+        const value = metricValue(row, col.id)
+        const scaled = scaleMetricValue(value, plan)
+        const track = el('div', {
+          className: `tl-bar-track${scaled.clipped ? ' tl-bar-track--clipped' : ''}`,
+        })
+        const bar = el('div', {
+          className: `tl-bar-fill${scaled.clipped ? ' tl-bar-clipped' : ''}`,
+        })
         if (col.accent) bar.style.setProperty('--tl-bar-accent', col.accent)
-        bar.style.width = `${pct}%`
+        bar.style.width = `${scaled.pct}%`
+        if (scaled.clipped) {
+          const clipTitle = clippedBarTitle(value, plan.cap, plan.clipPercentile)
+          bar.setAttribute('data-tl-clipped', 'true')
+          bar.setAttribute('title', clipTitle)
+          cell.setAttribute('data-tl-clipped', 'true')
+          cell.setAttribute('title', clipTitle)
+        }
         track.appendChild(bar)
         cell.appendChild(track)
         if (focal) {
@@ -350,7 +464,8 @@ export class TableLensViewer {
           )
         }
         cell.appendChild(markers)
-        cell.title = rowAnomalies.map((a) => formatAnomaly(a)).join('; ')
+        const anomalyTitle = rowAnomalies.map((a) => formatAnomaly(a)).join('; ')
+        cell.title = cell.title ? `${cell.title}; ${anomalyTitle}` : anomalyTitle
       }
       rowEl.appendChild(cell)
     }
@@ -510,6 +625,18 @@ export class TableLensViewer {
     return this.theme
   }
 
+  getScaleMode(): TableLensScaleMode {
+    return this.scaleMode
+  }
+
+  getClipPercentile(): number {
+    return this.clipPercentile
+  }
+
+  getScaleScope(): TableLensScaleScope {
+    return this.scaleScope
+  }
+
   getDiagnostics(): TableLensDiagnostics {
     const visible = this.visibleRows()
     return {
@@ -522,6 +649,9 @@ export class TableLensViewer {
       focalRowIds: this.getFocalRowIds(),
       visibleCount: visible.length,
       totalCount: this.data.rows.length,
+      scaleMode: this.scaleMode,
+      clipPercentile: this.clipPercentile,
+      scaleScope: this.scaleScope,
     }
   }
 
@@ -565,6 +695,14 @@ export class TableLensViewer {
     }
     this.render()
     this.emit('modeChange', { mode })
+  }
+
+  setScaleMode(mode: TableLensScaleMode): void {
+    this.assertAlive()
+    if (!isScaleMode(mode) || this.scaleMode === mode) return
+    this.scaleMode = mode
+    this.render()
+    this.emit('scaleChange', { scaleMode: mode })
   }
 
   setTheme(theme: TableLensThemeName): void {
@@ -612,6 +750,7 @@ export class TableLensViewer {
     }
     delete this.container.dataset.tablelensInstance
     this.container.removeAttribute('data-tl-theme')
+    this.container.removeAttribute('data-tl-scale-mode')
     this.container.classList.remove('tl-viewer-host')
     clearElement(this.container)
     this.listeners.clear()

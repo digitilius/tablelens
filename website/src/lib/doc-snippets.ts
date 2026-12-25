@@ -15,7 +15,8 @@ export const THEME_SNIPPET = `const viewer = new TableLensViewer({
 })
 
 viewer.setTheme('minimal')
-viewer.setMode('expanded')`
+viewer.setMode('expanded')
+viewer.setScaleMode('clipped')`
 
 export const FILTER_SNIPPET = `viewer.setFilter({
   query: 'hamilton',

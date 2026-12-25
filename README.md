@@ -36,7 +36,8 @@ const viewer = new TableLensViewer({
 
 - **Focus + context:** compact rows show 11px labels, muted text/category values, and micro-bars; click or keyboard navigation expands focal rows. Pass `compactLabels: false` for 8px bar-only strips.
 - **Sort & filter:** column header sort cycles, toolbar search, group/kind filters, anomalies-only.
-- **Events:** `selectionChange`, `rowActivate`, `focusChange`, `sortChange`, `filterChange`, `modeChange`.
+- **Bar scaling:** `scaleMode` of `linear` (default), `clipped` (P95 winsorized cap), or `log` (`log1p`). `scaleScope: 'visible'` (default) recalculates bars from the currently filtered rows. Per-column `scale` overrides the viewer mode.
+- **Events:** `selectionChange`, `rowActivate`, `focusChange`, `sortChange`, `filterChange`, `modeChange`, `scaleChange`.
 - **Themes:** `light`, `dark`, `minimal` via `data-tl-theme` and `--tl-*` CSS variables (VS Code webview friendly).
 - **Strict CSP:** DOM built with `createElement`/`textContent`; dynamic bar widths via CSSOM only.
 

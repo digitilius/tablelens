@@ -2,6 +2,7 @@ import {
   TableLensViewer,
   type TableLensDataset,
   type TableLensMode,
+  type TableLensScaleMode,
   type TableLensThemeName,
 } from '@digitilius/tablelens'
 
@@ -20,6 +21,7 @@ const EVENT_NAMES = [
   'sortChange',
   'filterChange',
   'modeChange',
+  'scaleChange',
 ] as const
 
 function isTheme(value: string): value is TableLensThemeName {
@@ -30,6 +32,10 @@ function isMode(value: string): value is TableLensMode {
   return value === 'compact' || value === 'expanded'
 }
 
+function isScaleMode(value: string): value is TableLensScaleMode {
+  return value === 'linear' || value === 'clipped' || value === 'log'
+}
+
 export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHandle> {
   const presetSelect = root.querySelector<HTMLSelectElement>('[data-preset-select]')!
   const fileInput = root.querySelector<HTMLInputElement>('[data-file-input]')!
@@ -38,6 +44,7 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
   const errorEl = root.querySelector<HTMLElement>('[data-dataset-error]')!
   const themeSelect = root.querySelector<HTMLSelectElement>('[data-theme-select]')!
   const modeSelect = root.querySelector<HTMLSelectElement>('[data-mode-select]')!
+  const scaleSelect = root.querySelector<HTMLSelectElement>('[data-scale-select]')!
   const stage = root.querySelector<HTMLElement>('[data-stage]')!
   const status = root.querySelector<HTMLElement>('[data-status]')!
   const eventLog = root.querySelector<HTMLElement>('[data-event-log]')!
@@ -75,16 +82,22 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
     viewer?.destroy()
     const theme = isTheme(themeSelect.value) ? themeSelect.value : mapSiteThemeToViewer(getSiteTheme())
     const mode = isMode(modeSelect.value) ? modeSelect.value : 'compact'
+    const scaleMode = isScaleMode(scaleSelect.value) ? scaleSelect.value : 'linear'
     viewer = new TableLensViewer({
       container: stage,
       data,
       theme,
       mode,
+      scaleMode,
       multiFocus: true,
     })
     for (const event of EVENT_NAMES) {
       viewer.on(event, (payload) => {
         logEvent(event, payload)
+        if (event === 'scaleChange' && payload && typeof payload === 'object' && 'scaleMode' in payload) {
+          const next = (payload as { scaleMode: string }).scaleMode
+          if (isScaleMode(next)) scaleSelect.value = next
+        }
         refreshDiagnostics()
       })
     }
@@ -144,6 +157,11 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
 
   modeSelect.addEventListener('change', () => {
     if (viewer && isMode(modeSelect.value)) viewer.setMode(modeSelect.value)
+    refreshDiagnostics()
+  })
+
+  scaleSelect.addEventListener('change', () => {
+    if (viewer && isScaleMode(scaleSelect.value)) viewer.setScaleMode(scaleSelect.value)
     refreshDiagnostics()
   })
 
