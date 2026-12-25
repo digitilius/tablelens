@@ -23,6 +23,8 @@ test.describe('Digitilius TableLens website', () => {
     await waitForViewer(page)
     await expect(page.getByRole('heading', { name: 'Digitilius TableLens' })).toBeVisible()
     await expect(page.locator('.tl-row')).toHaveCount(250)
+    await expect(page.locator('.tl-range-readout')).toHaveText('1950–2026')
+    await expect(page.locator('.tl-group-filter')).toBeHidden()
 
     await page.locator('.tl-header-cell[data-column-id="wins"]').click()
     await expect(page.locator('.tl-header-cell[data-column-id="wins"]')).toHaveClass(/tl-sorted/)
@@ -48,12 +50,16 @@ test.describe('Digitilius TableLens website', () => {
     await expect(page.getByRole('heading', { name: 'Formula 1 All-Time Drivers' })).toBeVisible()
     await expect(page.getByText('EXTRAORDINARY_WIN_RATE')).toBeVisible()
     await expect(page.locator('.tl-row')).toHaveCount(250)
+    await expect(page.locator('.tl-range-filter-label')).toHaveText('Years')
+    await expect(page.locator('.tl-range-readout')).toHaveText('1950–2026')
 
     await page.goto('/gallery/jmix-framework')
     await waitForViewer(page)
     await expect(page.getByRole('heading', { name: 'Jmix Framework' })).toBeVisible()
     await expect(page.getByText('OVERSIZED_HIGH_COUPLING')).toBeVisible()
     await expect(page.locator('.tl-row')).toHaveCount(250)
+    await expect(page.locator('.tl-range-filter')).toHaveCount(0)
+    await expect(page.locator('.tl-group-filter')).toBeVisible()
     await page.locator('.tl-scale-select').selectOption('clip:99')
     await expect(page.locator('.tl-header-cell[data-column-id="loc"] .tl-scale-cue')).toHaveText('P99')
     const jmixRow = page.locator(

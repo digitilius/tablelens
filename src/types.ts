@@ -68,10 +68,24 @@ export interface TableLensFilterState {
   anomaliesOnly?: boolean
 }
 
+export interface TableLensRangeFilter {
+  label?: string
+  min: number
+  max: number
+  step?: number
+  initialMin?: number
+  initialMax?: number
+  getRange: (row: TableLensRow) => [number, number] | null
+}
+
 export interface TableLensOptions {
   theme?: TableLensThemeName
   mode?: TableLensMode
   showToolbar?: boolean
+  /** Show the discrete group dropdown. Default `true`. Row group color ticks stay visible when this is `false`. */
+  showGroupFilter?: boolean
+  /** Optional dual-handle numeric range filter rendered in the toolbar. */
+  rangeFilter?: TableLensRangeFilter
   multiFocus?: boolean
   /** Show compact-row labels and text/category values. Default true. Set false for 8px bar-only strips. */
   compactLabels?: boolean
@@ -140,6 +154,11 @@ export interface TableLensFilterChangePayload {
   totalCount: number
 }
 
+export interface TableLensRangeFilterChangePayload {
+  min: number
+  max: number
+}
+
 export interface TableLensModeChangePayload {
   mode: TableLensMode
 }
@@ -155,6 +174,7 @@ export interface TableLensEventMap {
   focusChange: TableLensFocusChangePayload
   sortChange: TableLensSortChangePayload
   filterChange: TableLensFilterChangePayload
+  rangeFilterChange: TableLensRangeFilterChangePayload
   modeChange: TableLensModeChangePayload
   scaleChange: TableLensScaleChangePayload
   destroyed: undefined
@@ -165,12 +185,21 @@ export type TableLensEventName = keyof TableLensEventMap
 export const DEFAULT_TABLE_LENS_OPTIONS: Required<
   Pick<
     TableLensOptions,
-    'theme' | 'mode' | 'showToolbar' | 'multiFocus' | 'compactLabels' | 'scaleMode' | 'clipPercentile' | 'scaleScope'
+    | 'theme'
+    | 'mode'
+    | 'showToolbar'
+    | 'showGroupFilter'
+    | 'multiFocus'
+    | 'compactLabels'
+    | 'scaleMode'
+    | 'clipPercentile'
+    | 'scaleScope'
   >
 > = {
   theme: 'light',
   mode: 'compact',
   showToolbar: true,
+  showGroupFilter: true,
   multiFocus: false,
   compactLabels: true,
   scaleMode: 'linear',

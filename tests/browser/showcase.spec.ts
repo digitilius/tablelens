@@ -14,6 +14,8 @@ test.describe('showcase demo', () => {
     await expect(page.locator('#dataset-attribution')).toContainText('F1DB')
     await expect(page.locator('[data-row-id="lewis-hamilton"]')).toBeVisible()
     await expect(page.locator('.tl-row')).toHaveCount(250)
+    await expect(page.locator('.tl-range-readout')).toHaveText('1950–2026')
+    await expect(page.locator('.tl-group-filter')).toBeHidden()
   })
 
   test('compact rows are shorter than focal row', async ({ page }) => {

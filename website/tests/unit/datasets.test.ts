@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import { validateTableLensData } from '@digitilius/tablelens'
 import { GALLERY_DATASETS, getGalleryDataset } from '../../src/lib/datasets'
+import { f1CareerRange, f1RangeFilter, f1YearBounds } from '../../src/lib/f1-range'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -21,6 +22,10 @@ describe('gallery datasets', () => {
     expect(raw.attribution).toContain('F1DB')
     expect(raw.attribution).toContain('CC BY 4.0')
     expect(data.rows.some((r) => r.id === 'lewis-hamilton')).toBe(true)
+    expect(f1YearBounds(data)).toEqual({ min: 1950, max: 2026 })
+    const alonso = data.rows.find((r) => r.id === 'fernando-alonso')
+    expect(alonso && f1CareerRange(alonso)).toEqual([2001, 2026])
+    expect(f1RangeFilter(data)?.label).toBe('Years')
   })
 
   it('validates the Jmix snapshot served to the site', () => {

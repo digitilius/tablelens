@@ -60,9 +60,10 @@ const CLEANUP_SNIPPET = `viewer.destroy()`
       <h2>Mount <code>TableLensViewer</code></h2>
       <p>
         Pass a live <code>HTMLElement</code> container and the dataset. Optional fields include
-        <code>theme</code>, <code>mode</code>, <code>showToolbar</code>, <code>multiFocus</code>,
-        <code>compactLabels</code>, <code>rowActionLabel</code>, <code>scaleMode</code>, <code>clipPercentile</code>,
-        <code>scaleScope</code>, <code>sort</code>, and <code>filter</code>.
+        <code>theme</code>, <code>mode</code>, <code>showToolbar</code>, <code>showGroupFilter</code>,
+        <code>rangeFilter</code>, <code>multiFocus</code>, <code>compactLabels</code>, <code>rowActionLabel</code>,
+        <code>scaleMode</code>, <code>clipPercentile</code>, <code>scaleScope</code>, <code>sort</code>, and
+        <code>filter</code>. Call <code>setRangeFilter(min, max)</code> or <code>getRangeFilter()</code> after mount.
       </p>
       <CodeBlock code={QUICK_START_SNIPPET} />
     </li>

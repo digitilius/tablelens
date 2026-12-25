@@ -5,6 +5,7 @@ import {
   type TableLensThemeName,
 } from '@digitilius/tablelens'
 import '@digitilius/tablelens/style.css'
+import { f1RangeFilter, isFormula1DatasetUrl } from '../lib/f1-range'
 import { THEME_EVENT } from '../lib/site'
 import { getSiteTheme, mapSiteThemeToViewer } from './theme-init'
 
@@ -85,6 +86,8 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
     if (!res.ok) throw new Error(`Failed to load ${datasetUrl}: ${res.status}`)
     const data = asDataset(await res.json())
     const isJmix = datasetUrl.includes('jmix-metrics')
+    const isF1 = isFormula1DatasetUrl(datasetUrl)
+    const rangeFilter = isF1 ? f1RangeFilter(data) : null
     viewer = new TableLensViewer({
       container: stage,
       data,
@@ -92,6 +95,8 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
       mode: 'compact',
       multiFocus: true,
       rowActionLabel: isJmix ? 'GitHub ↗' : false,
+      showGroupFilter: rangeFilter ? false : true,
+      rangeFilter: rangeFilter ?? undefined,
     })
     if (isJmix) {
       viewer.on('rowActivate', ({ row }) => {

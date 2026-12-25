@@ -68,7 +68,10 @@ const toc = [
     <p>
       Filter state may include <code>query</code> (label, group, kind, and stringified values),
       <code>groups</code>, <code>kinds</code>, and <code>anomaliesOnly</code>. The default toolbar exposes search,
-      group and kind selects, the anomalies checkbox, a Scale control, and a compact/expanded toggle.
+      group and kind selects, the anomalies checkbox, a Scale control, and a compact/expanded toggle. Optional
+      <code>rangeFilter</code> adds a dual-handle numeric slider; a row stays visible when its
+      <code>getRange</code> interval overlaps the active thumbs. Set <code>showGroupFilter: false</code> to replace
+      the discrete group dropdown with that slider.
     </p>
   </section>
 
