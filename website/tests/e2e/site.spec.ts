@@ -29,7 +29,7 @@ test.describe('Digitilius TableLens website', () => {
     await page.locator('.tl-header-cell[data-column-id="wins"]').click()
     await expect(page.locator('.tl-header-cell[data-column-id="wins"]')).toHaveClass(/tl-sorted/)
 
-    await page.locator('.tl-search').fill('Hamilton')
+    await page.locator('.tl-search').fill('Lewis Hamilton')
     await expect(page.locator('.tl-row')).toHaveCount(1)
     await expect(page.locator('.tl-row')).toHaveAttribute('data-row-id', 'lewis-hamilton')
 
