@@ -1,0 +1,36 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro'
+import { DOCS_INDEX_COPY } from '../../../lib/copy'
+import { withLocale } from '../../../lib/i18n'
+
+const copy = DOCS_INDEX_COPY.ru
+---
+
+<DocsLayout title={copy.title} description={copy.description} path="/ru/docs/">
+  <h1>{copy.heading}</h1>
+  <p class="lede">
+    <strong>@digitilius/tablelens</strong> — библиотека TypeScript/DOM без фреймворка для таблиц focus+context.
+    Установите её из npm, подключите таблицу стилей, проверьте набор данных и смонтируйте <code>TableLensViewer</code>.
+  </p>
+  <p>
+    Документация описывает публичный API v0.1.0, экспортируемый из <code>src/index.ts</code>. Библиотека
+    распространяется как open source по Apache-2.0 и не имеет runtime-зависимостей.
+  </p>
+
+  <div class="docs-card-grid">
+    {copy.cards.map((card) => (
+      <a class="docs-card" href={withLocale(card.href, 'ru')}>
+        <h2>{card.title}</h2>
+        <p>
+          {card.href === '/docs/api' ? (
+            <>
+              <code>TableLensViewer</code>, валидаторы, типы, события и токены <code>--tl-*</code>.
+            </>
+          ) : (
+            card.body
+          )}
+        </p>
+      </a>
+    ))}
+  </div>
+</DocsLayout>

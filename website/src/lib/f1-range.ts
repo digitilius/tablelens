@@ -25,11 +25,11 @@ export function f1YearBounds(data: TableLensDataset): { min: number; max: number
   return { min, max }
 }
 
-export function f1RangeFilter(data: TableLensDataset): TableLensRangeFilter | null {
+export function f1RangeFilter(data: TableLensDataset, label = 'Years'): TableLensRangeFilter | null {
   const bounds = f1YearBounds(data)
   if (!bounds) return null
   return {
-    label: 'Years',
+    label,
     min: bounds.min,
     max: bounds.max,
     getRange: f1CareerRange,

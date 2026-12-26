@@ -8,6 +8,7 @@ import {
   type NormalizedRangeFilter,
 } from './range-filter.js'
 import { createInstanceId } from './instance-id.js'
+import { resolveTableLensLabels } from './labels.js'
 import { nextSortState, sortRows } from './sort.js'
 import {
   DEFAULT_TABLE_LENS_OPTIONS,
@@ -15,6 +16,7 @@ import {
   type TableLensDataset,
   type TableLensEventMap,
   type TableLensFilterState,
+  type TableLensLabels,
   type TableLensMode,
   type TableLensRow,
   type TableLensScaleMode,
@@ -112,6 +114,7 @@ export class TableLensViewer {
   private scaleMode: TableLensScaleMode
   private clipPercentile: number
   private scaleScope: TableLensScaleScope
+  private labels: TableLensLabels
   private sort: TableLensSortState | null
   private filter: TableLensFilterState
   private selectedRowId: string | null
@@ -140,6 +143,7 @@ export class TableLensViewer {
     this.scaleMode = isScaleMode(options.scaleMode) ? options.scaleMode : DEFAULT_TABLE_LENS_OPTIONS.scaleMode
     this.clipPercentile = normalizeClipPercentile(options.clipPercentile)
     this.scaleScope = options.scaleScope === 'all' ? 'all' : DEFAULT_TABLE_LENS_OPTIONS.scaleScope
+    this.labels = resolveTableLensLabels(options.labels)
     this.sort = options.sort ?? null
     this.filter = normalizeFilter(options.filter ?? EMPTY_FILTER)
     this.selectedRowId = options.selectedRowId ?? null
@@ -181,7 +185,11 @@ export class TableLensViewer {
 
     this.searchInput = el('input', {
       className: 'tl-search',
-      attrs: { type: 'search', placeholder: 'Search rows…', 'aria-label': 'Search' },
+      attrs: {
+        type: 'search',
+        placeholder: this.labels.searchPlaceholder,
+        'aria-label': this.labels.searchAria,
+      },
     }) as HTMLInputElement
     this.searchInput.value = this.filter.query ?? ''
     this.searchInput.addEventListener('input', () => {
@@ -197,13 +205,13 @@ export class TableLensViewer {
     })
     const anomaliesLabel = el('label', {
       attrs: { for: `${this.instanceId}-anomalies` },
-      text: 'Anomalies only',
+      text: this.labels.anomaliesOnly,
     })
 
     this.modeBtn = el('button', {
       className: 'tl-mode-btn',
       attrs: { type: 'button' },
-      text: this.mode === 'compact' ? 'Expanded' : 'Compact',
+      text: this.mode === 'compact' ? this.labels.modeExpanded : this.labels.modeCompact,
     })
     this.modeBtn.addEventListener('click', () => {
       this.setMode(this.mode === 'compact' ? 'expanded' : 'compact')
@@ -211,10 +219,13 @@ export class TableLensViewer {
 
     this.groupFilterSelect = el('select', {
       className: 'tl-group-filter',
-      attrs: { 'aria-label': 'Filter by group' },
+      attrs: { 'aria-label': this.labels.groupFilterAria },
     }) as HTMLSelectElement
     this.groupFilterSelect.hidden = !this.showGroupFilter
-    const kindFilter = el('select', { className: 'tl-kind-filter', attrs: { 'aria-label': 'Filter by kind' } })
+    const kindFilter = el('select', {
+      className: 'tl-kind-filter',
+      attrs: { 'aria-label': this.labels.kindFilterAria },
+    })
     this.groupFilterSelect.addEventListener('change', () => {
       const v = this.groupFilterSelect.value
       this.setFilter({ ...this.filter, groups: v ? [v] : undefined })
@@ -226,7 +237,7 @@ export class TableLensViewer {
 
     this.scaleSelect = el('select', {
       className: 'tl-scale-select',
-      attrs: { id: `${this.instanceId}-scale`, 'aria-label': 'Scale' },
+      attrs: { id: `${this.instanceId}-scale`, 'aria-label': this.labels.scaleLabel },
     }) as HTMLSelectElement
     this.scaleSelect.addEventListener('change', () => {
       this.applyToolbarScale(this.scaleSelect.value)
@@ -234,7 +245,7 @@ export class TableLensViewer {
     const scaleLabel = el('label', {
       className: 'tl-scale-label',
       attrs: { for: `${this.instanceId}-scale` },
-      text: 'Scale',
+      text: this.labels.scaleLabel,
     })
     this.scaleControl = el('div', { className: 'tl-scale-control' })
     this.scaleControl.append(scaleLabel, this.scaleSelect)
@@ -256,7 +267,7 @@ export class TableLensViewer {
     this.bodyEl = el('div', { className: 'tl-body', attrs: { role: 'rowgroup' } })
     scroll.append(this.headerEl, this.bodyEl)
 
-    this.emptyEl = el('div', { className: 'tl-empty', text: 'No rows match the current filters.' })
+    this.emptyEl = el('div', { className: 'tl-empty', text: this.labels.emptyState })
     this.emptyEl.hidden = true
 
     this.root.append(this.toolbarEl, scroll, this.emptyEl)
@@ -299,7 +310,7 @@ export class TableLensViewer {
         min: String(config.min),
         max: String(config.max),
         step: String(config.step),
-        'aria-label': 'From',
+        'aria-label': this.labels.rangeFromAria,
       },
     }) as HTMLInputElement
     const toInput = el('input', {
@@ -309,7 +320,7 @@ export class TableLensViewer {
         min: String(config.min),
         max: String(config.max),
         step: String(config.step),
-        'aria-label': 'To',
+        'aria-label': this.labels.rangeToAria,
       },
     }) as HTMLInputElement
     fromInput.value = String(this.rangeMin)
@@ -403,7 +414,7 @@ export class TableLensViewer {
     clipOptions.sort((a, b) => b - a)
 
     clearElement(this.scaleSelect)
-    this.scaleSelect.append(el('option', { attrs: { value: 'linear' }, text: 'Linear' }))
+    this.scaleSelect.append(el('option', { attrs: { value: 'linear' }, text: this.labels.scaleLinear }))
     for (const percentile of clipOptions) {
       this.scaleSelect.append(
         el('option', {
@@ -412,7 +423,7 @@ export class TableLensViewer {
         }),
       )
     }
-    this.scaleSelect.append(el('option', { attrs: { value: 'log' }, text: 'Log' }))
+    this.scaleSelect.append(el('option', { attrs: { value: 'log' }, text: this.labels.scaleLog }))
     this.scaleSelect.value = this.scaleMode === 'clipped' ? clipSelectValue(this.clipPercentile) : this.scaleMode
     this.scaleControl.hidden = !this.hasMetricColumns()
   }
@@ -467,7 +478,7 @@ export class TableLensViewer {
     this.root.style.setProperty('--tl-col-count', String(this.data.columns.length))
     this.root.setAttribute('data-tl-scale-mode', this.scaleMode)
     this.container.setAttribute('data-tl-scale-mode', this.scaleMode)
-    this.modeBtn.textContent = this.mode === 'compact' ? 'Expanded' : 'Compact'
+    this.modeBtn.textContent = this.mode === 'compact' ? this.labels.modeExpanded : this.labels.modeCompact
     this.syncScaleControl()
 
     this.syncRangeFilterUi()
@@ -477,7 +488,7 @@ export class TableLensViewer {
     if (groupSelect) {
       groupSelect.hidden = !this.showGroupFilter
       clearElement(groupSelect)
-      groupSelect.appendChild(el('option', { attrs: { value: '' }, text: 'All groups' }))
+      groupSelect.appendChild(el('option', { attrs: { value: '' }, text: this.labels.allGroups }))
       for (const g of groups) {
         const opt = el('option', { attrs: { value: g }, text: g })
         if (this.filter.groups?.includes(g)) opt.selected = true
@@ -486,7 +497,7 @@ export class TableLensViewer {
     }
     if (kindSelect) {
       clearElement(kindSelect)
-      kindSelect.appendChild(el('option', { attrs: { value: '' }, text: 'All kinds' }))
+      kindSelect.appendChild(el('option', { attrs: { value: '' }, text: this.labels.allKinds }))
       for (const k of kinds) {
         const opt = el('option', { attrs: { value: k }, text: k })
         if (this.filter.kinds?.includes(k)) opt.selected = true
@@ -500,8 +511,8 @@ export class TableLensViewer {
     clearElement(this.headerEl)
     const labelHead = el('div', {
       className: 'tl-header-cell tl-header-label',
-      attrs: { title: 'Row' },
-      text: 'Row',
+      attrs: { title: this.labels.rowHeader },
+      text: this.labels.rowHeader,
     })
     this.headerEl.appendChild(labelHead)
     for (const col of this.data.columns) {
@@ -567,7 +578,7 @@ export class TableLensViewer {
       if (this.mode === 'compact') {
         const collapse = el('button', {
           className: 'tl-collapse-btn',
-          attrs: { type: 'button', 'aria-label': 'Collapse row', title: 'Collapse row' },
+          attrs: { type: 'button', 'aria-label': this.labels.collapseRowAria, title: this.labels.collapseRowAria },
           text: '×',
         })
         collapse.addEventListener('click', (e) => {
@@ -932,7 +943,7 @@ export class TableLensViewer {
     this.assertAlive()
     if (this.mode === mode) return
     this.mode = mode
-    this.modeBtn.textContent = mode === 'compact' ? 'Expanded' : 'Compact'
+    this.modeBtn.textContent = mode === 'compact' ? this.labels.modeExpanded : this.labels.modeCompact
     if (mode === 'expanded') {
       /* focal set ignored visually */
     }

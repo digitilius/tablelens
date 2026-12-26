@@ -1,11 +1,31 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro'
+import { UI, localeFromPath, withLocale } from '../lib/i18n'
+
+const locale = localeFromPath(Astro.url.pathname)
+const ui = UI[locale]
 ---
 
-<BaseLayout title="Not found" description="The requested Digitilius TableLens page could not be found." path="/404">
-  <div class="placeholder-page">
-    <h1>Page not found</h1>
-    <p class="lede">That URL is not part of the static site, or it may have moved.</p>
-    <p><a class="btn btn--primary" href="/">Back to Home</a></p>
+<BaseLayout title={ui.notFoundTitle} description={ui.notFoundDescription} path="/404">
+  <div class="placeholder-page" data-not-found>
+    <h1 data-not-found-heading>{ui.notFoundHeading}</h1>
+    <p class="lede" data-not-found-body>{ui.notFoundBody}</p>
+    <p><a class="btn btn--primary" data-not-found-home href={withLocale('/', locale)}>{ui.notFoundHome}</a></p>
   </div>
 </BaseLayout>
+
+<script>
+  const path = window.location.pathname
+  if (path === '/ru' || path.startsWith('/ru/')) {
+    document.documentElement.lang = 'ru'
+    const heading = document.querySelector('[data-not-found-heading]')
+    const body = document.querySelector('[data-not-found-body]')
+    const home = document.querySelector('[data-not-found-home]')
+    if (heading) heading.textContent = 'Страница не найдена'
+    if (body) body.textContent = 'Этого адреса нет на статическом сайте, либо страница была перемещена.'
+    if (home instanceof HTMLAnchorElement) {
+      home.href = '/ru/'
+      home.textContent = 'На главную'
+    }
+  }
+</script>

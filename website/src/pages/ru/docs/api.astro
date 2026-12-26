@@ -1,0 +1,253 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro'
+import CodeBlock from '../../../components/CodeBlock.astro'
+import { withLocale } from '../../../lib/i18n'
+
+const toc = [
+  { id: 'exports', label: 'Экспорт пакета' },
+  { id: 'viewer', label: 'TableLensViewer' },
+  { id: 'validate', label: 'validateTableLensData' },
+  { id: 'error', label: 'TableLensError' },
+  { id: 'defaults', label: 'DEFAULT_TABLE_LENS_OPTIONS' },
+  { id: 'model', label: 'Модель данных' },
+  { id: 'events', label: 'События' },
+  { id: 'scaling', label: 'Масштабирование' },
+  { id: 'theming', label: 'Темы' },
+  { id: 'csp', label: 'CSP' },
+]
+
+const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
+--tl-header-bg, --tl-row-bg, --tl-focal-bg, --tl-row-hover,
+--tl-row-selected, --tl-selected-fg, --tl-bar-track, --tl-bar-fill,
+--tl-bar-accent, --tl-accent, --tl-button-bg, --tl-button-fg,
+--tl-badge-bg, --tl-badge-fg, --tl-input-bg, --tl-compact-height,
+--tl-compact-row-height, --tl-focal-min-height, --tl-font-family, --tl-font-size, --tl-col-count`
+---
+
+<DocsLayout
+  title="Справочник API"
+  description="Публичный API Digitilius TableLens v0.1.0: TableLensViewer, validateTableLensData, TableLensError, модель данных, события и токены --tl-*."
+  path="/ru/docs/api/"
+  toc={toc}
+>
+  <h1>Справочник API</h1>
+  <p class="lede">
+    Публичная поверхность <code>@digitilius/tablelens</code> v0.1.0, соответствующая <code>src/index.ts</code> и
+    <code>dist/tablelens.d.ts</code>.
+  </p>
+
+  <section class="api-section" id="exports">
+    <h2>Экспорт пакета</h2>
+    <p>Значения:</p>
+    <p>
+      <code>TableLensViewer</code>, <code>validateTableLensData</code>, <code>TableLensError</code>,
+      <code>DEFAULT_TABLE_LENS_OPTIONS</code>, <code>DEFAULT_TABLE_LENS_LABELS</code>
+    </p>
+    <p>Типы:</p>
+    <p>
+      <code>TableLensErrorCode</code>, <code>TableLensDataset</code>, <code>TableLensColumn</code>,
+      <code>TableLensRow</code>, <code>TableLensAnomaly</code>, <code>TableLensOptions</code>,
+      <code>TableLensSortState</code>, <code>TableLensFilterState</code>,
+      <code>TableLensRangeFilter</code>, <code>TableLensLabels</code>,
+      <code>TableLensMode</code>,
+      <code>TableLensThemeName</code>, <code>TableLensScaleMode</code>, <code>TableLensScaleScope</code>,
+      <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
+      <code>TableLensEventMap</code> и типы полезной нагрузки отдельных событий.
+    </p>
+    <p>Таблица стилей: <code>@digitilius/tablelens/style.css</code>.</p>
+  </section>
+
+  <section class="api-section" id="viewer">
+    <h2><span class="api-symbol">TableLensViewer</span></h2>
+    <p class="api-kind">Класс</p>
+    <p>
+      Создаётся с <code>TableLensViewerOptions</code>: обязательные <code>container</code> и <code>data</code>, плюс
+      необязательные тема, режим, панель, фильтр групп, диапазонный фильтр, мультифокус, компактные подписи, подпись
+      действия строки, <code>labels</code>, режим шкалы, процентиль отсечения, область шкалы, выделение, сортировка и
+      фильтр.
+    </p>
+    <ul class="api-member-list">
+      <li><code>on(event, handler)</code> / <code>off(event, handler)</code> — подписка на события просмотрщика.</li>
+      <li><code>setData(data)</code>, <code>setSort(sort)</code>, <code>setFilter(filter)</code></li>
+      <li><code>setRangeFilter(min, max)</code> — ограничить активный интервал двух ручек и заново отфильтровать строки.</li>
+      <li>
+        <code>setMode(mode)</code>, <code>setTheme(theme)</code>, <code>setScaleMode(mode)</code>,
+        <code>setClipPercentile(percentile)</code>
+      </li>
+      <li><code>focusRow(rowId, opts?)</code>, <code>clearFocalRows()</code></li>
+      <li>
+        <code>getSelection()</code>, <code>getFocalRowIds()</code>, <code>getSort()</code>,
+        <code>getFilter()</code>, <code>getRangeFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>,
+        <code>getScaleMode()</code>,
+        <code>getClipPercentile()</code>, <code>getScaleScope()</code>, <code>getDiagnostics()</code>
+      </li>
+      <li><code>destroy()</code> — размонтировать и снять слушатели. Дальнейшие вызовы бросают <code>DESTROYED</code>.</li>
+      <li><code>attachDemoEventLog(element)</code> — необязательный помощник, который добавляет строки событий; используется в демо.</li>
+    </ul>
+  </section>
+
+  <section class="api-section" id="validate">
+    <h2><span class="api-symbol">validateTableLensData</span></h2>
+    <p class="api-kind">Функция</p>
+    <p>
+      <code>validateTableLensData(data: TableLensDataset): TableLensDataset</code> возвращает тот же объект после
+      проверок либо бросает <code>TableLensError</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="error">
+    <h2><span class="api-symbol">TableLensError</span></h2>
+    <p class="api-kind">Класс</p>
+    <p>
+      Расширяет <code>Error</code> полем <code>code: TableLensErrorCode</code>. Коды:
+      <code>INVALID_CONTAINER</code>, <code>INVALID_DATA</code>, <code>DUPLICATE_ROW_ID</code>,
+      <code>DUPLICATE_COLUMN_ID</code>, <code>UNKNOWN_COLUMN</code>, <code>DESTROYED</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="defaults">
+    <h2><span class="api-symbol">DEFAULT_TABLE_LENS_OPTIONS</span></h2>
+    <p class="api-kind">Константа</p>
+    <p>
+      <code>{`{ theme: 'light', mode: 'compact', showToolbar: true, showGroupFilter: true, multiFocus: false, compactLabels: true, scaleMode: 'linear', clipPercentile: 95, scaleScope: 'visible' }`}</code>
+    </p>
+  </section>
+
+  <section class="api-section" id="model">
+    <h2>Модель данных</h2>
+    <ul class="api-member-list">
+      <li>
+        <code>TableLensMetricColumn</code> — <code>type: 'metric'</code>, необязательные <code>max</code>,
+        <code>unit</code>, <code>format</code>, <code>accent</code>, <code>sortable</code> и
+        <code>scale</code> (<code>linear</code> | <code>clipped</code> | <code>log</code>), чтобы переопределить
+        <code>scaleMode</code> просмотрщика для этого столбца.
+      </li>
+      <li>
+        <code>TableLensTextColumn</code> / <code>TableLensCategoryColumn</code> — необязательные <code>width</code> и
+        <code>sortable</code>.
+      </li>
+      <li>
+        <code>TableLensRow</code> — <code>id</code>, <code>label</code>, <code>metrics</code>, необязательные
+        <code>group</code>, <code>kind</code>, <code>values</code>, <code>anomalies</code>, <code>metadata</code>.
+      </li>
+      <li>
+        <code>TableLensAnomaly</code> — <code>code</code>, необязательные <code>detail</code>, <code>observed</code>,
+        <code>threshold</code>, <code>severity</code>, <code>columnId</code>.
+      </li>
+      <li>
+        <code>TableLensSortState</code> — <code>columnId</code> и <code>direction: 'asc' | 'desc'</code>.
+      </li>
+      <li>
+        <code>TableLensFilterState</code> — необязательные <code>query</code>, <code>groups</code>, <code>kinds</code>,
+        <code>anomaliesOnly</code>.
+      </li>
+      <li>
+        <code>TableLensRangeFilter</code> — необязательный ползунок панели с двумя ручками. Передайте <code>min</code>,
+        <code>max</code> и <code>getRange(row)</code>, возвращающий <code>[start, end]</code> или <code>null</code>.
+        Необязательные <code>label</code>, <code>step</code> (по умолчанию <code>1</code>), <code>initialMin</code> и
+        <code>initialMax</code>. Строка совпадает с активным интервалом, когда её диапазон его пересекает. На полном
+        настроенном <code>[min, max]</code> совпадает каждая строка, включая строки с диапазоном <code>null</code>.
+      </li>
+      <li>
+        <code>showGroupFilter</code> — по умолчанию <code>true</code>. Установите <code>false</code>, чтобы скрыть
+        дискретный список <code>All groups</code>, сохранив цветные метки групп у строк.
+      </li>
+      <li>
+        <code>TableLensDiagnostics</code> — id экземпляра, тема, режим, режим шкалы, процентиль отсечения, область
+        шкалы, сортировка, фильтр, выделение, id фокусных строк, видимое и общее число строк.
+      </li>
+      <li>
+        <code>rowActionLabel</code> — необязательная строка на кнопке действия фокусной строки. Опустите параметр,
+        передайте <code>false</code> или пустую строку, чтобы скрыть кнопку. Двойной щелчок и <code>Enter</code>
+        по-прежнему порождают <code>rowActivate</code>. Передайте подпись вроде <code>'Open'</code> или
+        <code>'GitHub ↗'</code>, когда хост обрабатывает это событие.
+      </li>
+      <li>
+        <code>labels</code> — необязательный <code>Partial&lt;TableLensLabels&gt;</code> для строк панели и строк
+        таблицы, например <code>searchPlaceholder</code>, <code>allGroups</code>, <code>anomaliesOnly</code>,
+        <code>scaleLabel</code>, <code>modeCompact</code> / <code>modeExpanded</code>, <code>rowHeader</code>,
+        <code>collapseRowAria</code>, <code>rangeFromAria</code> / <code>rangeToAria</code> и
+        <code>emptyState</code>. Пропущенные ключи сохраняют английские значения по умолчанию из
+        <code>DEFAULT_TABLE_LENS_LABELS</code>.
+      </li>
+    </ul>
+  </section>
+
+  <section class="api-section" id="events">
+    <h2>События</h2>
+    <ul class="api-member-list">
+      <li><code>selectionChange</code> — <code>{`{ rowId, row }`}</code></li>
+      <li><code>rowActivate</code> — <code>{`{ rowId, row, trigger: 'double-click' | 'enter' | 'button' }`}</code></li>
+      <li><code>focusChange</code> — <code>{`{ focalRowIds }`}</code></li>
+      <li><code>sortChange</code> — <code>{`{ sort }`}</code></li>
+      <li><code>filterChange</code> — <code>{`{ filter, visibleCount, totalCount }`}</code></li>
+      <li><code>rangeFilterChange</code> — <code>{`{ min, max }`}</code> после изменения интервала двух ручек.</li>
+      <li><code>modeChange</code> — <code>{`{ mode }`}</code></li>
+      <li><code>scaleChange</code> — <code>{`{ scaleMode, clipPercentile }`}</code></li>
+      <li><code>destroyed</code> — <code>undefined</code></li>
+    </ul>
+  </section>
+
+  <section class="api-section" id="scaling">
+    <h2>Числовое масштабирование столбцов</h2>
+    <p>
+      <code>scaleMode</code> равен <code>linear</code> (по умолчанию), <code>clipped</code> или <code>log</code>.
+      <code>clipPercentile</code> по умолчанию равен <code>95</code> и принимает значения в <code>(50, 99.99]</code>,
+      например <code>95</code>, <code>98</code>, <code>99</code>, <code>99.5</code>, <code>99.9</code> и
+      <code>99.99</code>. Числа вне диапазона ограничиваются. <code>scaleScope</code> равен <code>visible</code>
+      (по умолчанию) или <code>all</code>. Столбец метрики может задать <code>scale</code>, чтобы переопределить режим
+      просмотрщика. После монтирования вызовите <code>setClipPercentile(percentile)</code> или
+      <code>getClipPercentile()</code>.
+    </p>
+    <ul class="api-member-list">
+      <li>
+        <code>linear</code> — ширина столбца равна <code>clamp(value / max, 0, 1) * 100%</code> относительно максимума
+        в области видимости.
+      </li>
+      <li>
+        <code>clipped</code> — вычислить процентильный потолок по значениям в области видимости. Значения на уровне
+        потолка и ниже масштабируются линейно до 100% потолка. Значения выше потолка остаются на ширине 100% и
+        получают <code>data-tl-clipped="true"</code> плюс класс <code>tl-bar-clipped</code>. Если потолок
+        <code>&lt;= 0</code> или ни одно значение его не превышает, масштабирование совпадает с <code>linear</code> без
+        индикатора отсечения.
+      </li>
+      <li>
+        <code>log</code> — <code>log1p(max(0, value)) / log1p(max(0, max))</code>. Знаковые столбцы используют знаковый
+        <code>log1p</code>, чтобы отрицательные значения оставались конечными.
+      </li>
+    </ul>
+    <p>
+      Столбцы с тяжёлым хвостом, такие как Jmix <code>LOC</code>, где у <code>JPA2Parser</code> 23 128 строк, а
+      медианный класс — около 500, сжимают линейные столбцы до тонких полосок. Переключитесь на
+      <code>clipped</code> (на панели <code>P99</code>, <code>P98</code> или <code>P95</code>) или
+      <code>log</code>, чтобы остальное распределение использовало полную ширину столбца. На снимке из 250 строк
+      <code>P99</code> обычно отмечает только два-три самых крайних значения, а <code>P95</code> — около тринадцати.
+      Вызовите <code>setScaleMode</code>, <code>setClipPercentile</code> или используйте элемент «Шкала» на панели;
+      каждый вызов порождает <code>scaleChange</code> с <code>{`{ scaleMode, clipPercentile }`}</code>. Бейджи
+      заголовков форматируются как <code>P99</code>, <code>P95</code>, <code>P99.5</code> или <code>P99.99</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="theming">
+    <h2>Оформление через <code>--tl-*</code></h2>
+    <p>
+      Темы задают токены на <code>.tl-viewer-host</code> и <code>.tl-root</code>. Любой токен можно переопределить со
+      страницы хоста:
+    </p>
+    <CodeBlock code={TOKEN_LIST} lang="css" />
+    <p>
+      Имена встроенных тем: <code>light</code>, <code>dark</code>, <code>minimal</code>
+      (<code>TableLensThemeName</code>).
+    </p>
+  </section>
+
+  <section class="api-section" id="csp">
+    <h2>Строгий CSP</h2>
+    <p>
+      Отдавайте JS и CSS как внешние ресурсы. Типичная политика —
+      <code>default-src 'none'; style-src 'self'; script-src 'self'</code> плюс то, что хосту нужно для изображений.
+      Не добавляйте <code>'unsafe-inline'</code> ради самого TableLens. Набросок webview VS Code смотрите в
+      <a href={`${withLocale('/docs/examples', 'ru')}#csp`}>примерах</a>.
+    </p>
+  </section>
+</DocsLayout>

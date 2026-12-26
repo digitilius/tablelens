@@ -20,9 +20,11 @@ export function mapSiteThemeToViewer(theme: SiteTheme): 'light' | 'dark' {
 }
 
 export function mountThemeToggle(button: HTMLButtonElement) {
+  const darkLabel = button.dataset.themeDark || 'Dark mode'
+  const lightLabel = button.dataset.themeLight || 'Light mode'
   const sync = () => {
     const theme = getSiteTheme()
-    button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode'
+    button.textContent = theme === 'dark' ? lightLabel : darkLabel
     button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false')
   }
   sync()

@@ -1,4 +1,6 @@
 ---
+import { UI, localeFromPath } from '../lib/i18n'
+
 export interface Props {
   datasetUrl: string
   title?: string
@@ -6,16 +8,19 @@ export interface Props {
 }
 
 const { datasetUrl, title = 'TableLens viewer', tall = false } = Astro.props
+const locale = localeFromPath(Astro.url.pathname)
+const ui = UI[locale]
 ---
 
 <section
   class:list={['tablelens-panel', tall && 'tablelens-panel--tall']}
   data-tablelens-embed
   data-dataset-url={datasetUrl}
+  data-locale={locale}
   aria-label={title}
 >
   <div class="tablelens-panel__stage" data-stage></div>
-  <p class="tablelens-panel__status" data-status role="status">Preparing viewer…</p>
+  <p class="tablelens-panel__status" data-status role="status">{ui.preparingViewer}</p>
 </section>
 
 <script>

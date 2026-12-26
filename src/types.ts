@@ -78,6 +78,27 @@ export interface TableLensRangeFilter {
   getRange: (row: TableLensRow) => [number, number] | null
 }
 
+/** User-visible viewer strings. English defaults apply when a key is omitted. */
+export interface TableLensLabels {
+  searchPlaceholder: string
+  searchAria: string
+  allGroups: string
+  allKinds: string
+  groupFilterAria: string
+  kindFilterAria: string
+  anomaliesOnly: string
+  scaleLabel: string
+  scaleLinear: string
+  scaleLog: string
+  modeCompact: string
+  modeExpanded: string
+  rowHeader: string
+  collapseRowAria: string
+  rangeFromAria: string
+  rangeToAria: string
+  emptyState: string
+}
+
 export interface TableLensOptions {
   theme?: TableLensThemeName
   mode?: TableLensMode
@@ -94,6 +115,11 @@ export interface TableLensOptions {
    * string to hide the button. Double-click and Enter still emit `rowActivate`.
    */
   rowActionLabel?: string | false
+  /**
+   * Optional UI string overrides. Omitted keys keep the English defaults so
+   * existing callers need no changes.
+   */
+  labels?: Partial<TableLensLabels>
   /** Numeric bar scale. Default `'linear'` preserves historical widths. */
   scaleMode?: TableLensScaleMode
   /** Percentile cap used by `clipped` mode. Default `95`. Clamped to `(50, 99.99]`. */
@@ -209,3 +235,23 @@ export const DEFAULT_TABLE_LENS_OPTIONS: Required<
 
 export const TABLE_LENS_CLIP_PERCENTILE_MIN = 50
 export const TABLE_LENS_CLIP_PERCENTILE_MAX = 99.99
+
+export const DEFAULT_TABLE_LENS_LABELS: TableLensLabels = {
+  searchPlaceholder: 'Search rows…',
+  searchAria: 'Search',
+  allGroups: 'All groups',
+  allKinds: 'All kinds',
+  groupFilterAria: 'Filter by group',
+  kindFilterAria: 'Filter by kind',
+  anomaliesOnly: 'Anomalies only',
+  scaleLabel: 'Scale',
+  scaleLinear: 'Linear',
+  scaleLog: 'Log',
+  modeCompact: 'Compact',
+  modeExpanded: 'Expanded',
+  rowHeader: 'Row',
+  collapseRowAria: 'Collapse row',
+  rangeFromAria: 'From',
+  rangeToAria: 'To',
+  emptyState: 'No rows match the current filters.',
+}

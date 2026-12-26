@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { PLAYGROUND_COPY } from '../../lib/copy'
+import { galleryDatasets } from '../../lib/i18n'
+
+const copy = PLAYGROUND_COPY.ru
+const datasets = galleryDatasets('ru')
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/ru/playground/">
+  <div class="playground" data-playground-shell data-locale="ru">
+    <header class="playground__header">
+      <h1>{copy.heading}</h1>
+      <p class="lede">
+        Загрузите реальный пресет или вставьте <code>TableLensDataset</code>. Проверка выполняется в браузере с
+        помощью <code>validateTableLensData</code>. На сервер ничего не отправляется.
+      </p>
+    </header>
+
+    <div class="playground__layout">
+      <aside class="playground__panel" aria-label={copy.controlsAria}>
+        <section class="playground__section">
+          <h2>{copy.preset}</h2>
+          <label class="sr-only" for="playground-preset">{copy.presetAria}</label>
+          <select id="playground-preset" data-preset-select>
+            {datasets.map((d) => (
+              <option value={d.slug}>{d.shortTitle}</option>
+            ))}
+          </select>
+        </section>
+
+        <section class="playground__section">
+          <h2>{copy.upload}</h2>
+          <input type="file" accept=".json,application/json" data-file-input />
+          <p class="playground__hint">{copy.uploadHint}</p>
+        </section>
+
+        <section class="playground__section">
+          <h2>{copy.inline}</h2>
+          <label class="sr-only" for="playground-dataset-json">{copy.inlineAria}</label>
+          <textarea
+            id="playground-dataset-json"
+            rows="10"
+            spellcheck="false"
+            data-dataset-textarea
+            placeholder='{ "columns": [...], "rows": [...] }'
+          ></textarea>
+          <button type="button" class="btn" data-apply-dataset>{copy.apply}</button>
+          <p class="playground__error" data-dataset-error hidden role="alert"></p>
+        </section>
+
+        <section class="playground__section">
+          <h2>{copy.viewTitle}</h2>
+          <div class="playground__grid">
+            <label>
+              {copy.theme}
+              <select data-theme-select>
+                <option value="light">light</option>
+                <option value="dark">dark</option>
+                <option value="minimal">minimal</option>
+              </select>
+            </label>
+            <label>
+              {copy.mode}
+              <select data-mode-select>
+                <option value="compact">compact</option>
+                <option value="expanded">expanded</option>
+              </select>
+            </label>
+            <label>
+              {copy.scale}
+              <select data-scale-select>
+                <option value="linear">linear</option>
+                <option value="clipped">clipped</option>
+                <option value="log">log</option>
+              </select>
+            </label>
+            <label>
+              {copy.clipPercentile}
+              <select data-clip-select>
+                <option value="95" selected>95</option>
+                <option value="98">98</option>
+                <option value="99">99</option>
+                <option value="99.5">99.5</option>
+                <option value="99.9">99.9</option>
+                <option value="99.99">99.99</option>
+                <option value="custom">{copy.customClipOption}</option>
+              </select>
+            </label>
+            <label>
+              {copy.customClip}
+              <input
+                type="number"
+                min="50.01"
+                max="99.99"
+                step="0.01"
+                value="99.5"
+                data-clip-custom
+                hidden
+              />
+            </label>
+          </div>
+        </section>
+      </aside>
+
+      <div>
+        <div class="tablelens-panel">
+          <div class="playground__stage" data-stage></div>
+        </div>
+        <p class="playground__status" data-status role="status">Подготовка песочницы…</p>
+      </div>
+
+      <aside class="playground__panel" aria-label={copy.logAria}>
+        <section class="playground__section">
+          <h2>{copy.eventLog}</h2>
+          <div class="event-log" data-event-log></div>
+        </section>
+        <section class="playground__section">
+          <h2>{copy.diagnostics}</h2>
+          <pre class="playground__mono" data-diagnostics>—</pre>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountPlayground } from '../../scripts/playground'
+
+  const shells = document.querySelectorAll('[data-playground-shell]')
+  const handles: Array<{ destroy: () => void }> = []
+
+  for (const shell of shells) {
+    if (shell instanceof HTMLElement) {
+      void mountPlayground(shell).then((h) => handles.push(h))
+    }
+  }
+
+  const cleanup = () => handles.forEach((h) => h.destroy())
+  document.addEventListener('astro:before-swap', cleanup)
+  window.addEventListener('pagehide', cleanup)
+</script>

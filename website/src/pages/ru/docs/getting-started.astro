@@ -1,0 +1,87 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro'
+import CodeBlock from '../../../components/CodeBlock.astro'
+import { QUICK_START_INSTALL, QUICK_START_SNIPPET } from '../../../lib/quick-start-snippet'
+
+const toc = [
+  { id: 'install', label: 'Установка' },
+  { id: 'css', label: 'Таблица стилей' },
+  { id: 'data', label: 'Набор данных' },
+  { id: 'viewer', label: 'Просмотрщик' },
+  { id: 'events', label: 'События' },
+  { id: 'cleanup', label: 'Очистка' },
+]
+
+const CSS_SNIPPET = `import '@digitilius/tablelens/style.css'`
+
+const EVENTS_SNIPPET = `viewer.on('selectionChange', ({ rowId, row }) => {
+  console.log('selected', rowId, row?.label)
+})
+viewer.on('sortChange', ({ sort }) => {
+  console.log('sort', sort)
+})
+viewer.on('filterChange', ({ visibleCount, totalCount }) => {
+  console.log(visibleCount, 'of', totalCount)
+})`
+
+const CLEANUP_SNIPPET = `viewer.destroy()`
+---
+
+<DocsLayout
+  title="Начало работы"
+  description="Установите @digitilius/tablelens, проверьте набор данных, смонтируйте TableLensViewer, подпишитесь на события и уничтожьте экземпляр."
+  path="/ru/docs/getting-started/"
+  toc={toc}
+>
+  <h1>Начало работы</h1>
+  <p class="lede">
+    Для инструментов требуется Node <code>&gt;=20.19</code>. Опубликованный пакет поставляется только как ESM.
+  </p>
+
+  <ol class="docs-steps">
+    <li id="install">
+      <h2>Установка</h2>
+      <CodeBlock code={QUICK_START_INSTALL} lang="shell" />
+    </li>
+    <li id="css">
+      <h2>Подключите таблицу стилей</h2>
+      <p>Просмотрщику нужен комплектный CSS, чтобы компактные полосы, столбцы и темы отображались корректно.</p>
+      <CodeBlock code={CSS_SNIPPET} />
+    </li>
+    <li id="data">
+      <h2>Проверьте набор данных</h2>
+      <p>
+        У <code>TableLensDataset</code> есть <code>columns</code> и <code>rows</code>. Вызовите
+        <code>validateTableLensData</code>, чтобы до монтирования поймать повторяющиеся id, неизвестные столбцы и
+        нечисловые метрики. Конструктор просмотрщика проверяет данные повторно.
+      </p>
+    </li>
+    <li id="viewer">
+      <h2>Смонтируйте <code>TableLensViewer</code></h2>
+      <p>
+        Передайте живой контейнер <code>HTMLElement</code> и набор данных. Необязательные поля:
+        <code>theme</code>, <code>mode</code>, <code>showToolbar</code>, <code>showGroupFilter</code>,
+        <code>rangeFilter</code>, <code>multiFocus</code>, <code>compactLabels</code>, <code>rowActionLabel</code>,
+        <code>labels</code>, <code>scaleMode</code>, <code>clipPercentile</code>, <code>scaleScope</code>,
+        <code>sort</code> и <code>filter</code>. После монтирования можно вызвать
+        <code>setRangeFilter(min, max)</code> или <code>getRangeFilter()</code>.
+      </p>
+      <CodeBlock code={QUICK_START_SNIPPET} />
+    </li>
+    <li id="events">
+      <h2>Подпишитесь на события</h2>
+      <p>
+        Подписка выполняется через <code>viewer.on(event, handler)</code>. Метод возвращает функцию отписки.
+      </p>
+      <CodeBlock code={EVENTS_SNIPPET} />
+    </li>
+    <li id="cleanup">
+      <h2>Уничтожение</h2>
+      <p>
+        Вызовите <code>destroy()</code> до удаления контейнера. Последующие вызовы методов бросают
+        <code>DESTROYED</code>.
+      </p>
+      <CodeBlock code={CLEANUP_SNIPPET} />
+    </li>
+  </ol>
+</DocsLayout>

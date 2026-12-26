@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import TableLensEmbed from '../../../components/TableLensEmbed.astro'
+import { GALLERY_DETAIL_COPY } from '../../../lib/copy'
+import { galleryStaticPaths } from '../../../lib/datasets'
+import { getLocalizedGalleryDataset, withLocale } from '../../../lib/i18n'
+
+export function getStaticPaths() {
+  return galleryStaticPaths()
+}
+
+const { slug } = Astro.params
+const demo = getLocalizedGalleryDataset(slug ?? '', 'ru')
+if (!demo) {
+  throw new Error(`Unknown gallery dataset: ${slug}`)
+}
+const copy = GALLERY_DETAIL_COPY.ru
+---
+
+<BaseLayout title={`${demo.title} — ${GALLERY_DETAIL_COPY.ru.back.replace('← ', '')}`} description={demo.description} path={`/ru/gallery/${demo.slug}/`}>
+  <p class="lede" style="margin-top: 0">
+    <a href={withLocale('/gallery', 'ru')}>{copy.back}</a>
+  </p>
+  <h1>{demo.title}</h1>
+  <p class="lede">{demo.description}</p>
+  <p>
+    {demo.attribution}
+    {' '}
+    <a href={demo.sourceUrl}>{demo.sourceName}</a>
+    {' · '}
+    <a href={demo.licenseUrl}>{demo.license}</a>
+  </p>
+
+  <TableLensEmbed datasetUrl={demo.dataPath} title={demo.title} tall />
+
+  <div class="gallery-notes">
+    <section class="card">
+      <h2>{copy.notesTitle}</h2>
+      <ul>
+        {demo.notes.map((note) => (
+          <li>{note}</li>
+        ))}
+      </ul>
+    </section>
+    <section class="card">
+      <h2>{copy.columnsTitle}</h2>
+      <ul>
+        {demo.columns.map((col) => (
+          <li>
+            <strong>{col.label}</strong> — {col.note}
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top: var(--space-4)">
+    <h2>{copy.anomaliesTitle}</h2>
+    <ul>
+      {demo.anomalies.map((item) => (
+        <li>
+          <strong>{item.code}</strong> — {item.tryThis}
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>

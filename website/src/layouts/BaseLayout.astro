@@ -2,6 +2,7 @@
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
 import SeoHead from '../components/SeoHead.astro'
+import { UI, htmlLang, localeFromPath } from '../lib/i18n'
 import '../styles/global.css'
 import '../styles/prose.css'
 import '../styles/docs.css'
@@ -14,10 +15,12 @@ export interface Props {
 }
 
 const { title, description, path, prose = false } = Astro.props
+const locale = localeFromPath(path ?? Astro.url.pathname)
+const ui = UI[locale]
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang(locale)}>
   <head>
     <SeoHead title={title} description={description} path={path} />
     <script is:inline>
@@ -33,7 +36,7 @@ const { title, description, path, prose = false } = Astro.props
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{ui.skipToContent}</a>
     <div class="shell">
       <SiteHeader />
       <main id="main" class:list={['shell-main', prose && 'prose']}>
@@ -43,6 +46,11 @@ const { title, description, path, prose = false } = Astro.props
     </div>
     <script>
       function initCopyButtons() {
+        const lang = document.documentElement.lang === 'ru' ? 'ru' : 'en'
+        const labels =
+          lang === 'ru'
+            ? { copy: 'Копировать', copied: 'Скопировано', failed: 'Ошибка' }
+            : { copy: 'Copy', copied: 'Copied', failed: 'Failed' }
         for (const block of document.querySelectorAll('[data-code-block]')) {
           const btn = block.querySelector('[data-copy-code]')
           const code = block.querySelector('[data-code-text]')
@@ -52,14 +60,14 @@ const { title, description, path, prose = false } = Astro.props
             const text = code.textContent ?? ''
             try {
               await navigator.clipboard.writeText(text)
-              btn.textContent = 'Copied'
+              btn.textContent = labels.copied
               btn.dataset.copied = 'true'
               window.setTimeout(() => {
-                btn.textContent = 'Copy'
+                btn.textContent = labels.copy
                 delete btn.dataset.copied
               }, 2000)
             } catch {
-              btn.textContent = 'Failed'
+              btn.textContent = labels.failed
             }
           })
         }
