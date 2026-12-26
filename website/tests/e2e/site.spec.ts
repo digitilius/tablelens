@@ -130,7 +130,7 @@ test.describe('Digitilius TableLens website', () => {
     await expect(page.getByRole('link', { name: 'Документация' })).toBeVisible()
     await expect(page.locator('.tl-search')).toHaveAttribute('placeholder', 'Поиск строк…')
     await expect(page.locator('.tl-range-filter-label')).toHaveText('Годы')
-    await expect(page.getByText('Только аномалии')).toBeVisible()
+    await expect(page.locator('.tl-toolbar label[for$="-anomalies"]')).toHaveText('Только аномалии')
     await expect(page.locator('.tl-scale-label')).toHaveText('Шкала')
     await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
       'href',
