@@ -47,7 +47,11 @@ const capabilities = [
         <a class="btn" href="/docs/getting-started">Get started</a>
       </div>
     </div>
-    <TableLensEmbed datasetUrl="/data/f1-drivers.json" title="Formula 1 all-time drivers" />
+    <TableLensEmbed
+      datasetUrl="/data/f1-drivers.json"
+      title="Formula 1 all-time drivers"
+      rowCount={GALLERY_DATASETS[0].rowCount}
+    />
   </section>
 
   <section style="margin-top: var(--space-8)">

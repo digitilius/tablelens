@@ -1,8 +1,10 @@
 import {
   TableLensViewer,
+  type TableLensLabels,
   type TableLensRangeFilter,
   type TableLensRow,
   type TableLensThemeName,
+  type TableLensValueFilter,
   type TableLensViewerOptions,
 } from '@digitilius/tablelens'
 import '@digitilius/tablelens/style.css'
@@ -48,6 +50,20 @@ function f1RangeFilter(id: ShowcaseDatasetId): TableLensRangeFilter | undefined 
   return { label: 'Years', min, max, getRange: f1CareerRange }
 }
 
+function f1ValueFilters(id: ShowcaseDatasetId): TableLensValueFilter[] | undefined {
+  if (id !== 'f1') return undefined
+  return [{ columnId: 'constructor', allLabel: 'All teams', ariaLabel: 'Filter by team' }]
+}
+
+function f1Labels(id: ShowcaseDatasetId): Partial<TableLensLabels> | undefined {
+  if (id !== 'f1') return undefined
+  return {
+    rowHeader: 'Driver',
+    allKinds: 'All nationalities',
+    kindFilterAria: 'Filter by nationality',
+  }
+}
+
 function viewerOptions(id: ShowcaseDatasetId): TableLensViewerOptions {
   const rangeFilter = f1RangeFilter(id)
   return {
@@ -58,6 +74,8 @@ function viewerOptions(id: ShowcaseDatasetId): TableLensViewerOptions {
     rowActionLabel: 'Open',
     showGroupFilter: rangeFilter ? false : true,
     rangeFilter,
+    valueFilters: f1ValueFilters(id),
+    labels: f1Labels(id),
   }
 }
 

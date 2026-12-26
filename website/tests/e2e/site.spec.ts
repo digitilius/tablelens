@@ -143,6 +143,76 @@ test.describe('Digitilius TableLens website', () => {
     expect(errors).toEqual([])
   })
 
+  test('russian Formula 1 views show Driver header, team filter, and live row counts', async ({ page }) => {
+    const { errors, pageErrors } = await collectErrors(page)
+
+    for (const route of ['/ru/', '/ru/gallery/formula-1/']) {
+      await page.goto(route)
+      await waitForViewer(page)
+      await expect(page.locator('.tl-header-label')).toHaveText('Пилот')
+      await expect(page.locator('.tl-value-filter')).toBeVisible()
+      await expect(page.locator('.tl-value-filter option').first()).toHaveText('Все команды')
+      await expect(page.locator('.tl-kind-filter option').first()).toHaveText('Все страны')
+      await expect(page.locator('[data-status]')).toContainText('794 строки')
+      await expect(page.locator('[data-status]')).not.toContainText('250 строк')
+    }
+
+    await page.goto('/ru/')
+    await waitForViewer(page)
+    await page.locator('.tl-value-filter').selectOption('Ferrari')
+    const ferrariCount = await page.locator('.tl-row').count()
+    expect(ferrariCount).toBeGreaterThan(0)
+    expect(ferrariCount).toBeLessThan(794)
+    await expect(page.locator('[data-row-id="charles-leclerc"]')).toBeVisible()
+    await expect(page.locator('[data-status]')).toContainText(`${ferrariCount} из 794 строк`)
+    const constructors = await page.locator('.tl-row--focal [data-column-id="constructor"] .tl-text-value, .tl-row [data-column-id="constructor"] .tl-text-value').allTextContents()
+    expect(constructors.length).toBe(ferrariCount)
+    expect(constructors.every((value) => value === 'Ferrari')).toBe(true)
+
+    await page.locator('.tl-value-filter').selectOption('')
+    await expect(page.locator('.tl-row')).toHaveCount(794)
+    await page.locator('.tl-range-input--to').evaluate((el) => {
+      const input = el as HTMLInputElement
+      input.value = '1950'
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await expect(page.locator('.tl-range-readout')).toHaveText('1950–1950')
+    await expect(page.locator('.tl-row')).toHaveCount(80)
+    await expect(page.locator('[data-status]')).toContainText('80 из 794 строк')
+
+    expect(pageErrors).toEqual([])
+    expect(errors).toEqual([])
+  })
+
+  test('english Formula 1 home uses Driver and All teams labels', async ({ page }) => {
+    const { errors, pageErrors } = await collectErrors(page)
+    await page.goto('/')
+    await waitForViewer(page)
+    await expect(page.locator('.tl-header-label')).toHaveText('Driver')
+    await expect(page.locator('.tl-value-filter option').first()).toHaveText('All teams')
+    await expect(page.locator('.tl-kind-filter option').first()).toHaveText('All nationalities')
+    await expect(page.locator('[data-status]')).toContainText('794 rows')
+    await page.locator('.tl-header-cell[data-column-id="starts"]').click()
+    await expect(page.locator('.tl-header-cell[data-column-id="starts"]')).toHaveClass(/tl-sorted/)
+    expect(pageErrors).toEqual([])
+    expect(errors).toEqual([])
+  })
+
+  test('gallery captions show live totals for Formula 1 and Jmix', async ({ page }) => {
+    const { errors, pageErrors } = await collectErrors(page)
+    await page.goto('/gallery/formula-1/')
+    await waitForViewer(page)
+    await expect(page.locator('[data-status]')).toContainText('794 rows')
+    await page.goto('/gallery/jmix-framework/')
+    await waitForViewer(page)
+    await expect(page.locator('[data-status]')).toContainText('250 rows')
+    await page.goto('/ru/gallery/jmix-framework/')
+    await waitForViewer(page)
+    await expect(page.locator('[data-status]')).toContainText('250 строк')
+    expect(pageErrors).toEqual([])
+    expect(errors).toEqual([])
+  })
+
   test('russian home renders lang, nav, and TableLens toolbar', async ({ page }) => {
     const { errors, pageErrors } = await collectErrors(page)
     await page.goto('/ru/')

@@ -19,6 +19,7 @@ export type {
   TableLensSortState,
   TableLensFilterState,
   TableLensRangeFilter,
+  TableLensValueFilter,
   TableLensLabels,
   TableLensMode,
   TableLensThemeName,

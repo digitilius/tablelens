@@ -48,7 +48,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <code>TableLensErrorCode</code>, <code>TableLensDataset</code>, <code>TableLensColumn</code>,
       <code>TableLensRow</code>, <code>TableLensAnomaly</code>, <code>TableLensOptions</code>,
       <code>TableLensSortState</code>, <code>TableLensFilterState</code>,
-      <code>TableLensRangeFilter</code>, <code>TableLensLabels</code>,
+      <code>TableLensRangeFilter</code>, <code>TableLensValueFilter</code>, <code>TableLensLabels</code>,
       <code>TableLensMode</code>,
       <code>TableLensThemeName</code>, <code>TableLensScaleMode</code>, <code>TableLensScaleScope</code>,
       <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
@@ -62,7 +62,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p class="api-kind">Класс</p>
     <p>
       Создаётся с <code>TableLensViewerOptions</code>: обязательные <code>container</code> и <code>data</code>, плюс
-      необязательные тема, режим, панель, фильтр групп, диапазонный фильтр, мультифокус, компактные подписи, подпись
+      необязательные тема, режим, панель, фильтр групп, диапазонный фильтр, фильтры значений, мультифокус, компактные подписи, подпись
       действия строки, <code>labels</code>, режим шкалы, процентиль отсечения, область шкалы, выделение, сортировка и
       фильтр.
     </p>
@@ -71,13 +71,22 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li><code>setData(data)</code>, <code>setSort(sort)</code>, <code>setFilter(filter)</code></li>
       <li><code>setRangeFilter(min, max)</code> — ограничить активный интервал двух ручек и заново отфильтровать строки.</li>
       <li>
+        <code>setValueFilter(columnId, value)</code> — задать или сбросить (<code>null</code>) категориальный
+        список <code>valueFilters</code>. <code>getValueFilters()</code> возвращает текущую карту.
+      </li>
+      <li>
+        <code>getVisibleRowCount()</code> / <code>getTotalRowCount()</code> — живое число отфильтрованных и всех
+        строк. Оба значения также входят в каждую полезную нагрузку <code>filterChange</code>.
+      </li>
+      <li>
         <code>setMode(mode)</code>, <code>setTheme(theme)</code>, <code>setScaleMode(mode)</code>,
         <code>setClipPercentile(percentile)</code>
       </li>
       <li><code>focusRow(rowId, opts?)</code>, <code>clearFocalRows()</code></li>
       <li>
         <code>getSelection()</code>, <code>getFocalRowIds()</code>, <code>getSort()</code>,
-        <code>getFilter()</code>, <code>getRangeFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>,
+        <code>getFilter()</code>, <code>getRangeFilter()</code>, <code>getValueFilters()</code>,
+        <code>getVisibleRowCount()</code>, <code>getTotalRowCount()</code>, <code>getMode()</code>, <code>getTheme()</code>,
         <code>getScaleMode()</code>,
         <code>getClipPercentile()</code>, <code>getScaleScope()</code>, <code>getDiagnostics()</code>
       </li>
@@ -151,6 +160,14 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li>
         <code>showGroupFilter</code> — по умолчанию <code>true</code>. Установите <code>false</code>, чтобы скрыть
         дискретный список <code>All groups</code>, сохранив цветные метки групп у строк.
+      </li>
+      <li>
+        <code>valueFilters</code> — необязательный <code>TableLensValueFilter[]</code>. Для каждой записи нужны
+        <code>columnId</code> и <code>allLabel</code>, плюс необязательный <code>ariaLabel</code>. На панели
+        появляется <code>&lt;select&gt;</code> с отсортированными уникальными непустыми строковыми значениями из
+        <code>row.values[columnId]</code>; <code>allLabel</code> — пустой вариант. Фильтры значений сочетаются с
+        поиском, группой, видом, <code>rangeFilter</code> и режимом «только аномалии», пересчитывают столбцы при
+        <code>scaleScope: 'visible'</code> и порождают <code>filterChange</code>.
       </li>
       <li>
         <code>TableLensDiagnostics</code> — id экземпляра, тема, режим, режим шкалы, процентиль отсечения, область

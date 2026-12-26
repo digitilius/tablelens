@@ -1,5 +1,12 @@
 import { TableLensError } from './errors.js'
-import { filterRows, normalizeFilter, collectCategories, EMPTY_FILTER } from './filter.js'
+import {
+  filterRows,
+  normalizeFilter,
+  collectCategories,
+  collectValueFilterOptions,
+  filterRowsByValueFilters,
+  EMPTY_FILTER,
+} from './filter.js'
 import {
   clampRangePair,
   filterRowsByRange,
@@ -23,6 +30,7 @@ import {
   type TableLensScaleScope,
   type TableLensSortState,
   type TableLensThemeName,
+  type TableLensValueFilter,
   type TableLensViewerOptions,
   type TableLensDiagnostics,
 } from './types.js'
@@ -69,6 +77,21 @@ function formatAnomaly(anomaly: TableLensAnomaly): string {
   return parts.join(' — ')
 }
 
+function normalizeValueFilters(filters: TableLensValueFilter[] | undefined): TableLensValueFilter[] {
+  if (!filters?.length) return []
+  const seen = new Set<string>()
+  const normalized: TableLensValueFilter[] = []
+  for (const filter of filters) {
+    const columnId = typeof filter?.columnId === 'string' ? filter.columnId.trim() : ''
+    const allLabel = typeof filter?.allLabel === 'string' ? filter.allLabel : ''
+    if (!columnId || !allLabel || seen.has(columnId)) continue
+    seen.add(columnId)
+    const ariaLabel = typeof filter.ariaLabel === 'string' && filter.ariaLabel.trim() ? filter.ariaLabel.trim() : undefined
+    normalized.push(ariaLabel ? { columnId, allLabel, ariaLabel } : { columnId, allLabel })
+  }
+  return normalized
+}
+
 function groupTickColor(group?: string): string {
   if (!group) return 'var(--tl-muted)'
   let hash = 0
@@ -94,6 +117,7 @@ export class TableLensViewer {
   private scaleControl!: HTMLElement
   private scaleSelect!: HTMLSelectElement
   private groupFilterSelect!: HTMLSelectElement
+  private valueFilterSelects = new Map<string, HTMLSelectElement>()
   private rangeFromInput: HTMLInputElement | null = null
   private rangeToInput: HTMLInputElement | null = null
   private rangeFillEl: HTMLElement | null = null
@@ -108,6 +132,8 @@ export class TableLensViewer {
   private rangeFilter: NormalizedRangeFilter | null
   private rangeMin: number
   private rangeMax: number
+  private valueFilterConfigs: TableLensValueFilter[]
+  private valueFilterState: Record<string, string | null>
   private multiFocus: boolean
   private compactLabels: boolean
   private rowActionLabel: string | null
@@ -137,6 +163,8 @@ export class TableLensViewer {
     this.rangeFilter = normalizeRangeFilter(options.rangeFilter)
     this.rangeMin = this.rangeFilter?.initialMin ?? 0
     this.rangeMax = this.rangeFilter?.initialMax ?? 0
+    this.valueFilterConfigs = normalizeValueFilters(options.valueFilters)
+    this.valueFilterState = Object.fromEntries(this.valueFilterConfigs.map((filter) => [filter.columnId, null]))
     this.multiFocus = options.multiFocus ?? DEFAULT_TABLE_LENS_OPTIONS.multiFocus
     this.compactLabels = options.compactLabels ?? DEFAULT_TABLE_LENS_OPTIONS.compactLabels
     this.rowActionLabel = normalizeRowActionLabel(options.rowActionLabel)
@@ -252,6 +280,9 @@ export class TableLensViewer {
 
     this.toolbarEl.append(this.searchInput, this.groupFilterSelect)
     if (this.rangeFilter) this.toolbarEl.append(this.mountRangeFilter(this.rangeFilter))
+    for (const config of this.valueFilterConfigs) {
+      this.toolbarEl.append(this.mountValueFilter(config))
+    }
     this.toolbarEl.append(
       kindFilter,
       anomaliesLabel,
@@ -287,8 +318,43 @@ export class TableLensViewer {
 
   private visibleRows(): TableLensRow[] {
     const filtered = filterRows(this.data.rows, this.filter)
-    const ranged = filterRowsByRange(filtered, this.rangeMin, this.rangeMax, this.rangeFilter)
+    const valued = filterRowsByValueFilters(filtered, this.valueFilterState)
+    const ranged = filterRowsByRange(valued, this.rangeMin, this.rangeMax, this.rangeFilter)
     return sortRows(ranged, this.data.columns, this.sort)
+  }
+
+  private mountValueFilter(config: TableLensValueFilter): HTMLSelectElement {
+    const select = el('select', {
+      className: 'tl-value-filter',
+      attrs: {
+        'aria-label': config.ariaLabel ?? config.allLabel,
+        'data-column-id': config.columnId,
+      },
+    }) as HTMLSelectElement
+    select.addEventListener('change', () => {
+      this.setValueFilter(config.columnId, select.value || null)
+    })
+    this.valueFilterSelects.set(config.columnId, select)
+    return select
+  }
+
+  private syncValueFilterUi(): void {
+    for (const config of this.valueFilterConfigs) {
+      const select = this.valueFilterSelects.get(config.columnId)
+      if (!select) continue
+      const options = collectValueFilterOptions(this.data.rows, config.columnId)
+      const current = this.valueFilterState[config.columnId]
+      if (current && !options.includes(current)) this.valueFilterState[config.columnId] = null
+      const selected = this.valueFilterState[config.columnId]
+      clearElement(select)
+      select.appendChild(el('option', { attrs: { value: '' }, text: config.allLabel }))
+      for (const value of options) {
+        const opt = el('option', { attrs: { value }, text: value })
+        if (selected === value) opt.selected = true
+        select.appendChild(opt)
+      }
+      select.value = selected ?? ''
+    }
   }
 
   private mountRangeFilter(config: NormalizedRangeFilter): HTMLElement {
@@ -482,6 +548,7 @@ export class TableLensViewer {
     this.syncScaleControl()
 
     this.syncRangeFilterUi()
+    this.syncValueFilterUi()
     const { groups, kinds } = collectCategories(this.data.rows)
     const groupSelect = this.groupFilterSelect
     const kindSelect = this.toolbarEl.querySelector('.tl-kind-filter') as HTMLSelectElement
@@ -867,6 +934,18 @@ export class TableLensViewer {
     return [this.rangeMin, this.rangeMax]
   }
 
+  getValueFilters(): Record<string, string | null> {
+    return { ...this.valueFilterState }
+  }
+
+  getVisibleRowCount(): number {
+    return this.visibleRows().length
+  }
+
+  getTotalRowCount(): number {
+    return this.data.rows.length
+  }
+
   getMode(): TableLensMode {
     return this.mode
   }
@@ -937,6 +1016,19 @@ export class TableLensViewer {
 
   setRangeFilter(min: number, max: number): void {
     this.applyRangeFilter(min, max)
+  }
+
+  setValueFilter(columnId: string, value: string | null): void {
+    this.assertAlive()
+    if (!this.valueFilterConfigs.some((config) => config.columnId === columnId)) return
+    const next = value && value.trim() ? value.trim() : null
+    if (this.valueFilterState[columnId] === next) {
+      this.syncValueFilterUi()
+      return
+    }
+    this.valueFilterState[columnId] = next
+    this.render()
+    this.emitFilterChange()
   }
 
   setMode(mode: TableLensMode): void {

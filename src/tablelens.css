@@ -97,16 +97,21 @@
 .tl-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 5px;
   align-items: center;
   padding: 4px 0;
   color: var(--tl-fg);
 }
 
+.tl-toolbar label {
+  white-space: nowrap;
+}
+
 .tl-search {
-  flex: 1 1 160px;
-  min-width: 120px;
-  padding: 4px 8px;
+  flex: 1 1 112px;
+  min-width: 96px;
+  max-width: 156px;
+  padding: 4px 7px;
   border: 1px solid var(--tl-border);
   border-radius: 4px;
   background: var(--tl-input-bg);
@@ -115,11 +120,12 @@
 
 .tl-group-filter,
 .tl-kind-filter,
+.tl-value-filter,
 .tl-scale-select,
 .tl-mode-btn,
 .tl-activate-btn,
 .tl-collapse-btn {
-  padding: 4px 8px;
+  padding: 4px 6px;
   border: 1px solid var(--tl-border);
   border-radius: 4px;
   background: var(--tl-button-bg);
@@ -127,16 +133,22 @@
   cursor: pointer;
 }
 
+.tl-group-filter,
+.tl-kind-filter,
+.tl-value-filter {
+  max-width: 9.5rem;
+}
+
 .tl-scale-control {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 
 .tl-range-filter {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
   flex: 0 1 auto;
 }
@@ -149,9 +161,9 @@
 
 .tl-range-slider {
   position: relative;
-  width: 148px;
+  width: 118px;
   height: 24px;
-  flex: 0 0 148px;
+  flex: 0 0 118px;
 }
 
 .tl-range-track,
@@ -246,7 +258,7 @@
 }
 
 .tl-range-readout {
-  min-width: 5.75rem;
+  min-width: 5.4rem;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;

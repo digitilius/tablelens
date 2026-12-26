@@ -23,7 +23,7 @@ const datasets = galleryDatasets('ru')
         <a class="btn" href={withLocale('/docs/getting-started', 'ru')}>{copy.getStarted}</a>
       </div>
     </div>
-    <TableLensEmbed datasetUrl="/data/f1-drivers.json" title={copy.embedTitle} />
+    <TableLensEmbed datasetUrl="/data/f1-drivers.json" title={copy.embedTitle} rowCount={datasets[0].rowCount} />
   </section>
 
   <section style="margin-top: var(--space-8)">
