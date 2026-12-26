@@ -5,6 +5,7 @@ export { validateTableLensData } from './validate.js'
 export { TableLensError } from './errors.js'
 export {
   DEFAULT_TABLE_LENS_OPTIONS,
+  DEFAULT_TABLE_LENS_LABELS,
   TABLE_LENS_CLIP_PERCENTILE_MIN,
   TABLE_LENS_CLIP_PERCENTILE_MAX,
 } from './types.js'
@@ -18,6 +19,7 @@ export type {
   TableLensSortState,
   TableLensFilterState,
   TableLensRangeFilter,
+  TableLensLabels,
   TableLensMode,
   TableLensThemeName,
   TableLensScaleMode,

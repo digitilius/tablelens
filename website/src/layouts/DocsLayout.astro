@@ -2,7 +2,8 @@
 import SiteFooter from '../components/SiteFooter.astro'
 import SiteHeader from '../components/SiteHeader.astro'
 import SeoHead from '../components/SeoHead.astro'
-import { DOCS_SIDEBAR, docsNavActive } from '../lib/docs-nav'
+import { docsNavActive } from '../lib/docs-nav'
+import { UI, docsSidebar, htmlLang, localeFromPath } from '../lib/i18n'
 import '../styles/global.css'
 import '../styles/prose.css'
 import '../styles/docs.css'
@@ -16,10 +17,13 @@ export interface Props {
 
 const { title, description, path, toc } = Astro.props
 const pathname = Astro.url.pathname
+const locale = localeFromPath(path || pathname)
+const ui = UI[locale]
+const sidebar = docsSidebar(locale)
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={htmlLang(locale)}>
   <head>
     <SeoHead title={title} description={description} path={path} />
     <script is:inline>
@@ -35,15 +39,15 @@ const pathname = Astro.url.pathname
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{ui.skipToContent}</a>
     <div class="shell">
       <SiteHeader />
       <div class="docs-layout" id="main" data-testid="docs-layout">
-        <aside class="docs-sidebar" aria-label="Documentation">
+        <aside class="docs-sidebar" aria-label={ui.docsSidebarAria}>
           <nav>
             <ul class="docs-sidebar__list">
               {
-                DOCS_SIDEBAR.map((item) => (
+                sidebar.map((item) => (
                   <li>
                     <a
                       href={item.href}
@@ -63,8 +67,8 @@ const pathname = Astro.url.pathname
           </main>
           {
             toc && toc.length > 0 && (
-              <aside class="docs-toc" aria-label="On this page">
-                <p class="docs-toc__title">On this page</p>
+              <aside class="docs-toc" aria-label={ui.docsOnThisPage}>
+                <p class="docs-toc__title">{ui.docsOnThisPage}</p>
                 <ul>
                   {toc.map((entry) => (
                     <li>
@@ -81,6 +85,11 @@ const pathname = Astro.url.pathname
     </div>
     <script>
       function initCopyButtons() {
+        const lang = document.documentElement.lang === 'ru' ? 'ru' : 'en'
+        const labels =
+          lang === 'ru'
+            ? { copy: 'Копировать', copied: 'Скопировано', failed: 'Ошибка' }
+            : { copy: 'Copy', copied: 'Copied', failed: 'Failed' }
         for (const block of document.querySelectorAll('[data-code-block]')) {
           const btn = block.querySelector('[data-copy-code]')
           const code = block.querySelector('[data-code-text]')
@@ -90,14 +99,14 @@ const pathname = Astro.url.pathname
             const text = code.textContent ?? ''
             try {
               await navigator.clipboard.writeText(text)
-              btn.textContent = 'Copied'
+              btn.textContent = labels.copied
               btn.dataset.copied = 'true'
               window.setTimeout(() => {
-                btn.textContent = 'Copy'
+                btn.textContent = labels.copy
                 delete btn.dataset.copied
               }, 2000)
             } catch {
-              btn.textContent = 'Failed'
+              btn.textContent = labels.failed
             }
           })
         }

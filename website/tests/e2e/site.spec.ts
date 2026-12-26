@@ -120,6 +120,92 @@ test.describe('Digitilius TableLens website', () => {
     expect(errors).toEqual([])
   })
 
+  test('russian home renders lang, nav, and TableLens toolbar', async ({ page }) => {
+    const { errors, pageErrors } = await collectErrors(page)
+    await page.goto('/ru/')
+    await waitForViewer(page)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
+    await expect(page.getByRole('navigation', { name: 'Основная навигация' }).getByRole('link', { name: 'Галерея' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Песочница' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Документация' })).toBeVisible()
+    await expect(page.locator('.tl-search')).toHaveAttribute('placeholder', 'Поиск строк…')
+    await expect(page.locator('.tl-range-filter-label')).toHaveText('Годы')
+    await expect(page.locator('.tl-toolbar label[for$="-anomalies"]')).toHaveText('Только аномалии')
+    await expect(page.locator('.tl-scale-label')).toHaveText('Шкала')
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
+      'href',
+      'https://tablelens.digitilius.online/',
+    )
+    await expect(page.locator('link[rel="alternate"][hreflang="ru"]')).toHaveAttribute(
+      'href',
+      'https://tablelens.digitilius.online/ru/',
+    )
+    expect(pageErrors).toEqual([])
+    expect(errors).toEqual([])
+  })
+
+  test('language switcher maps gallery and docs routes both ways', async ({ page }) => {
+    const { errors, pageErrors } = await collectErrors(page)
+
+    const jmixEn = await page.goto('/gallery/jmix-framework/')
+    expect(jmixEn?.ok()).toBeTruthy()
+    await page.getByRole('group', { name: 'Language' }).getByRole('link', { name: 'RU' }).click()
+    await expect(page).toHaveURL(/\/ru\/gallery\/jmix-framework\/?$/)
+    expect((await page.goto('/ru/gallery/jmix-framework/'))?.ok()).toBeTruthy()
+    await waitForViewer(page)
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
+
+    await page.getByRole('group', { name: 'Язык' }).getByRole('link', { name: 'EN' }).click()
+    await expect(page).toHaveURL(/\/gallery\/jmix-framework\/?$/)
+    expect((await page.goto('/gallery/jmix-framework/'))?.ok()).toBeTruthy()
+
+    const apiRu = await page.goto('/ru/docs/api/')
+    expect(apiRu?.ok()).toBeTruthy()
+    await expect(page.getByRole('heading', { name: 'Справочник API' })).toBeVisible()
+    await page.getByRole('group', { name: 'Язык' }).getByRole('link', { name: 'EN' }).click()
+    await expect(page).toHaveURL(/\/docs\/api\/?$/)
+    expect((await page.goto('/docs/api/'))?.ok()).toBeTruthy()
+    await expect(page.getByRole('heading', { name: 'API Reference' })).toBeVisible()
+
+    await page.getByRole('group', { name: 'Language' }).getByRole('link', { name: 'RU' }).click()
+    await expect(page).toHaveURL(/\/ru\/docs\/api\/?$/)
+    expect((await page.goto('/ru/docs/api/'))?.ok()).toBeTruthy()
+
+    expect(pageErrors).toEqual([])
+    expect(errors).toEqual([])
+  })
+
+  test('all Russian routes load without console errors', async ({ page }) => {
+    const routes = [
+      '/ru/',
+      '/ru/gallery/',
+      '/ru/gallery/formula-1/',
+      '/ru/gallery/jmix-framework/',
+      '/ru/playground/',
+      '/ru/docs/',
+      '/ru/docs/getting-started/',
+      '/ru/docs/concepts/',
+      '/ru/docs/api/',
+      '/ru/docs/examples/',
+      '/ru/technology/',
+      '/ru/licensing/',
+    ]
+    for (const route of routes) {
+      const { errors, pageErrors } = await collectErrors(page)
+      const response = await page.goto(route)
+      expect(response?.ok(), route).toBeTruthy()
+      await expect(page.locator('html')).toHaveAttribute('lang', 'ru')
+      if (route === '/ru/' || route.includes('/gallery/formula-1') || route.includes('/gallery/jmix-framework')) {
+        await waitForViewer(page)
+      }
+      if (route === '/ru/playground/') {
+        await page.waitForSelector('[data-playground-shell][data-playground-ready="true"]', { timeout: 60_000 })
+      }
+      expect(pageErrors, route).toEqual([])
+      expect(errors, route).toEqual([])
+    }
+  })
+
   test('theme toggle switches light and dark and syncs the viewer', async ({ page }) => {
     const { errors, pageErrors } = await collectErrors(page)
     await page.goto('/')

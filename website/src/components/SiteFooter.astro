@@ -1,15 +1,19 @@
 ---
 import { SITE_NAME } from '../lib/site'
+import { UI, localeFromPath, withLocale } from '../lib/i18n'
+
+const locale = localeFromPath(Astro.url.pathname)
+const ui = UI[locale]
 const year = new Date().getFullYear()
 ---
 
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <p>© {year} Digitilius. {SITE_NAME} is licensed under Apache-2.0.</p>
+    <p>© {year} Digitilius. {SITE_NAME} {ui.footerLicense}</p>
     <p>
-      <a href="/licensing">Licensing</a>
+      <a href={withLocale('/licensing', locale)}>{ui.footerLicensing}</a>
       ·
-      <a href="https://github.com/digitilius/tablelens">Source repository</a>
+      <a href="https://github.com/digitilius/tablelens">{ui.footerSource}</a>
     </p>
   </div>
 </footer>

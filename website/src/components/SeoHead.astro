@@ -1,5 +1,6 @@
 ---
 import { SITE_NAME, canonicalUrl } from '../lib/site'
+import { localeFromPath, stripLocalePrefix, withLocale } from '../lib/i18n'
 
 export interface Props {
   title: string
@@ -8,7 +9,10 @@ export interface Props {
 }
 
 const { title, description, path = Astro.url.pathname } = Astro.props
+const locale = localeFromPath(path)
 const canonical = canonicalUrl(path)
+const englishUrl = canonicalUrl(withLocale(stripLocalePrefix(path), 'en'))
+const russianUrl = canonicalUrl(withLocale(stripLocalePrefix(path), 'ru'))
 const fullTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`
 ---
 
@@ -17,11 +21,15 @@ const fullTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
+<link rel="alternate" hreflang="en" href={englishUrl} />
+<link rel="alternate" hreflang="ru" href={russianUrl} />
+<link rel="alternate" hreflang="x-default" href={englishUrl} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonical} />
 <meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content={locale === 'ru' ? 'ru_RU' : 'en_US'} />
 <meta name="twitter:card" content="summary" />
 <meta name="twitter:title" content={fullTitle} />
 <meta name="twitter:description" content={description} />

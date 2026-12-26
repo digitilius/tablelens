@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import { GALLERY_INDEX_COPY } from '../../../lib/copy'
+import { galleryDatasets, withLocale } from '../../../lib/i18n'
+
+const copy = GALLERY_INDEX_COPY.ru
+const datasets = galleryDatasets('ru')
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/ru/gallery/">
+  <h1>{copy.heading}</h1>
+  <p class="lede">{copy.lede}</p>
+
+  <div class="card-grid" style="margin-top: var(--space-5)">
+    {datasets.map((demo) => (
+      <article class="card demo-card">
+        <h2 style="margin-top: 0; font-size: 1.15rem">
+          <a href={withLocale(`/gallery/${demo.slug}`, 'ru')}>{demo.title}</a>
+        </h2>
+        <p>{demo.description}</p>
+        <p class="demo-card__stats">
+          <strong>{demo.rowCount}</strong> {copy.rowsLabel}
+        </p>
+        <p class="demo-card__tags">
+          {demo.tags.map((t) => (
+            <span class="tag">{t}</span>
+          ))}
+          <span class="license-badge">{demo.license}</span>
+        </p>
+        <p>
+          <a class="btn btn--primary" href={withLocale(`/gallery/${demo.slug}`, 'ru')}>
+            {copy.openDemo}
+          </a>
+        </p>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

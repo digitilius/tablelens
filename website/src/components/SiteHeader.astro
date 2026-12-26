@@ -1,27 +1,46 @@
 ---
 import ThemeToggle from './ThemeToggle.astro'
+import { UI, localeFromPath, stripLocalePrefix, switchLocalePath, withLocale } from '../lib/i18n'
 
 const pathname = Astro.url.pathname
+const locale = localeFromPath(pathname)
+const ui = UI[locale]
+const homeHref = withLocale('/', locale)
+const enHref = switchLocalePath(pathname, 'en')
+const ruHref = switchLocalePath(pathname, 'ru')
 
 function navCurrent(href: string) {
-  if (href === '/') return pathname === '/' ? 'page' : undefined
-  return pathname === href || pathname.startsWith(`${href}/`) ? 'page' : undefined
+  const path = stripLocalePrefix(pathname)
+  const link = stripLocalePrefix(href)
+  if (link === '/') return path === '/' ? 'page' : undefined
+  return path === link || path.startsWith(`${link}/`) ? 'page' : undefined
 }
+
+const galleryHref = withLocale('/gallery', locale)
+const playgroundHref = withLocale('/playground', locale)
+const docsHref = withLocale('/docs', locale)
+const technologyHref = withLocale('/technology', locale)
+const licensingHref = withLocale('/licensing', locale)
 ---
 
 <header class="site-header">
   <div class="site-header__inner">
-    <a class="site-logo" href="/">
+    <a class="site-logo" href={homeHref}>
       <img src="/brand/tablelens-logo.svg" width="32" height="32" alt="" />
       <span>Digitilius TableLens</span>
     </a>
-    <nav class="site-nav" aria-label="Main">
-      <a href="/gallery" aria-current={navCurrent('/gallery')}>Gallery</a>
-      <a href="/playground" aria-current={navCurrent('/playground')}>Playground</a>
-      <a href="/docs" aria-current={navCurrent('/docs')}>Docs</a>
-      <a href="/technology" aria-current={navCurrent('/technology')}>Technology</a>
-      <a href="/licensing" aria-current={navCurrent('/licensing')}>Licensing</a>
-      <ThemeToggle />
+    <nav class="site-nav" aria-label={ui.navAria}>
+      <a href={galleryHref} aria-current={navCurrent(galleryHref)}>{ui.navGallery}</a>
+      <a href={playgroundHref} aria-current={navCurrent(playgroundHref)}>{ui.navPlayground}</a>
+      <a href={docsHref} aria-current={navCurrent(docsHref)}>{ui.navDocs}</a>
+      <a href={technologyHref} aria-current={navCurrent(technologyHref)}>{ui.navTechnology}</a>
+      <a href={licensingHref} aria-current={navCurrent(licensingHref)}>{ui.navLicensing}</a>
+      <div class="lang-switch" role="group" aria-label={ui.languageAria}>
+        <a href={enHref} hreflang="en" lang="en" aria-current={locale === 'en' ? 'true' : undefined}>EN</a>
+        <span class="lang-switch__sep" aria-hidden="true">|</span>
+        <a href={ruHref} hreflang="ru" lang="ru" aria-current={locale === 'ru' ? 'true' : undefined}>RU</a>
+      </div>
+      <ThemeToggle locale={locale} />
     </nav>
   </div>
 </header>

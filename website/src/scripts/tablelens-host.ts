@@ -6,6 +6,13 @@ import {
 } from '@digitilius/tablelens'
 import '@digitilius/tablelens/style.css'
 import { f1RangeFilter, isFormula1DatasetUrl } from '../lib/f1-range'
+import {
+  TABLELENS_LABELS,
+  UI,
+  isLocale,
+  localizeDatasetColumns,
+  type Locale,
+} from '../lib/i18n'
 import { THEME_EVENT } from '../lib/site'
 import { getSiteTheme, mapSiteThemeToViewer } from './theme-init'
 
@@ -56,6 +63,14 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
     throw new Error('Missing data-dataset-url')
   }
 
+  const rawLocale = root.dataset.locale ?? ''
+  const locale: Locale = isLocale(rawLocale)
+    ? rawLocale
+    : document.documentElement.lang === 'ru'
+      ? 'ru'
+      : 'en'
+  const ui = UI[locale]
+
   let viewer: TableLensViewer | null = null
   let themeListener: ((e: Event) => void) | null = null
   let pageHideListener: (() => void) | null = null
@@ -81,13 +96,13 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
   }
 
   try {
-    setStatus('Loading dataset…')
+    setStatus(ui.loadingDataset)
     const res = await fetch(datasetUrl)
     if (!res.ok) throw new Error(`Failed to load ${datasetUrl}: ${res.status}`)
-    const data = asDataset(await res.json())
+    const data = localizeDatasetColumns(asDataset(await res.json()), datasetUrl, locale)
     const isJmix = datasetUrl.includes('jmix-metrics')
     const isF1 = isFormula1DatasetUrl(datasetUrl)
-    const rangeFilter = isF1 ? f1RangeFilter(data) : null
+    const rangeFilter = isF1 ? f1RangeFilter(data, ui.yearsRange) : null
     viewer = new TableLensViewer({
       container: stage,
       data,
@@ -97,6 +112,7 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
       rowActionLabel: isJmix ? 'GitHub ↗' : false,
       showGroupFilter: rangeFilter ? false : true,
       rangeFilter: rangeFilter ?? undefined,
+      labels: TABLELENS_LABELS[locale],
     })
     if (isJmix) {
       viewer.on('rowActivate', ({ row }) => {
@@ -105,14 +121,14 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
       })
     }
     root.setAttribute('data-tablelens-ready', 'true')
-    setStatus(`${data.rows.length} rows · click a strip to expand · click a column header to sort`)
+    setStatus(`${data.rows.length} ${ui.playgroundRows} · ${ui.viewerHint}`)
 
     themeListener = () => applySiteTheme()
     window.addEventListener(THEME_EVENT, themeListener)
     pageHideListener = teardown
     window.addEventListener('pagehide', pageHideListener)
   } catch (err) {
-    const message = err instanceof Error ? err.message : 'Failed to mount TableLens'
+    const message = err instanceof Error ? err.message : ui.mountFailed
     setStatus(message)
     root.setAttribute('data-tablelens-error', 'true')
   }

@@ -1,0 +1,56 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro'
+import CodeBlock from '../../../components/CodeBlock.astro'
+import { FILTER_SNIPPET, LOAD_JSON_SNIPPET, THEME_SNIPPET, VSCODE_CSP_SNIPPET } from '../../../lib/doc-snippets'
+import { withLocale } from '../../../lib/i18n'
+
+const toc = [
+  { id: 'themes', label: 'Темы и режим' },
+  { id: 'filter', label: 'Сортировка, фильтр, фокус' },
+  { id: 'json', label: 'Загрузка JSON галереи' },
+  { id: 'csp', label: 'CSP webview VS Code' },
+]
+---
+
+<DocsLayout
+  title="Примеры"
+  description="Примеры интеграции TableLens: темы, фильтрация, JSON галереи и строгий CSP webview VS Code."
+  path="/ru/docs/examples/"
+  toc={toc}
+>
+  <h1>Примеры</h1>
+  <p class="lede">
+    Живые наборы данных смотрите в <a href={withLocale('/playground', 'ru')}>песочнице</a> и
+    <a href={withLocale('/gallery', 'ru')}>галерее</a>. Фрагменты ниже соответствуют публичному API v0.1.0.
+  </p>
+
+  <section class="api-section" id="themes">
+    <h2>Темы и режим</h2>
+    <CodeBlock code={THEME_SNIPPET} />
+  </section>
+
+  <section class="api-section" id="filter">
+    <h2>Сортировка, фильтрация и фокус</h2>
+    <CodeBlock code={FILTER_SNIPPET} />
+  </section>
+
+  <section class="api-section" id="json">
+    <h2>Загрузка снимка галереи</h2>
+    <p>
+      JSON-файлы галереи содержат дополнительные метаданные (<code>title</code>, <code>attribution</code>,
+      <code>source</code>). В <code>validateTableLensData</code> передавайте только <code>columns</code> и
+      <code>rows</code>.
+    </p>
+    <CodeBlock code={LOAD_JSON_SNIPPET} />
+  </section>
+
+  <section class="api-section" id="csp">
+    <h2>Строгий CSP webview VS Code</h2>
+    <p>
+      Соберите скрипт просмотрщика и таблицу стилей как ресурсы webview. Ограничьте <code>script-src</code> origin
+      webview. TableLens не нуждается в <code>'unsafe-inline'</code> или <code>'unsafe-eval'</code>: он никогда не
+      пишет HTML-строки и не выполняет код. Динамическая ширина столбцов задаётся через CSSOM после создания узлов.
+    </p>
+    <CodeBlock code={VSCODE_CSP_SNIPPET} lang="html" />
+  </section>
+</DocsLayout>

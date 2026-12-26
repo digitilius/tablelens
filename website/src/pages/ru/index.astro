@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import CodeBlock from '../../components/CodeBlock.astro'
+import TableLensEmbed from '../../components/TableLensEmbed.astro'
+import { HOME_COPY } from '../../lib/copy'
+import { galleryDatasets, withLocale } from '../../lib/i18n'
+import { QUICK_START_INSTALL, QUICK_START_SNIPPET } from '../../lib/quick-start-snippet'
+
+const copy = HOME_COPY.ru
+const datasets = galleryDatasets('ru')
+---
+
+<BaseLayout title={copy.title} description={copy.description} path="/ru/">
+  <section class="hero">
+    <div class="hero__intro">
+      <div>
+        <h1 class="hero__title">{copy.title}</h1>
+        <p class="hero__slogan">Просматривайте всю таблицу. Выделяйте строку, которая важна.</p>
+        <p class="lede">Библиотека визуализации таблиц focus+context для наглядного просмотра метрик в большом масштабе.</p>
+      </div>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href={withLocale('/gallery', 'ru')}>{copy.openGallery}</a>
+        <a class="btn" href={withLocale('/docs/getting-started', 'ru')}>{copy.getStarted}</a>
+      </div>
+    </div>
+    <TableLensEmbed datasetUrl="/data/f1-drivers.json" title={copy.embedTitle} />
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>{copy.whyTitle}</h2>
+    <p class="lede">{copy.whyBody}</p>
+    <table class="compare-table" style="margin-top: var(--space-4)">
+      <thead>
+        <tr>
+          <th>{copy.compareNeed}</th>
+          <th>{copy.comparePaged}</th>
+          <th>{copy.compareGrid}</th>
+          <th>{copy.compareLens}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          {copy.compareRows.map((cell) => <td>{cell}</td>)}
+        </tr>
+        <tr>
+          {copy.compareMagnitudes.map((cell) => <td>{cell}</td>)}
+        </tr>
+        <tr>
+          {copy.compareInspect.map((cell) => <td>{cell}</td>)}
+        </tr>
+        <tr>
+          {copy.compareEmbed.map((cell) => <td>{cell}</td>)}
+        </tr>
+        <tr>
+          {copy.compareCost.map((cell) => <td>{cell}</td>)}
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>{copy.capabilitiesTitle}</h2>
+    <div class="card-grid" style="margin-top: var(--space-4)">
+      {copy.capabilities.map((c) => (
+        <article class="card">
+          <h3>{c.title}</h3>
+          <p>{c.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>{copy.galleryTitle}</h2>
+    <p class="lede">{copy.galleryBody}</p>
+    <div class="card-grid" style="margin-top: var(--space-4)">
+      {datasets.map((d) => (
+        <article class="card">
+          <h3>
+            <a href={withLocale(`/gallery/${d.slug}`, 'ru')}>{d.shortTitle}</a>
+            <span class="license-badge">{d.license}</span>
+          </h3>
+          <p>{d.description}</p>
+          <p class="demo-card__stats" style="margin-top: var(--space-2)">
+            <strong>{d.rowCount}</strong> {copy.rowsLabel}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section style="margin-top: var(--space-8)">
+    <h2>{copy.quickStartTitle}</h2>
+    <p class="lede">
+      Установите <code>@digitilius/tablelens</code>, проверьте набор данных и смонтируйте
+      <code>TableLensViewer</code> на контейнерном элементе.
+    </p>
+    <CodeBlock code={QUICK_START_INSTALL} lang="shell" />
+    <CodeBlock code={QUICK_START_SNIPPET} />
+  </section>
+</BaseLayout>

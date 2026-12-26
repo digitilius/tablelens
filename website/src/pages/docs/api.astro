@@ -40,13 +40,14 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p>Values:</p>
     <p>
       <code>TableLensViewer</code>, <code>validateTableLensData</code>, <code>TableLensError</code>,
-      <code>DEFAULT_TABLE_LENS_OPTIONS</code>
+      <code>DEFAULT_TABLE_LENS_OPTIONS</code>, <code>DEFAULT_TABLE_LENS_LABELS</code>
     </p>
     <p>Types:</p>
     <p>
       <code>TableLensErrorCode</code>, <code>TableLensDataset</code>, <code>TableLensColumn</code>,
       <code>TableLensRow</code>, <code>TableLensAnomaly</code>, <code>TableLensOptions</code>,
-      <code>TableLensSortState</code>, <code>TableLensFilterState</code>, <code>TableLensRangeFilter</code>,
+      <code>TableLensSortState</code>, <code>TableLensFilterState</code>,
+      <code>TableLensRangeFilter</code>, <code>TableLensLabels</code>,
       <code>TableLensMode</code>,
       <code>TableLensThemeName</code>, <code>TableLensScaleMode</code>, <code>TableLensScaleScope</code>,
       <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
@@ -158,6 +159,13 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
         <code>false</code>, or pass an empty string to hide the button. Double-click and <code>Enter</code> still
         emit <code>rowActivate</code>. Pass a label such as <code>'Open'</code> or <code>'GitHub ↗'</code> when a
         host handles that event.
+      </li>
+      <li>
+        <code>labels</code> — optional <code>Partial&lt;TableLensLabels&gt;</code> overrides for toolbar and row
+        strings such as <code>searchPlaceholder</code>, <code>allGroups</code>, <code>anomaliesOnly</code>,
+        <code>scaleLabel</code>, <code>modeCompact</code> / <code>modeExpanded</code>, <code>rowHeader</code>,
+        <code>collapseRowAria</code>, <code>rangeFromAria</code> / <code>rangeToAria</code>, and
+        <code>emptyState</code>. Omitted keys keep the English defaults in <code>DEFAULT_TABLE_LENS_LABELS</code>.
       </li>
     </ul>
   </section>

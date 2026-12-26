@@ -7,7 +7,14 @@ import {
 } from '@digitilius/tablelens'
 
 import '@digitilius/tablelens/style.css'
-import { GALLERY_DATASETS } from '../lib/datasets'
+import {
+  TABLELENS_LABELS,
+  UI,
+  galleryDatasets,
+  isLocale,
+  localizeDatasetColumns,
+  type Locale,
+} from '../lib/i18n'
 import { THEME_EVENT } from '../lib/site'
 import { parseDatasetText, validateUploadedDataset } from '../lib/validate-upload'
 import { getSiteTheme, mapSiteThemeToViewer } from './theme-init'
@@ -51,6 +58,15 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
   const status = root.querySelector<HTMLElement>('[data-status]')!
   const eventLog = root.querySelector<HTMLElement>('[data-event-log]')!
   const diagnostics = root.querySelector<HTMLElement>('[data-diagnostics]')!
+
+  const rawLocale = root.dataset.locale ?? ''
+  const locale: Locale = isLocale(rawLocale)
+    ? rawLocale
+    : document.documentElement.lang === 'ru'
+      ? 'ru'
+      : 'en'
+  const ui = UI[locale]
+  const presets = galleryDatasets(locale)
 
   let viewer: TableLensViewer | null = null
 
@@ -124,7 +140,8 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
       scaleMode,
       clipPercentile: readClipPercentile(),
       multiFocus: true,
-      rowActionLabel: 'Emit rowActivate',
+      rowActionLabel: ui.rowActionPlayground,
+      labels: TABLELENS_LABELS[locale],
     })
     for (const event of EVENT_NAMES) {
       viewer.on(event, (payload) => {
@@ -138,24 +155,25 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
       })
     }
     root.setAttribute('data-playground-ready', 'true')
-    status.textContent = `${data.rows.length} rows · ${data.columns.length} columns`
+    status.textContent = `${data.rows.length} ${ui.playgroundRows} · ${data.columns.length} ${ui.playgroundColumns}`
     refreshDiagnostics()
   }
 
   const loadPreset = async (slug: string) => {
-    const preset = GALLERY_DATASETS.find((d) => d.slug === slug) ?? GALLERY_DATASETS[0]
-    status.textContent = `Loading ${preset.shortTitle}…`
+    const preset = presets.find((d) => d.slug === slug) ?? presets[0]
+    status.textContent = `${ui.loadingPreset} ${preset.shortTitle}…`
     const res = await fetch(preset.dataPath)
     if (!res.ok) throw new Error(`Failed to load ${preset.dataPath}`)
     const raw = await res.json()
-    const result = validateUploadedDataset(raw)
+    const result = validateUploadedDataset(raw, locale)
     if (!result.ok) {
       setError(result.error)
       return
     }
     setError(null)
-    textarea.value = JSON.stringify({ columns: result.data.columns, rows: result.data.rows }, null, 2)
-    bindViewer(result.data)
+    const localized = localizeDatasetColumns(result.data, preset.dataPath, locale)
+    textarea.value = JSON.stringify({ columns: localized.columns, rows: localized.rows }, null, 2)
+    bindViewer(localized)
   }
 
   presetSelect.addEventListener('change', () => {
@@ -163,7 +181,7 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
   })
 
   applyBtn.addEventListener('click', () => {
-    const result = parseDatasetText(textarea.value)
+    const result = parseDatasetText(textarea.value, locale)
     if (!result.ok) {
       setError(result.error)
       return
@@ -177,7 +195,7 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
     if (!file) return
     const text = await file.text()
     textarea.value = text
-    const result = parseDatasetText(text)
+    const result = parseDatasetText(text, locale)
     if (!result.ok) {
       setError(result.error)
       return
@@ -230,7 +248,7 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
   window.addEventListener('pagehide', destroy)
 
   themeSelect.value = mapSiteThemeToViewer(getSiteTheme())
-  await loadPreset(presetSelect.value || GALLERY_DATASETS[0].slug)
+  await loadPreset(presetSelect.value || presets[0].slug)
 
   return { destroy }
 }

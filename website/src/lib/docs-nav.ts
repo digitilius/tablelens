@@ -12,14 +12,11 @@ export const DOCS_SIDEBAR: DocsNavItem[] = [
   { href: '/licensing', label: 'Licensing' },
 ]
 
-function normalizePath(pathname: string): string {
-  if (pathname.length > 1 && pathname.endsWith('/')) return pathname.slice(0, -1)
-  return pathname
-}
+import { stripLocalePrefix } from './i18n'
 
 export function docsNavActive(pathname: string, href: string): boolean {
-  const path = normalizePath(pathname)
-  const link = normalizePath(href)
+  const path = stripLocalePrefix(pathname)
+  const link = stripLocalePrefix(href)
   if (link === '/docs') return path === '/docs'
   if (link === '/licensing') return path === '/licensing'
   return path === link || path.startsWith(`${link}/`)

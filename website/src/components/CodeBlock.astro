@@ -1,15 +1,18 @@
 ---
+import { UI, localeFromPath } from '../lib/i18n'
+
 export interface Props {
   code: string
   lang?: string
 }
 
 const { code, lang = 'typescript' } = Astro.props
+const ui = UI[localeFromPath(Astro.url.pathname)]
 ---
 
 <div class="code-block" data-code-block>
-  <button type="button" class="code-block__copy" data-copy-code aria-label="Copy code to clipboard">
-    Copy
+  <button type="button" class="code-block__copy" data-copy-code aria-label={ui.copyAria}>
+    {ui.copy}
   </button>
   <pre><code class={`language-${lang}`} data-code-text>{code}</code></pre>
 </div>

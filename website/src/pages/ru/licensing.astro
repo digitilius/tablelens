@@ -1,0 +1,91 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+
+const toc = [
+  { id: 'overview', label: 'Обзор' },
+  { id: 'permissions', label: 'Разрешения' },
+  { id: 'embedding', label: 'Встраивание' },
+  { id: 'copyright', label: 'Авторские права' },
+  { id: 'datasets', label: 'Наборы данных галереи' },
+]
+
+const licenseUrl = 'https://github.com/digitilius/tablelens/blob/main/LICENSE'
+---
+
+<DocsLayout
+  title="Лицензия"
+  description="Digitilius TableLens — open source по лицензии Apache-2.0. Уведомления о наборах данных публичной галереи."
+  path="/ru/licensing/"
+  toc={toc}
+>
+  <h1>Лицензия</h1>
+  <p class="lede" data-licensing-summary>
+    Digitilius TableLens — <strong>open source</strong> по
+    <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, лицензии, одобренной OSI.
+  </p>
+
+  <section class="api-section" id="overview">
+    <h2>Apache License 2.0</h2>
+    <p>
+      Программное обеспечение в репозитории
+      <a href="https://github.com/digitilius/tablelens">digitilius/tablelens</a> предлагается по Apache-2.0. Полный
+      текст:
+      <a href={licenseUrl}>LICENSE на GitHub</a>.
+    </p>
+    <p>
+      У опубликованной библиотеки <strong>нет runtime-зависимостей</strong>. Архив npm содержит
+      <code>dist</code>, <code>README.md</code> и <code>LICENSE</code>.
+    </p>
+  </section>
+
+  <section class="api-section" id="permissions">
+    <h2>Что разрешает Apache-2.0</h2>
+    <ul>
+      <li>Использовать, копировать, изменять и распространять ПО, в том числе коммерчески.</li>
+      <li>Встраивать библиотеку в проприетарные приложения и приложения с открытым исходным кодом.</li>
+      <li>Патентное разрешение от участников при соблюдении условий лицензии.</li>
+    </ul>
+    <p>
+      При распространении нужно сохранять уведомления об авторских правах, патентах, товарных знаках и атрибуции и
+      прикладывать копию лицензии. Изменённые файлы должны нести заметные уведомления о внесённых правках. Эта
+      страница — краткое изложение; силу имеет файл <code>LICENSE</code> в репозитории.
+    </p>
+  </section>
+
+  <section class="api-section" id="embedding">
+    <h2>Коммерческое встраивание и встраивание в open source</h2>
+    <p>
+      Apache-2.0 — разрешительная лицензия. TableLens можно поставлять внутри коммерческих продуктов, внутренних
+      инструментов и open-source проектов без отдельной коммерческой лицензии. На этом сайте нет цен и контактов
+      отдела продаж.
+    </p>
+  </section>
+
+  <section class="api-section" id="copyright">
+    <h2>Авторские права</h2>
+    <p>Copyright Digitilius (<a href="https://github.com/digitilius/tablelens">digitilius/tablelens</a>).</p>
+  </section>
+
+  <section class="api-section" id="datasets">
+    <h2>Наборы данных галереи</h2>
+    <p>Интерактивные таблицы галереи на этом сайте — отдельные произведения со своими лицензиями:</p>
+    <ul>
+      <li>
+        <strong>Пилоты Формулы-1 всех времён</strong> — структурированные данные из
+        <a href="https://github.com/f1db/f1db">F1DB</a> v2026.23.0, используемые по
+        <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a>.
+        Зафиксированный снимок — curated-выборка топ-250 по числу стартов в карьере.
+      </li>
+      <li>
+        <strong>Jmix Framework</strong> — метрики, полученные из
+        <a href="https://github.com/jmix-framework/jmix">jmix-framework/jmix</a> на коммите
+        <code>433c7d65e5e8</code>, используемые по
+        <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
+      </li>
+    </ul>
+    <p>
+      Файлы наборов данных лежат в <code>website/public/data/</code>. Просмотр страниц галереи скачивает эти
+      JSON-снимки; страницы документации их не загружают.
+    </p>
+  </section>
+</DocsLayout>
