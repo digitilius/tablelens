@@ -45,7 +45,7 @@ const viewer = new TableLensViewer({
 
 The static showcase in `demos/showcase/` ships two real snapshots plus the original synthetic services table:
 
-- **Formula 1 (Drivers)** — top 250 all-time drivers by career starts, built from the public [F1DB](https://github.com/f1db/f1db) CSV dump (`v2026.23.0`). Columns include starts, wins, podiums, poles, fastest laps, points, DNFs, win rate, and points per start.
+- **Formula 1 (Drivers)** — all 794 all-time drivers with at least one career race start, ranked by career starts, built from the public [F1DB](https://github.com/f1db/f1db) CSV dump (`v2026.23.0`). Columns include starts, wins, podiums, poles, fastest laps, points, DNFs, win rate, and points per start.
 - **Jmix Framework (`jmix-framework/jmix`)** — top 250 main-source Java classes by non-blank LOC, with imports, methods, file size, git commits, recent churn, and distinct authors. Metrics are extracted from a `/tmp` clone of [jmix-framework/jmix](https://github.com/jmix-framework/jmix); the clone is never committed here.
 
 The published npm tarball contains only the library (`dist`, README, LICENSE). Demo datasets stay in the repository for the showcase and GitHub Pages.

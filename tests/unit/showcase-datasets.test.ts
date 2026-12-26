@@ -27,12 +27,22 @@ function load(name: string): ShowcaseFile {
 describe('showcase real datasets', () => {
   it('validates the Formula 1 drivers snapshot', () => {
     const data = load('f1-drivers.json')
-    expect(validateTableLensData(data).rows.length).toBeGreaterThanOrEqual(200)
-    expect(data.rows.length).toBeLessThanOrEqual(250)
+    expect(validateTableLensData(data).rows.length).toBe(794)
+    expect(data.rows.length).toBe(794)
     expect(data.source.url).toContain('github.com/f1db/f1db/releases/download/')
     expect(data.source.snapshotDate).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     expect(data.source.sha256).toMatch(/^[a-f0-9]{64}$/)
     expect(data.attribution).toContain('F1DB')
+    expect(data.rows.every((r) => (r.metrics.starts ?? 0) >= 1)).toBe(true)
+    const websiteCopy = JSON.parse(readFileSync(join(root, 'website/public/data/f1-drivers.json'), 'utf8'))
+    expect(websiteCopy).toEqual(JSON.parse(readFileSync(join(root, 'demos/showcase/data/f1-drivers.json'), 'utf8')))
+    const season1950 = data.rows.filter((row) => {
+      const first = row.metadata?.firstYear
+      const last = row.metadata?.lastYear
+      return typeof first === 'number' && typeof last === 'number' && first <= 1950 && last >= 1950
+    })
+    expect(season1950.length).toBe(80)
+    expect(season1950.length).toBeGreaterThan(11)
 
     const hamilton = data.rows.find((r) => r.id === 'lewis-hamilton')
     expect(hamilton?.metrics.starts).toBeGreaterThan(300)
@@ -45,6 +55,9 @@ describe('showcase real datasets', () => {
       for (const anomaly of row.anomalies ?? []) {
         expect(typeof anomaly.observed).toBe('number')
         expect(typeof anomaly.threshold).toBe('number')
+        if (anomaly.code === 'EXTRAORDINARY_WIN_RATE' || anomaly.code === 'HIGH_DNF_RATE') {
+          expect(row.metrics.starts).toBeGreaterThanOrEqual(10)
+        }
       }
     }
   })

@@ -30,13 +30,13 @@ export const GALLERY_DATASETS: GalleryDataset[] = [
     title: 'Formula 1 All-Time Drivers',
     shortTitle: 'Formula 1',
     description:
-      '250 real all-time Formula 1 drivers ranked by career starts, with wins, podiums, poles, points, and DNF rates from F1DB.',
+      '794 real all-time Formula 1 drivers ranked by career starts, with wins, podiums, poles, points, and DNF rates from F1DB.',
     dataPath: '/data/f1-drivers.json',
-    rowCount: 250,
+    rowCount: 794,
     license: 'CC BY 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
     attribution:
-      'Source: F1DB v2026.23.0 (https://github.com/f1db/f1db), snapshot 2026-12-24. Licensed under CC BY 4.0.',
+      'Source: F1DB v2026.23.0 (https://github.com/f1db/f1db), snapshot 2026-12-26. Licensed under CC BY 4.0.',
     sourceName: 'F1DB',
     sourceUrl: 'https://github.com/f1db/f1db/releases/tag/v2026.23.0',
     tags: ['motorsport', 'metrics', 'CC BY 4.0'],
@@ -44,7 +44,7 @@ export const GALLERY_DATASETS: GalleryDataset[] = [
       'Each row is one driver. Group is the debut decade; kind is nationality.',
       'The Years slider keeps drivers whose careers overlap the selected interval, including careers that span decades.',
       'Win rate, points per start, and DNF rate are derived from career totals in the F1DB dump.',
-      'The snapshot is the top 250 drivers by F1DB totalRaceStarts.',
+      'The snapshot includes every driver with at least one F1DB totalRaceStarts, ranked by career starts.',
     ],
     columns: [
       { id: 'starts', label: 'Starts', note: 'Career Grand Prix starts.' },
