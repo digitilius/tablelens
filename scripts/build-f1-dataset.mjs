@@ -17,12 +17,16 @@ import { fileURLToPath } from 'node:url'
 import { parseCsv, toNumber, round2 } from './lib/csv.mjs'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const outFile = join(root, 'demos/showcase/data/f1-drivers.json')
+const outFiles = [
+  join(root, 'demos/showcase/data/f1-drivers.json'),
+  join(root, 'website/public/data/f1-drivers.json'),
+]
 const F1DB_RELEASE = process.env.F1DB_RELEASE ?? 'v2026.23.0'
 const SOURCE_URL = `https://github.com/f1db/f1db/releases/download/${F1DB_RELEASE}/f1db-csv.zip`
 const RELEASE_PAGE = `https://github.com/f1db/f1db/releases/tag/${F1DB_RELEASE}`
-const ROW_LIMIT = 250
 const NON_START = new Set(['DNQ', 'DNS', 'DNPQ', 'DNP'])
+/** Rate anomalies need a career long enough that a 1–5 start sample is not treated as a signal. */
+const RATE_ANOMALY_MIN_STARTS = 10
 
 const workDir = join('/tmp', `tablelens-f1db-${F1DB_RELEASE}`)
 const zipPath = join(workDir, 'f1db-csv.zip')
@@ -68,7 +72,7 @@ function buildAnomalies(row) {
       columnId: 'starts',
     })
   }
-  if (starts >= 20 && winRate >= 25) {
+  if (starts >= Math.max(RATE_ANOMALY_MIN_STARTS, 20) && winRate >= 25) {
     anomalies.push({
       code: 'EXTRAORDINARY_WIN_RATE',
       detail: 'Career win rate at or above 25%',
@@ -78,7 +82,7 @@ function buildAnomalies(row) {
       columnId: 'winRate',
     })
   }
-  if (starts >= 40 && dnfRate >= 60) {
+  if (starts >= Math.max(RATE_ANOMALY_MIN_STARTS, 40) && dnfRate >= 60) {
     anomalies.push({
       code: 'HIGH_DNF_RATE',
       detail: 'DNF rate at or above 60% of starts',
@@ -154,9 +158,8 @@ async function main() {
 
   const ranked = drivers
     .map((d) => ({ driver: d, starts: toNumber(d.totalRaceStarts) }))
-    .filter((d) => d.starts > 0)
+    .filter((d) => d.starts >= 1)
     .sort((a, b) => b.starts - a.starts || a.driver.name.localeCompare(b.driver.name))
-    .slice(0, ROW_LIMIT)
 
   const rows = ranked.map(({ driver }) => {
     const starts = toNumber(driver.totalRaceStarts)
@@ -222,7 +225,7 @@ async function main() {
       sha256,
       snapshotDate,
       license: 'CC-BY-4.0',
-      selection: `Top ${ROW_LIMIT} drivers by F1DB totalRaceStarts`,
+      selection: 'All drivers with F1DB totalRaceStarts >= 1, ranked by career starts',
       dnfDefinition: 'Race results with positionText=DNF (started but did not finish)',
     },
     columns: [
@@ -243,10 +246,13 @@ async function main() {
     rows,
   }
 
-  await mkdir(dirname(outFile), { recursive: true })
-  await writeFile(outFile, `${JSON.stringify(dataset, null, 2)}\n`)
+  const payload = `${JSON.stringify(dataset, null, 2)}\n`
+  for (const outFile of outFiles) {
+    await mkdir(dirname(outFile), { recursive: true })
+    await writeFile(outFile, payload)
+    console.log(`Wrote ${outFile}`)
+  }
   const anomalyRows = rows.filter((r) => r.anomalies?.length).length
-  console.log(`Wrote ${outFile}`)
   console.log(`rows=${rows.length} anomalyRows=${anomalyRows} sha256=${sha256}`)
 }
 

@@ -247,7 +247,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     compareGrid: 'Heavy data grid',
     compareLens: 'TableLens',
     compareRows: [
-      'See 250 rows at once',
+      'See 794 rows at once',
       'Page 1 of N; ranking context is lost',
       'Possible with virtualization',
       'Compact strips keep the full set on screen',
@@ -320,7 +320,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     compareGrid: 'Тяжёлый data grid',
     compareLens: 'TableLens',
     compareRows: [
-      'Увидеть 250 строк сразу',
+      'Увидеть 794 строки сразу',
       'Страница 1 из N; контекст рейтинга теряется',
       'Возможно при виртуализации',
       'Компактные полосы держат весь набор на экране',

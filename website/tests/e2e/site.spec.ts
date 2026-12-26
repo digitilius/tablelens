@@ -22,7 +22,7 @@ test.describe('Digitilius TableLens website', () => {
     await page.goto('/')
     await waitForViewer(page)
     await expect(page.getByRole('heading', { name: 'Digitilius TableLens' })).toBeVisible()
-    await expect(page.locator('.tl-row')).toHaveCount(250)
+    await expect(page.locator('.tl-row')).toHaveCount(794)
     await expect(page.locator('.tl-range-readout')).toHaveText('1950–2026')
     await expect(page.locator('.tl-group-filter')).toBeHidden()
 
@@ -49,7 +49,7 @@ test.describe('Digitilius TableLens website', () => {
     await waitForViewer(page)
     await expect(page.getByRole('heading', { name: 'Formula 1 All-Time Drivers' })).toBeVisible()
     await expect(page.getByText('EXTRAORDINARY_WIN_RATE')).toBeVisible()
-    await expect(page.locator('.tl-row')).toHaveCount(250)
+    await expect(page.locator('.tl-row')).toHaveCount(794)
     await expect(page.locator('.tl-range-filter-label')).toHaveText('Years')
     await expect(page.locator('.tl-range-readout')).toHaveText('1950–2026')
 
@@ -78,7 +78,7 @@ test.describe('Digitilius TableLens website', () => {
     const { errors, pageErrors } = await collectErrors(page)
     await page.goto('/playground')
     await page.waitForSelector('[data-playground-shell][data-playground-ready="true"]', { timeout: 60_000 })
-    await expect(page.locator('.tl-row')).toHaveCount(250)
+    await expect(page.locator('.tl-row')).toHaveCount(794)
 
     await page.locator('[data-dataset-textarea]').fill('{')
     await page.locator('[data-apply-dataset]').click()
@@ -103,6 +103,29 @@ test.describe('Digitilius TableLens website', () => {
     await expect(page.locator('.tl-row--focal .tl-activate-btn')).toHaveText('Emit rowActivate')
     await page.locator('.tl-row--focal .tl-activate-btn').click()
     await expect(page.locator('[data-event-log]')).toContainText('rowActivate')
+
+    expect(pageErrors).toEqual([])
+    expect(errors).toEqual([])
+  })
+
+  test('formula-1 years slider 1950–1950 keeps the full real 1950 field', async ({ page }) => {
+    const { errors, pageErrors } = await collectErrors(page)
+    await page.goto('/gallery/formula-1/')
+    await waitForViewer(page)
+    await expect(page.locator('.tl-row')).toHaveCount(794)
+
+    await page.locator('.tl-range-input--to').evaluate((el) => {
+      const input = el as HTMLInputElement
+      input.value = '1950'
+      input.dispatchEvent(new Event('input', { bubbles: true }))
+    })
+    await expect(page.locator('.tl-range-readout')).toHaveText('1950–1950')
+    await expect(page.locator('.tl-row')).toHaveCount(80)
+    await expect(page.locator('.tl-row')).not.toHaveCount(11)
+    await expect(page.locator('[data-row-id="juan-manuel-fangio"]')).toBeVisible()
+
+    await page.locator('.tl-mode-btn').click()
+    await expect(page.locator('.tl-row--focal')).toHaveCount(80)
 
     expect(pageErrors).toEqual([])
     expect(errors).toEqual([])
