@@ -47,3 +47,30 @@ export function collectCategories(rows: TableLensRow[]): { groups: string[]; kin
     kinds: [...kinds].sort(),
   }
 }
+
+export function valueFilterText(row: TableLensRow, columnId: string): string | null {
+  const raw = row.values?.[columnId]
+  if (raw == null) return null
+  const text = String(raw).trim()
+  return text ? text : null
+}
+
+export function collectValueFilterOptions(rows: TableLensRow[], columnId: string): string[] {
+  const values = new Set<string>()
+  for (const row of rows) {
+    const text = valueFilterText(row, columnId)
+    if (text) values.add(text)
+  }
+  return [...values].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
+}
+
+export function filterRowsByValueFilters(
+  rows: TableLensRow[],
+  valueFilters: Record<string, string | null>,
+): TableLensRow[] {
+  const active = Object.entries(valueFilters).filter((entry): entry is [string, string] => !!entry[1])
+  if (!active.length) return rows
+  return rows.filter((row) =>
+    active.every(([columnId, value]) => valueFilterText(row, columnId) === value),
+  )
+}

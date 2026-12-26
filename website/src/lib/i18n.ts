@@ -176,6 +176,45 @@ export const UI: Record<Locale, SiteUiStrings> = {
   },
 }
 
+export function ruRowWord(count: number): 'строка' | 'строки' | 'строк' {
+  const n = Math.abs(Math.trunc(count))
+  const mod10 = n % 10
+  const mod100 = n % 100
+  if (mod10 === 1 && mod100 !== 11) return 'строка'
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'строки'
+  return 'строк'
+}
+
+export function formatRowCount(locale: Locale, visible: number, total: number): string {
+  if (locale === 'ru') {
+    if (visible === total) return `${total} ${ruRowWord(total)}`
+    return `${visible} из ${total} строк`
+  }
+  if (visible === total) return `${total} ${total === 1 ? 'row' : 'rows'}`
+  return `${visible} of ${total} rows`
+}
+
+export function formatViewerStatus(locale: Locale, visible: number, total: number, hint: string): string {
+  return `${formatRowCount(locale, visible, total)} · ${hint}`
+}
+
+export function formula1ViewerLabels(locale: Locale): Partial<TableLensLabels> {
+  return {
+    ...TABLELENS_LABELS[locale],
+    rowHeader: locale === 'ru' ? 'Пилот' : 'Driver',
+    allKinds: locale === 'ru' ? 'Все страны' : 'All nationalities',
+    kindFilterAria: locale === 'ru' ? 'Фильтр по стране' : 'Filter by nationality',
+  }
+}
+
+export function formula1TeamFilter(locale: Locale): { columnId: string; allLabel: string; ariaLabel: string } {
+  return {
+    columnId: 'constructor',
+    allLabel: locale === 'ru' ? 'Все команды' : 'All teams',
+    ariaLabel: locale === 'ru' ? 'Фильтр по команде' : 'Filter by team',
+  }
+}
+
 export const TABLELENS_LABELS: Record<Locale, TableLensLabels> = {
   en: {
     searchPlaceholder: 'Search rows…',

@@ -47,7 +47,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <code>TableLensErrorCode</code>, <code>TableLensDataset</code>, <code>TableLensColumn</code>,
       <code>TableLensRow</code>, <code>TableLensAnomaly</code>, <code>TableLensOptions</code>,
       <code>TableLensSortState</code>, <code>TableLensFilterState</code>,
-      <code>TableLensRangeFilter</code>, <code>TableLensLabels</code>,
+      <code>TableLensRangeFilter</code>, <code>TableLensValueFilter</code>, <code>TableLensLabels</code>,
       <code>TableLensMode</code>,
       <code>TableLensThemeName</code>, <code>TableLensScaleMode</code>, <code>TableLensScaleScope</code>,
       <code>TableLensDiagnostics</code>, <code>TableLensViewerOptions</code>,
@@ -61,7 +61,7 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
     <p class="api-kind">Class</p>
     <p>
       Construct with <code>TableLensViewerOptions</code>: required <code>container</code> and <code>data</code>,
-      plus optional theme, mode, toolbar, group filter, range filter, multi-focus, compact labels, row action label,
+      plus optional theme, mode, toolbar, group filter, range filter, value filters, multi-focus, compact labels, row action label,
       scale mode, clip percentile, scale scope, selection, sort, and filter.
     </p>
     <ul class="api-member-list">
@@ -69,13 +69,22 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li><code>setData(data)</code>, <code>setSort(sort)</code>, <code>setFilter(filter)</code></li>
       <li><code>setRangeFilter(min, max)</code> — clamp the active dual-handle interval and re-filter rows.</li>
       <li>
+        <code>setValueFilter(columnId, value)</code> — set or clear (<code>null</code>) a categorical
+        <code>valueFilters</code> dropdown. <code>getValueFilters()</code> returns the active map.
+      </li>
+      <li>
+        <code>getVisibleRowCount()</code> / <code>getTotalRowCount()</code> — live filtered and dataset row counts.
+        Both are also included on every <code>filterChange</code> payload.
+      </li>
+      <li>
         <code>setMode(mode)</code>, <code>setTheme(theme)</code>, <code>setScaleMode(mode)</code>,
         <code>setClipPercentile(percentile)</code>
       </li>
       <li><code>focusRow(rowId, opts?)</code>, <code>clearFocalRows()</code></li>
       <li>
         <code>getSelection()</code>, <code>getFocalRowIds()</code>, <code>getSort()</code>,
-        <code>getFilter()</code>, <code>getRangeFilter()</code>, <code>getMode()</code>, <code>getTheme()</code>,
+        <code>getFilter()</code>, <code>getRangeFilter()</code>, <code>getValueFilters()</code>,
+        <code>getVisibleRowCount()</code>, <code>getTotalRowCount()</code>, <code>getMode()</code>, <code>getTheme()</code>,
         <code>getScaleMode()</code>,
         <code>getClipPercentile()</code>, <code>getScaleScope()</code>, <code>getDiagnostics()</code>
       </li>
@@ -149,6 +158,14 @@ const TOKEN_LIST = `--tl-bg, --tl-surface, --tl-fg, --tl-muted, --tl-border,
       <li>
         <code>showGroupFilter</code> — default <code>true</code>. Set <code>false</code> to hide the discrete
         <code>All groups</code> dropdown while keeping row group color ticks.
+      </li>
+      <li>
+        <code>valueFilters</code> — optional <code>TableLensValueFilter[]</code>. Each entry needs
+        <code>columnId</code> and <code>allLabel</code>, plus optional <code>ariaLabel</code>. The toolbar
+        renders a <code>&lt;select&gt;</code> of sorted unique non-empty string values from
+        <code>row.values[columnId]</code>, with <code>allLabel</code> as the empty option. Value filters
+        compose with search, group, kind, <code>rangeFilter</code>, and anomalies-only, rescale bars when
+        <code>scaleScope</code> is <code>'visible'</code>, and emit <code>filterChange</code>.
       </li>
       <li>
         <code>TableLensDiagnostics</code> — instance id, theme, mode, scale mode, clip percentile, scale scope,

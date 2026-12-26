@@ -137,6 +137,11 @@ export function getGalleryDataset(slug: string): GalleryDataset | undefined {
   return GALLERY_DATASETS.find((d) => d.slug === slug)
 }
 
+export function rowCountForDatasetUrl(datasetUrl: string): number | undefined {
+  return GALLERY_DATASETS.find((dataset) => datasetUrl.includes(dataset.dataPath) || datasetUrl.endsWith(dataset.dataPath))
+    ?.rowCount
+}
+
 export function galleryStaticPaths() {
   return GALLERY_DATASETS.map((d) => ({ params: { slug: d.slug } }))
 }

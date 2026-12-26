@@ -10,11 +10,15 @@ import '@digitilius/tablelens/style.css'
 import {
   TABLELENS_LABELS,
   UI,
+  formatRowCount,
+  formula1TeamFilter,
+  formula1ViewerLabels,
   galleryDatasets,
   isLocale,
   localizeDatasetColumns,
   type Locale,
 } from '../lib/i18n'
+import { f1RangeFilter, isFormula1DatasetUrl } from '../lib/f1-range'
 import { THEME_EVENT } from '../lib/site'
 import { parseDatasetText, validateUploadedDataset } from '../lib/validate-upload'
 import { getSiteTheme, mapSiteThemeToViewer } from './theme-init'
@@ -127,11 +131,13 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
     refreshDiagnostics()
   }
 
-  const bindViewer = (data: TableLensDataset) => {
+  const bindViewer = (data: TableLensDataset, datasetUrl = '') => {
     viewer?.destroy()
     const theme = isTheme(themeSelect.value) ? themeSelect.value : mapSiteThemeToViewer(getSiteTheme())
     const mode = isMode(modeSelect.value) ? modeSelect.value : 'compact'
     const scaleMode = isScaleMode(scaleSelect.value) ? scaleSelect.value : 'linear'
+    const isF1 = isFormula1DatasetUrl(datasetUrl) || data.columns.some((column) => column.id === 'constructor')
+    const rangeFilter = isF1 ? f1RangeFilter(data, ui.yearsRange) : null
     viewer = new TableLensViewer({
       container: stage,
       data,
@@ -141,8 +147,15 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
       clipPercentile: readClipPercentile(),
       multiFocus: true,
       rowActionLabel: ui.rowActionPlayground,
-      labels: TABLELENS_LABELS[locale],
+      showGroupFilter: rangeFilter ? false : true,
+      rangeFilter: rangeFilter ?? undefined,
+      valueFilters: isF1 ? [formula1TeamFilter(locale)] : undefined,
+      labels: isF1 ? formula1ViewerLabels(locale) : TABLELENS_LABELS[locale],
     })
+    const updateStatus = () => {
+      if (!viewer) return
+      status.textContent = `${formatRowCount(locale, viewer.getVisibleRowCount(), viewer.getTotalRowCount())} · ${data.columns.length} ${ui.playgroundColumns}`
+    }
     for (const event of EVENT_NAMES) {
       viewer.on(event, (payload) => {
         logEvent(event, payload)
@@ -151,11 +164,12 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
           if (isScaleMode(next.scaleMode)) scaleSelect.value = next.scaleMode
           if (typeof next.clipPercentile === 'number') syncClipControls(next.clipPercentile)
         }
+        if (event === 'filterChange') updateStatus()
         refreshDiagnostics()
       })
     }
     root.setAttribute('data-playground-ready', 'true')
-    status.textContent = `${data.rows.length} ${ui.playgroundRows} · ${data.columns.length} ${ui.playgroundColumns}`
+    updateStatus()
     refreshDiagnostics()
   }
 
@@ -173,7 +187,7 @@ export async function mountPlayground(root: HTMLElement): Promise<PlaygroundHand
     setError(null)
     const localized = localizeDatasetColumns(result.data, preset.dataPath, locale)
     textarea.value = JSON.stringify({ columns: localized.columns, rows: localized.rows }, null, 2)
-    bindViewer(localized)
+    bindViewer(localized, preset.dataPath)
   }
 
   presetSelect.addEventListener('change', () => {

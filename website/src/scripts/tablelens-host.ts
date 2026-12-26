@@ -9,6 +9,9 @@ import { f1RangeFilter, isFormula1DatasetUrl } from '../lib/f1-range'
 import {
   TABLELENS_LABELS,
   UI,
+  formatViewerStatus,
+  formula1TeamFilter,
+  formula1ViewerLabels,
   isLocale,
   localizeDatasetColumns,
   type Locale,
@@ -112,8 +115,14 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
       rowActionLabel: isJmix ? 'GitHub ↗' : false,
       showGroupFilter: rangeFilter ? false : true,
       rangeFilter: rangeFilter ?? undefined,
-      labels: TABLELENS_LABELS[locale],
+      valueFilters: isF1 ? [formula1TeamFilter(locale)] : undefined,
+      labels: isF1 ? formula1ViewerLabels(locale) : TABLELENS_LABELS[locale],
     })
+    const updateCaption = () => {
+      if (!viewer) return
+      setStatus(formatViewerStatus(locale, viewer.getVisibleRowCount(), viewer.getTotalRowCount(), ui.viewerHint))
+    }
+    viewer.on('filterChange', updateCaption)
     if (isJmix) {
       viewer.on('rowActivate', ({ row }) => {
         const path = jmixSourcePath(row)
@@ -121,7 +130,7 @@ export async function mountTableLensEmbed(root: HTMLElement): Promise<TableLensH
       })
     }
     root.setAttribute('data-tablelens-ready', 'true')
-    setStatus(`${data.rows.length} ${ui.playgroundRows} · ${ui.viewerHint}`)
+    updateCaption()
 
     themeListener = () => applySiteTheme()
     window.addEventListener(THEME_EVENT, themeListener)

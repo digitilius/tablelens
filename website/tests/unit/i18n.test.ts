@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
+  formatRowCount,
+  formatViewerStatus,
   galleryDatasets,
   localeFromPath,
+  ruRowWord,
   stripLocalePrefix,
   switchLocalePath,
   withLocale,
@@ -36,5 +39,17 @@ describe('i18n path helpers', () => {
     const ru = galleryDatasets('ru')
     expect(ru[0]?.title).toBe('Пилоты Формулы-1 всех времён')
     expect(ru[1]?.columns.find((c) => c.id === 'sizeKb')?.label).toBe('Размер, КБ')
+  })
+
+  it('pluralizes Russian row counts and formats live captions', () => {
+    expect(ruRowWord(1)).toBe('строка')
+    expect(ruRowWord(3)).toBe('строки')
+    expect(ruRowWord(80)).toBe('строк')
+    expect(ruRowWord(794)).toBe('строки')
+    expect(formatRowCount('ru', 794, 794)).toBe('794 строки')
+    expect(formatRowCount('ru', 80, 794)).toBe('80 из 794 строк')
+    expect(formatRowCount('en', 794, 794)).toBe('794 rows')
+    expect(formatRowCount('en', 80, 794)).toBe('80 of 794 rows')
+    expect(formatViewerStatus('ru', 794, 794, 'hint')).toBe('794 строки · hint')
   })
 })

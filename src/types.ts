@@ -78,6 +78,13 @@ export interface TableLensRangeFilter {
   getRange: (row: TableLensRow) => [number, number] | null
 }
 
+/** Categorical dropdown filter over unique `row.values[columnId]` strings. */
+export interface TableLensValueFilter {
+  columnId: string
+  allLabel: string
+  ariaLabel?: string
+}
+
 /** User-visible viewer strings. English defaults apply when a key is omitted. */
 export interface TableLensLabels {
   searchPlaceholder: string
@@ -107,6 +114,11 @@ export interface TableLensOptions {
   showGroupFilter?: boolean
   /** Optional dual-handle numeric range filter rendered in the toolbar. */
   rangeFilter?: TableLensRangeFilter
+  /**
+   * Optional categorical dropdowns. Each entry renders a toolbar `<select>`
+   * populated with sorted unique non-empty string values from `row.values[columnId]`.
+   */
+  valueFilters?: TableLensValueFilter[]
   multiFocus?: boolean
   /** Show compact-row labels and text/category values. Default true. Set false for 8px bar-only strips. */
   compactLabels?: boolean

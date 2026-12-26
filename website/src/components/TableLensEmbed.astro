@@ -1,15 +1,19 @@
 ---
-import { UI, localeFromPath } from '../lib/i18n'
+import { GALLERY_DATASETS, rowCountForDatasetUrl } from '../lib/datasets'
+import { UI, formatViewerStatus, localeFromPath } from '../lib/i18n'
 
 export interface Props {
   datasetUrl: string
   title?: string
   tall?: boolean
+  rowCount?: number
 }
 
-const { datasetUrl, title = 'TableLens viewer', tall = false } = Astro.props
+const { datasetUrl, title = 'TableLens viewer', tall = false, rowCount } = Astro.props
 const locale = localeFromPath(Astro.url.pathname)
 const ui = UI[locale]
+const total = rowCount ?? rowCountForDatasetUrl(datasetUrl) ?? GALLERY_DATASETS[0]?.rowCount ?? 0
+const initialStatus = total > 0 ? formatViewerStatus(locale, total, total, ui.viewerHint) : ui.preparingViewer
 ---
 
 <section
@@ -20,7 +24,7 @@ const ui = UI[locale]
   aria-label={title}
 >
   <div class="tablelens-panel__stage" data-stage></div>
-  <p class="tablelens-panel__status" data-status role="status">{ui.preparingViewer}</p>
+  <p class="tablelens-panel__status" data-status role="status">{initialStatus}</p>
 </section>
 
 <script>
