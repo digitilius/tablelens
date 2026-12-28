@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { canonicalPath, canonicalUrl, SITE_ORIGIN, THEME_EVENT, THEME_STORAGE_KEY } from '../../src/lib/site'
-import { QUICK_START_SNIPPET } from '../../src/lib/quick-start-snippet'
+import { QUICK_START_INSTALL, QUICK_START_SNIPPET } from '../../src/lib/quick-start-snippet'
 
 describe('site constants', () => {
   it('uses the TableLens origin and theme event names', () => {
@@ -19,5 +19,9 @@ describe('site constants', () => {
     expect(QUICK_START_SNIPPET).toContain("from '@digitilius/tablelens'")
     expect(QUICK_START_SNIPPET).toContain('validateTableLensData')
     expect(QUICK_START_SNIPPET).toContain('TableLensViewer')
+  })
+
+  it('installs the published npm package', () => {
+    expect(QUICK_START_INSTALL).toBe('npm install @digitilius/tablelens')
   })
 })

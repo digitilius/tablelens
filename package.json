@@ -5,15 +5,37 @@
   "type": "module",
   "license": "Apache-2.0",
   "author": "Digitilius",
+  "homepage": "https://tablelens.digitilius.online/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/digitilius/tablelens.git"
+    "url": "git+https://github.com/digitilius/tablelens.git"
   },
+  "bugs": {
+    "url": "https://github.com/digitilius/tablelens/issues"
+  },
+  "keywords": [
+    "tablelens",
+    "focus-context",
+    "table",
+    "visualization",
+    "metrics",
+    "typescript",
+    "dom",
+    "zero-dependencies",
+    "vscode-webview"
+  ],
+  "sideEffects": [
+    "./dist/style.css"
+  ],
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "exports": {
     ".": {
       "types": "./dist/tablelens.d.ts",

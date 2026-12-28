@@ -11,7 +11,7 @@ npm ci
 npm run build
 ```
 
-This produces `dist/tablelens.mjs`, which the website consumes via `"@digitilius/tablelens": "file:.."`.
+This produces `dist/tablelens.mjs`, which the website consumes locally via `"@digitilius/tablelens": "file:.."`. Application installs use `npm install @digitilius/tablelens` from [npm](https://www.npmjs.com/package/@digitilius/tablelens).
 
 ## Development
 
