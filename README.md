@@ -1,6 +1,11 @@
 # @digitilius/tablelens
 
-**TableLens** is a standalone, framework-free TypeScript/DOM library for focus+context table visualization of metrics at scale. Compact strip rows keep hundreds of entries scannable with readable labels and category values; focal expansion reveals badges, formatted values, and anomaly detail.
+**TableLens** is a standalone, framework-free TypeScript/DOM library for focus+context table visualization of metrics at scale. Compact 18px bar-rows keep hundreds of entries scannable with inline labels and category values; focal expansion reveals badges, formatted values, and anomaly detail.
+
+[Website (EN)](https://tablelens.digitilius.online/) · [Сайт (RU)](https://tablelens.digitilius.online/ru/) · [npm](https://www.npmjs.com/package/@digitilius/tablelens) · [Apache-2.0](https://github.com/digitilius/tablelens/blob/main/LICENSE)
+
+[![npm](https://img.shields.io/npm/v/@digitilius/tablelens.svg)](https://www.npmjs.com/package/@digitilius/tablelens)
+[![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/digitilius/tablelens/blob/main/LICENSE)
 
 ## Install
 
@@ -8,7 +13,7 @@
 npm install @digitilius/tablelens
 ```
 
-Requires Node `>=20.19`. ESM only; zero runtime dependencies.
+Requires Node `>=20.19`. ESM only; zero runtime dependencies. Package page: [https://www.npmjs.com/package/@digitilius/tablelens](https://www.npmjs.com/package/@digitilius/tablelens).
 
 ## Quick start
 
@@ -34,12 +39,15 @@ const viewer = new TableLensViewer({
 
 ## Features
 
-- **Focus + context:** compact rows show 11px labels, muted text/category values, and micro-bars; click or keyboard navigation expands focal rows. Collapse with the `×` button, a second click, or `Escape`. Pass `compactLabels: false` for 8px bar-only strips. Pass `rowActionLabel` to show a focal-row action button.
+- **Focus + context:** 18px compact bar-rows show inline labels, muted text/category values, and micro-bars. Click or keyboard navigation expands focal rows. Collapse with the `×` button, a second click, or `Escape`. Pass `compactLabels: false` for 8px bar-only strips. Pass `rowActionLabel` to show a focal-row action button.
 - **Sort & filter:** column header sort cycles, toolbar search, group/kind filters, anomalies-only. Optional `rangeFilter` adds a dual-handle numeric slider; `showGroupFilter: false` hides the discrete group dropdown. Optional `valueFilters` add categorical dropdowns over `row.values`.
-- **Bar scaling:** `scaleMode` of `linear` (default), `clipped` (percentile cap from P95 through P99.99), or `log` (`log1p`). `scaleScope: 'visible'` (default) recalculates bars from the currently filtered rows. Per-column `scale` overrides the viewer mode.
+- **Bar scaling:** `scaleMode` of `linear` (default), `clipped` (percentile cap from P95 through P99.99 via `clipPercentile`), or `log` (`log1p`). `scaleScope: 'visible'` (default) recalculates bars from the currently filtered rows. Per-column `scale` overrides the viewer mode. Values above the clip cap render with an overflow hatch.
+- **Labels:** pass `labels` to override toolbar, filter, collapse, and empty-state strings for i18n.
 - **Events:** `selectionChange`, `rowActivate`, `focusChange`, `sortChange`, `filterChange`, `rangeFilterChange`, `modeChange`, `scaleChange`.
 - **Themes:** `light`, `dark`, `minimal` via `data-tl-theme` and `--tl-*` CSS variables (VS Code webview friendly).
 - **Strict CSP:** DOM built with `createElement`/`textContent`; dynamic bar widths via CSSOM only.
+
+Full API reference: [https://tablelens.digitilius.online/docs/api/](https://tablelens.digitilius.online/docs/api/).
 
 ## Showcase datasets
 
@@ -48,7 +56,7 @@ The static showcase in `demos/showcase/` ships two real snapshots plus the origi
 - **Formula 1 (Drivers)** — all 794 all-time drivers with at least one career race start, ranked by career starts, built from the public [F1DB](https://github.com/f1db/f1db) CSV dump (`v2026.23.0`). Columns include starts, wins, podiums, poles, fastest laps, points, DNFs, win rate, and points per start.
 - **Jmix Framework (`jmix-framework/jmix`)** — top 250 main-source Java classes by non-blank LOC, with imports, methods, file size, git commits, recent churn, and distinct authors. Metrics are extracted from a `/tmp` clone of [jmix-framework/jmix](https://github.com/jmix-framework/jmix); the clone is never committed here.
 
-The published npm tarball contains only the library (`dist`, README, LICENSE). Demo datasets stay in the repository for the showcase and GitHub Pages.
+The published npm tarball contains the library (`dist`, `README.md`, `LICENSE`, `CHANGELOG.md`). Demo datasets stay in the repository for the showcase and GitHub Pages.
 
 Local preview:
 
@@ -80,7 +88,7 @@ npx vite --config vite.demo.config.ts
 
 ## Website
 
-The official project site lives in [`website/`](website/) and is published at [https://tablelens.digitilius.online/](https://tablelens.digitilius.online/). It is a static Astro build and is not included in the npm tarball.
+The official project site lives in [`website/`](https://github.com/digitilius/tablelens/tree/main/website) and is published at [https://tablelens.digitilius.online/](https://tablelens.digitilius.online/) ([Russian](https://tablelens.digitilius.online/ru/)). It is a static Astro build and is not included in the npm tarball.
 
 ```bash
 npm ci && npm run build
@@ -89,8 +97,12 @@ npm ci
 npm run dev
 ```
 
-Deployment notes: [`website/DEPLOY.md`](website/DEPLOY.md).
+Deployment notes: [`website/DEPLOY.md`](https://github.com/digitilius/tablelens/blob/main/website/DEPLOY.md).
+
+## Changelog
+
+See [CHANGELOG.md](https://github.com/digitilius/tablelens/blob/main/CHANGELOG.md).
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0 — see [LICENSE](https://github.com/digitilius/tablelens/blob/main/LICENSE).
