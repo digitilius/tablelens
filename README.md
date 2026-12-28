@@ -13,7 +13,7 @@
 npm install @digitilius/tablelens
 ```
 
-Requires Node `>=20.19`. ESM only; zero runtime dependencies. Package page: [https://www.npmjs.com/package/@digitilius/tablelens](https://www.npmjs.com/package/@digitilius/tablelens).
+Requires Node `>=20.19`. ESM only; zero runtime dependencies. The production build is `42.43 kB` JS (`~10.5 kB` gzip) plus `11.09 kB` CSS (`~2.7 kB` gzip). Package page: [https://www.npmjs.com/package/@digitilius/tablelens](https://www.npmjs.com/package/@digitilius/tablelens).
 
 ## Quick start
 
