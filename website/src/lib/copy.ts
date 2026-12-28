@@ -270,7 +270,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       'Often needs inline styles or eval-like helpers',
       'createElement / textContent / CSSOM only',
     ],
-    compareCost: ['Runtime cost', 'Low', 'Large dependency graph', 'Zero runtime dependencies, ~6 kB gzip JS'],
+    compareCost: ['Runtime cost', 'Low', 'Large dependency graph', 'Zero runtime dependencies, ~10.5 kB gzip JS'],
     capabilitiesTitle: 'Core capabilities',
     capabilities: [
       {
@@ -290,8 +290,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         body: 'The viewer builds DOM with createElement and textContent. Dynamic bar widths are applied through CSSOM, so a strict VS Code webview CSP can allow the widget.',
       },
       {
-        title: 'About 6 kB gzip',
-        body: 'The production JavaScript bundle is about 5.9 kB gzip. Styles add roughly 1.8 kB gzip. There is no charting runtime to download.',
+        title: 'About 10.5 kB gzip',
+        body: 'The production JavaScript bundle is about 10.5 kB gzip. Styles add roughly 2.7 kB gzip. There is no charting runtime to download.',
       },
       {
         title: 'TypeScript API',
@@ -347,7 +347,7 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
       'Стоимость runtime',
       'Низкая',
       'Большой граф зависимостей',
-      'Без runtime-зависимостей, ~6 КБ gzip JS',
+      'Без runtime-зависимостей, ~10,5 КБ gzip JS',
     ],
     capabilitiesTitle: 'Основные возможности',
     capabilities: [
@@ -368,8 +368,8 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
         body: 'Просмотрщик строит DOM через createElement и textContent. Динамическая ширина столбцов задаётся через CSSOM, поэтому строгий CSP webview VS Code может разрешить виджет.',
       },
       {
-        title: 'Около 6 КБ gzip',
-        body: 'Продакшен-бандл JavaScript занимает около 5,9 КБ gzip. Стили добавляют примерно 1,8 КБ gzip. Отдельный runtime для графиков скачивать не нужно.',
+        title: 'Около 10,5 КБ gzip',
+        body: 'Продакшен-бандл JavaScript занимает около 10,5 КБ gzip. Стили добавляют примерно 2,7 КБ gzip. Отдельный runtime для графиков скачивать не нужно.',
       },
       {
         title: 'TypeScript API',
