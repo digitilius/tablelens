@@ -241,16 +241,16 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     embedTitle: 'Formula 1 all-time drivers',
     whyTitle: 'Why a Table Lens',
     whyBody:
-      'Paginated tables hide the distribution. Heavy data grids add virtualization, plugins, and bundle weight. A focus+context Table Lens keeps the whole metric field visible as micro-bars, then expands the row you inspect.',
+      'Paginated tables hide the distribution. Heavy data grids add virtualization, plugins, and bundle weight. A focus+context Table Lens keeps a long ranking scannable as micro-bars, then expands the row you inspect. Compact 18px strips fit far more rows on screen than a normal table, but hundreds of rows still need scrolling.',
     compareNeed: 'Need',
     comparePaged: 'Paginated HTML table',
     compareGrid: 'Heavy data grid',
     compareLens: 'TableLens',
     compareRows: [
-      'See 794 rows at once',
+      'Scan hundreds of rows',
       'Page 1 of N; ranking context is lost',
       'Possible with virtualization',
-      'Compact strips keep the full set on screen',
+      '18px strips fit far more rows per screen; you still scroll',
     ],
     compareMagnitudes: [
       'Compare magnitudes',
@@ -314,16 +314,16 @@ export const HOME_COPY: Record<Locale, HomeCopy> = {
     embedTitle: 'Пилоты Формулы-1 всех времён',
     whyTitle: 'Зачем нужен Table Lens',
     whyBody:
-      'Таблицы с пагинацией скрывают распределение. Тяжёлые data grid добавляют виртуализацию, плагины и вес бандла. Table Lens в парадигме focus+context показывает всё поле метрик микростолбцами, а затем раскрывает строку, которую вы изучаете.',
+      'Таблицы с пагинацией скрывают распределение. Тяжёлые data grid добавляют виртуализацию, плагины и вес бандла. Table Lens сжимает соседние строки в микростолбцы, чтобы длинный рейтинг можно было просматривать, а затем раскрывает строку, которую вы изучаете. Полосы высотой 18px помещают на экран гораздо больше строк, чем обычная таблица, но сотни строк всё равно приходится прокручивать.',
     compareNeed: 'Задача',
     comparePaged: 'HTML-таблица с пагинацией',
     compareGrid: 'Тяжёлый data grid',
     compareLens: 'TableLens',
     compareRows: [
-      'Увидеть 794 строки сразу',
+      'Просмотреть сотни строк',
       'Страница 1 из N; контекст рейтинга теряется',
       'Возможно при виртуализации',
-      'Компактные полосы держат весь набор на экране',
+      'Полосы 18px помещают на экран гораздо больше строк; прокрутка остаётся',
     ],
     compareMagnitudes: [
       'Сравнить величины',
@@ -478,11 +478,16 @@ export const DOCS_INDEX_COPY: Record<Locale, DocsIndexCopy> = {
   en: {
     title: 'Documentation',
     description:
-      'Digitilius TableLens v0.1.0 documentation — installation, concepts, API reference, examples, and licensing.',
+      'Digitilius TableLens v0.1.0 documentation — purpose, installation, concepts, API reference, examples, and licensing.',
     heading: 'Documentation',
     lede: '@digitilius/tablelens is a framework-free TypeScript/DOM library for focus+context tables. Install it from npm, import the stylesheet, validate a dataset, and mount TableLensViewer.',
     body: 'These docs describe the public v0.1.0 API exported from src/index.ts. The library is Apache-2.0 open source with zero runtime dependencies.',
     cards: [
+      {
+        href: '/docs/why',
+        title: 'Why TableLens',
+        body: 'The problem it solves, how to read a long metric table, and when a plain table or chart is better.',
+      },
       {
         href: '/docs/getting-started',
         title: 'Getting Started',
@@ -518,11 +523,16 @@ export const DOCS_INDEX_COPY: Record<Locale, DocsIndexCopy> = {
   ru: {
     title: 'Документация',
     description:
-      'Документация Digitilius TableLens v0.1.0 — установка, концепции, справочник API, примеры и лицензия.',
+      'Документация Digitilius TableLens v0.1.0 — назначение, установка, концепции, справочник API, примеры и лицензия.',
     heading: 'Документация',
     lede: '@digitilius/tablelens — библиотека TypeScript/DOM без фреймворка для таблиц focus+context. Установите её из npm, подключите таблицу стилей, проверьте набор данных и смонтируйте TableLensViewer.',
     body: 'Документация описывает публичный API v0.1.0, экспортируемый из src/index.ts. Библиотека распространяется как open source по Apache-2.0 и не имеет runtime-зависимостей.',
     cards: [
+      {
+        href: '/docs/why',
+        title: 'Зачем нужен TableLens',
+        body: 'Какую задачу решает библиотека, как читать длинную таблицу метрик и когда лучше обычная таблица или график.',
+      },
       {
         href: '/docs/getting-started',
         title: 'Начало работы',

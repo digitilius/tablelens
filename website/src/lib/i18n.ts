@@ -442,6 +442,7 @@ export function docsSidebar(locale: Locale): DocsNavCopy[] {
     locale === 'ru'
       ? {
           '/docs': 'Обзор',
+          '/docs/why': 'Зачем нужен TableLens',
           '/docs/getting-started': 'Начало работы',
           '/docs/concepts': 'Концепции',
           '/docs/api': 'Справочник API',
@@ -450,6 +451,7 @@ export function docsSidebar(locale: Locale): DocsNavCopy[] {
         }
       : {
           '/docs': 'Overview',
+          '/docs/why': 'Why TableLens',
           '/docs/getting-started': 'Getting Started',
           '/docs/concepts': 'Concepts',
           '/docs/api': 'API Reference',

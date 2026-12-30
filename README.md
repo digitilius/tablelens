@@ -7,6 +7,18 @@
 [![npm](https://img.shields.io/npm/v/@digitilius/tablelens.svg)](https://www.npmjs.com/package/@digitilius/tablelens)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/digitilius/tablelens/blob/main/LICENSE)
 
+## Why TableLens
+
+A normal table is good at showing exact numbers. It is a poor way to scan hundreds of rows that each carry several numeric metrics. You lose the shape of the ranking, the way columns move together, and the rows that sit far from the rest.
+
+TableLens keeps each row as a thin 18px strip with a name and small bars for the metrics. You can scroll a long list and still see which values are large, small, or out of line. When one row matters, you expand it in place and read the formatted numbers, while the neighboring rows stay visible.
+
+That is useful for code and repository metrics, service or infrastructure metrics, sports statistics, and similar tables. It is a poor fit when you need to edit cells, run spreadsheet formulas, or study one or two variables as a chart.
+
+Compact rows are denser than a normal table, but hundreds of rows still do not fit on one screen. You scroll; each screenful simply holds more of the ranking.
+
+Fuller explanation, with walkthroughs of the Formula 1 and Jmix showcase datasets: [Why TableLens](https://tablelens.digitilius.online/docs/why/) ([Russian](https://tablelens.digitilius.online/ru/docs/why/)).
+
 ## Install
 
 ```bash

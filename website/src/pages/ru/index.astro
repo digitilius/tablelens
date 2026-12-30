@@ -28,7 +28,11 @@ const datasets = galleryDatasets('ru')
 
   <section style="margin-top: var(--space-8)">
     <h2>{copy.whyTitle}</h2>
-    <p class="lede">{copy.whyBody}</p>
+    <p class="lede">
+      {copy.whyBody}{' '}
+      <a href={withLocale('/docs/why', 'ru')}>Зачем нужен TableLens</a> — подробнее о назначении библиотеки и разбор
+      демонстрационных наборов данных.
+    </p>
     <table class="compare-table" style="margin-top: var(--space-4)">
       <thead>
         <tr>

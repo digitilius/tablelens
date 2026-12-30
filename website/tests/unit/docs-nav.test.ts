@@ -6,6 +6,7 @@ describe('docs navigation', () => {
     const hrefs = DOCS_SIDEBAR.map((i) => i.href)
     expect(hrefs).toEqual([
       '/docs',
+      '/docs/why',
       '/docs/getting-started',
       '/docs/concepts',
       '/docs/api',
