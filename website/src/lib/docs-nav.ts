@@ -5,6 +5,7 @@ export interface DocsNavItem {
 
 export const DOCS_SIDEBAR: DocsNavItem[] = [
   { href: '/docs', label: 'Overview' },
+  { href: '/docs/why', label: 'Why TableLens' },
   { href: '/docs/getting-started', label: 'Getting Started' },
   { href: '/docs/concepts', label: 'Concepts' },
   { href: '/docs/api', label: 'API Reference' },

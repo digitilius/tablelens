@@ -1,0 +1,214 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro'
+
+const toc = [
+  { id: 'problem', label: 'The problem' },
+  { id: 'focus-context', label: 'Focus and context' },
+  { id: 'fits', label: 'What it fits' },
+  { id: 'reading', label: 'How to read a table' },
+  { id: 'formula-1', label: 'Formula 1 walkthrough' },
+  { id: 'jmix', label: 'Jmix walkthrough' },
+  { id: 'when-not', label: 'When not to use it' },
+]
+---
+
+<DocsLayout
+  title="Why TableLens"
+  description="Why Digitilius TableLens exists: scan patterns, correlations, and outliers across hundreds of metric rows, then inspect one row in detail."
+  path="/docs/why"
+  toc={toc}
+>
+  <h1>Why TableLens</h1>
+  <p class="lede">
+    TableLens is a way to look at a long table of numbers without giving up either the overview or the detail of a
+    single row. This page explains the problem it is for, who it helps, and how to read the two real datasets that
+    ship with this site.
+  </p>
+
+  <section class="api-section" id="problem">
+    <h2>The problem</h2>
+    <p>
+      Many working tables look the same: hundreds of rows, and several numeric columns on each row. A repository
+      snapshot might list classes with lines of code, imports, and recent commits. A race archive might list drivers
+      with starts, wins, and retirement rates. An operations list might list services with latency, error rate, and
+      traffic.
+    </p>
+    <p>
+      In that kind of table you usually want three things at once. You want to see the overall shape: who sits at
+      the top, where the crowd is, and which rows are far from the rest. You want to notice when two columns move
+      together, or fail to. And you still want to open one row and read its exact values.
+    </p>
+    <p>
+      A normal table makes the third job easy and the first two hard. Each cell is a number, so comparing 200 rows
+      means reading 200 numbers, then doing it again for the next column. Pagination makes it worse: once page 2
+      starts, the ranking you were scanning is gone. A chart can show one or two columns well, but it drops the
+      row’s name and the other metrics unless you add more views.
+    </p>
+  </section>
+
+  <section class="api-section" id="focus-context">
+    <h2>Focus and context, in ordinary words</h2>
+    <p>
+      “Focus+context” is the research name for a simple idea. Keep the surrounding rows visible in a compressed
+      form, and give extra space only to the row you are inspecting.
+    </p>
+    <p>
+      In TableLens the compressed form is an 18px strip. The strip still shows the row name, muted category or text
+      values, and a short bar for each metric. Longer bars mean larger values in that column. You do not read every
+      digit while scanning; you read the pattern of the bars. When a row needs a closer look, you click it. That
+      row grows, shows badges and formatted numbers, and stays in place among its neighbors.
+    </p>
+    <p>
+      Compact rows are much denser than a typical table row, so one screen holds far more of a long ranking. They
+      still take space. 794 Formula 1 drivers at 18px each are about 14,300 pixels of row height alone, plus the
+      header and toolbar. Hundreds of rows do not all fit on one screen. You scroll. The gain is that each
+      screenful keeps more of the list, so nearby ranks and neighboring columns stay easier to compare.
+    </p>
+  </section>
+
+  <section class="api-section" id="fits">
+    <h2>What kinds of data it fits</h2>
+    <p>
+      TableLens fits a cases-by-metrics table: each row is one thing, and several columns are numbers you want to
+      compare across those things. Useful examples include:
+    </p>
+    <ul>
+      <li>Code and repository metrics: classes or files with size, complexity, churn, and authors.</li>
+      <li>Service or infrastructure metrics: hosts or endpoints with latency, errors, saturation, and traffic.</li>
+      <li>Sports statistics: players, drivers, or teams with career or season totals and rates.</li>
+    </ul>
+    <p>
+      The people who benefit are the ones who already have such a table and need to scan it, not only look up one
+      known row. That includes developers reviewing a codebase, operators scanning a fleet, and analysts reading
+      ranked statistics. The library does not collect the metrics. The host page supplies the rows, columns, and
+      any anomaly markers.
+    </p>
+  </section>
+
+  <section class="api-section" id="reading">
+    <h2>How to read a TableLens table</h2>
+    <p>
+      Start with the default order of the dataset, then sort by the column that matches your question. Scan the
+      bars down that column, then glance across the same rows at the other bars. A long bar next to a short bar is
+      often more informative than either number alone.
+    </p>
+    <p>
+      Switch scale mode when a few values are so large that every other bar collapses to a sliver. Linear scaling
+      draws each bar against the column maximum. Percentile clipping, such as P99 or P95, draws against a lower
+      cap and marks values above the cap. Log scaling keeps large and small magnitudes comparable. Filtering is
+      for changing the question: one team, one module, one era, or only rows that already carry an anomaly marker.
+      Expand a row when the bars have pointed you at it and you need the exact figures, category values, or anomaly
+      text. Compact strips do not print the metric numbers.
+    </p>
+    <p>
+      The two walkthroughs below use the committed snapshots in this repository:
+      <a href="/gallery/formula-1">Formula 1 all-time drivers</a> (794 rows, F1DB) and
+      <a href="/gallery/jmix-framework">Jmix Framework</a> (250 largest main-source Java classes). Every figure
+      comes from those files.
+    </p>
+  </section>
+
+  <section class="api-section" id="formula-1">
+    <h2>Walkthrough: Formula 1 drivers</h2>
+    <p>
+      Each row is one driver with at least one career start. The snapshot is already ordered by career starts,
+      from Fernando Alonso (449) through the one-start drivers. Median career length is 7 starts. 678 of the 794
+      drivers have zero wins, so the Wins column is mostly empty bars with a short list of long bars at the top
+      after you sort by Wins.
+    </p>
+    <p>
+      Sort by Starts first if you want career length. Alonso leads with 449 starts, 32 wins, and 106 podiums.
+      Lewis Hamilton is second in starts (403) but first in wins (106), podiums (209), poles (105), and points
+      (5,301.5). Scanning those two rows, the Starts bars are both long, while the Wins bars are not. Jenson
+      Button and Michael Schumacher both have 306 starts; Button has 15 wins and Schumacher has 91. Starts alone
+      do not tell you who converted a long career into wins.
+    </p>
+    <p>
+      Sort by Wins to see the other ranking: Hamilton 106, Schumacher 91, Max Verstappen 76, Sebastian Vettel 53,
+      Alain Prost 51, Ayrton Senna 41, then Alonso 32. Sort by Win rate only after you remember that rates from
+      short careers float up. The top of that sort is Lee Wallard: 2 starts, 1 win, 50%. Juan Manuel Fangio is
+      the first long-career name on the same sort, with 51 starts, 24 wins, and a 47.06% win rate. The snapshot
+      marks nine drivers with an extraordinary win-rate marker: win rate at or above 25% and at least 20 starts.
+      Hamilton is one of them, at 26.3%.
+    </p>
+    <p>
+      Sort by DNF rate with the same caution. Several one-start drivers sit at 100%. Among drivers with at least
+      40 starts, Jean-Pierre Jabouille is highest at 73.47% (36 DNFs from 49 starts). Andrea de Cesaris has 207
+      starts, 0 wins, 5 podiums, and 132 DNFs (63.77%), with a high DNF-rate marker. Adrian Sutil has 128 starts
+      and no podiums. Nick Heidfeld has 183 starts, 0 wins, and 13 podiums.
+    </p>
+    <p>
+      Points per start mixes skill with era. Verstappen leads at 14.79 and Hamilton is next at 13.16. Fangio’s
+      5.44 points per start sits far below them even though his win rate is higher, because earlier seasons
+      awarded fewer points. Compare rates only after you know what the column actually measures.
+    </p>
+    <p>
+      Starts is also uneven: the median of 7 against Alonso’s 449 makes a typical linear Starts bar only about
+      1.6% of the column width. Switch to P95, P99, or Log when you want the middle of the field to show a
+      readable bar, not only the longest careers. Filter when the question narrows. The Years slider set to
+      1950–1950 keeps 80 drivers whose careers overlap that season. Choosing Ferrari as the constructor keeps 53
+      drivers. Search for a name when you already know the row. Expand Hamilton when you want the formatted
+      values, Mercedes as constructor, 7 titles, and the win-rate note, without losing the surrounding ranking.
+    </p>
+  </section>
+
+  <section class="api-section" id="jmix">
+    <h2>Walkthrough: Jmix Framework classes</h2>
+    <p>
+      Each row is one of the 250 largest <code>src/main/java</code> classes in
+      <code>jmix-framework/jmix</code> by non-blank lines of code. The snapshot is already ordered by LOC.
+      <code>JPA2Parser</code> is first at 23,128 LOC, 807.76 KB, 411 methods, 26 imports, 4 commits, and 2
+      authors. The next class, <code>JPA2Lexer</code>, has 4,237 LOC. Median LOC in this snapshot is 498.5, and
+      161 of the 250 classes have 600 LOC or fewer.
+    </p>
+    <p>
+      On a linear scale the parser’s LOC bar is full width, and the median class is only about 2.2% of that
+      width. Most of the LOC column then looks empty, even though those classes are the largest in the
+      repository. Switch Scale to P99: the cap is 3,519.04, three classes still overflow
+      (<code>JPA2Parser</code>, <code>JPA2Lexer</code>, and <code>StudioPropertyGroups</code> at 3,913 LOC), and
+      the median bar grows to about 14% of the column. P95 marks 13 LOC outliers and opens the middle of the
+      distribution further. Log scaling is the other way to keep both the giant parser and the few-hundred-line
+      classes visible as bars.
+    </p>
+    <p>
+      After the scale is usable, scan across columns. LOC and file size move together in this snapshot.
+      <code>StudioPropertyGroups</code> has 3,913 LOC, 0 imports, and 1 method: a large file that is not a large
+      method count. <code>ReportDetailView</code> has 2,597 LOC, 97 imports, 199 methods, 41 commits, 29 recent
+      commits, and 8 authors, and carries size, import-count, churn, and author markers. <code>GaugeSeries</code> has
+      1,432 LOC but 275 methods, second only to the parser. Size and method count are related, not identical.
+    </p>
+    <p>
+      Sort by Recent commits when the question is churn rather than size. <code>StudioComponents</code> leads
+      with 49 recent commits, 181 lifetime commits, 12 authors, and 1,254 LOC. It is busy and widely touched,
+      without being the largest class. <code>StudioLayouts</code> has 385 LOC and 22 recent commits: modest size,
+      high recent churn. Filter to one Maven module when 250 rows are still too many;
+      <code>jmix-data</code> keeps 12 classes, including the parser and lexer. Expand a class when you need the
+      package, path, exact metrics, and anomaly text. On the gallery page, the focal-row action opens the file
+      on GitHub.
+    </p>
+  </section>
+
+  <section class="api-section" id="when-not">
+    <h2>When not to use it</h2>
+    <p>
+      Use a regular table when there are only a handful of rows, when every cell’s exact number must stay
+      visible, or when the columns are mostly text. Bars help scanning; they hide the digits until a row is
+      expanded.
+    </p>
+    <p>
+      Use a spreadsheet or data grid when you need to edit cells, write formulas, pivot, or run arbitrary
+      filters and calculations. TableLens displays a prepared dataset. It is not an editor and not a calculation
+      engine.
+    </p>
+    <p>
+      Use a chart when the question is the shape of one or two variables: a time series, a histogram, or a
+      scatter plot. TableLens keeps row identity and many columns in one list. It does not replace a plot of
+      latency over time or a distribution of a single metric.
+    </p>
+    <p>
+      Next: try the live tables in the <a href="/gallery">gallery</a>, then
+      <a href="/docs/getting-started">Getting Started</a> if you want to mount the viewer, or
+      <a href="/docs/concepts">Concepts</a> for the dataset model and scaling rules.
+    </p>
+  </section>
+</DocsLayout>

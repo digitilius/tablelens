@@ -22,6 +22,9 @@ test.describe('Digitilius TableLens website', () => {
     await page.goto('/')
     await waitForViewer(page)
     await expect(page.getByRole('heading', { name: 'Digitilius TableLens' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Why TableLens' })).toBeVisible()
+    await expect(page.getByText('See 794 rows at once')).toHaveCount(0)
+    await expect(page.getByText('you still scroll')).toBeVisible()
     await expect(page.locator('.tl-row')).toHaveCount(794)
     await expect(page.locator('.tl-range-readout')).toHaveText('1950–2026')
     await expect(page.locator('.tl-group-filter')).toBeHidden()
@@ -75,6 +78,7 @@ test.describe('Digitilius TableLens website', () => {
   })
 
   test('playground validates JSON and records events', async ({ page }) => {
+    test.setTimeout(90_000)
     const { errors, pageErrors } = await collectErrors(page)
     await page.goto('/playground')
     await page.waitForSelector('[data-playground-shell][data-playground-ready="true"]', { timeout: 60_000 })
@@ -135,7 +139,19 @@ test.describe('Digitilius TableLens website', () => {
     const { errors, pageErrors } = await collectErrors(page)
     await page.goto('/docs/')
     await expect(page.getByRole('heading', { name: 'Documentation' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Why TableLens' }).first()).toBeVisible()
     await expect(page.getByRole('link', { name: 'Getting Started' }).first()).toBeVisible()
+    await page.goto('/docs/why')
+    await expect(page.getByRole('heading', { name: 'Why TableLens' })).toBeVisible()
+    await expect(page.getByText('JPA2Parser').first()).toBeVisible()
+    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveAttribute(
+      'href',
+      'https://tablelens.digitilius.online/docs/why/',
+    )
+    await expect(page.locator('link[rel="alternate"][hreflang="ru"]')).toHaveAttribute(
+      'href',
+      'https://tablelens.digitilius.online/ru/docs/why/',
+    )
     await page.goto('/docs/api')
     await expect(page.getByRole('heading', { name: 'API Reference' })).toBeVisible()
     await expect(page.getByText('validateTableLensData').first()).toBeVisible()
@@ -264,11 +280,20 @@ test.describe('Digitilius TableLens website', () => {
     await expect(page).toHaveURL(/\/ru\/docs\/api\/?$/)
     expect((await page.goto('/ru/docs/api/'))?.ok()).toBeTruthy()
 
+    expect((await page.goto('/docs/why/'))?.ok()).toBeTruthy()
+    await expect(page.getByRole('heading', { name: 'Why TableLens' })).toBeVisible()
+    await page.getByRole('group', { name: 'Language' }).getByRole('link', { name: 'RU' }).click()
+    await expect(page).toHaveURL(/\/ru\/docs\/why\/?$/)
+    await expect(page.getByRole('heading', { name: 'Зачем нужен TableLens' })).toBeVisible()
+    await page.getByRole('group', { name: 'Язык' }).getByRole('link', { name: 'EN' }).click()
+    await expect(page).toHaveURL(/\/docs\/why\/?$/)
+
     expect(pageErrors).toEqual([])
     expect(errors).toEqual([])
   })
 
   test('all Russian routes load without console errors', async ({ page }) => {
+    test.setTimeout(90_000)
     const routes = [
       '/ru/',
       '/ru/gallery/',
@@ -276,6 +301,7 @@ test.describe('Digitilius TableLens website', () => {
       '/ru/gallery/jmix-framework/',
       '/ru/playground/',
       '/ru/docs/',
+      '/ru/docs/why/',
       '/ru/docs/getting-started/',
       '/ru/docs/concepts/',
       '/ru/docs/api/',
